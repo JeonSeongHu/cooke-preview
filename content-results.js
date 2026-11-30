@@ -11,8 +11,9 @@ Object.assign(window.CONTENT, {
     play: "Watch the 2-minute video",
     /* 11-30 (user): the final cut with a new opening: a real latency-free Canapé rollout (person and robot both working)
      * that blends into the same task in simulation, under the only caption "Are current robots ready to collaborate with
-     * real humans?", then the cut as before (2:21). See projectpage/build/demo_open/README.md. */
-    src: "media/v11240300-s.mp4",
+     * real humans?"; the sim shot plays on inside the cut's first montage panel, so the montage starts as before (2:21).
+     * See projectpage/build/demo_open/README.md and build_opening.sh. */
+    src: "media/v11240300-t.mp4",
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
