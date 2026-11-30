@@ -359,19 +359,22 @@
     <p class="fl-real"><span class="badge">${FL.real.badge}</span>${FL.real.text}</p>
   </div></section>`;
 
-  // 05 Sim to real (11-30): each failure as a simulated clip above a real one. Clips loop silently and play only while visible.
+  // 05 Sim to real (11-30): a viewer. Tabs pick the failure type, the strip picks the case, and the stage plays the
+  // case's simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
   const SR = C.simReal;
-  const srClip = (m, lab, name) => `<figure class="sr-clip">
-      <figcaption><span class="sr-lab">${lab}</span><span class="sr-speed">${m.speed}</span></figcaption>
-      <video src="${m.src}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${name}, ${lab.toLowerCase()}"></video>
-      <p class="sr-note">${m.note}</p>
+  const srSide = (k) => `<figure class="sr-clip" data-side="${k}">
+      <figcaption><span class="sr-lab">${k === "sim" ? SR.simLabel : SR.realLabel}</span><span class="sr-speed"></span></figcaption>
+      <video muted loop playsinline preload="metadata"></video>
+      <p class="sr-meta"></p><p class="sr-note"></p>
     </figure>`;
   const simReal = SR ? `<section class="pad" id="simreal"><div class="wrap">
     ${head({ n: 5, title: SR.kicker, claim: SR.claim, body: SR.body })}
-    <div class="sr-grid">${SR.items.map((it) => `<article class="sr-card" data-r>
-      <h3>${it.name}</h3><p class="sr-short">${it.short}</p>
-      ${srClip(it.sim, SR.simLabel, it.name)}${srClip(it.real, SR.realLabel, it.name)}
-    </article>`).join("")}</div>
+    <div class="sr-viewer panel" data-r>
+      <div class="sr-tabs" role="tablist" aria-label="Failure type">${SR.types.map((t, i) => `<button type="button" role="tab" data-t="${t.key}" aria-selected="${i === 0}">${t.name}<span>${SR.items.filter((x) => x.type === t.key).length}</span></button>`).join("")}</div>
+      <p class="sr-short"></p>
+      <div class="sr-stage">${srSide("sim")}${srSide("real")}</div>
+      <div class="sr-strip" role="group" aria-label="Case"></div>
+    </div>
   </div></section>` : "";
 
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
@@ -930,7 +933,43 @@
 
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
-  $$(".sr-clip video").forEach((v) => videoObserver.observe(v));
+  // 05 Sim to real viewer.
+  (function setupSimReal() {
+    const root = $(".sr-viewer");
+    if (!root || !SR) return;
+    const vids = $$(".sr-clip video", root);
+    let type = SR.types[0].key, idx = 0;
+    const cases = () => SR.items.filter((x) => x.type === type);
+    const show = () => {
+      const it = cases()[idx]; if (!it) return;
+      $(".sr-short", root).textContent = SR.types.find((t) => t.key === type).short;
+      ["sim", "real"].forEach((k, j) => {
+        const m = it[k], fig = $(`.sr-clip[data-side="${k}"]`, root), v = vids[j];
+        $(".sr-speed", fig).textContent = m.speed;
+        $(".sr-meta", fig).textContent = [it.task, m.robot, m.mode].filter(Boolean).join(" · ");
+        $(".sr-note", fig).textContent = m.note;
+        v.poster = m.poster; v.src = m.src;
+        v.setAttribute("aria-label", `${SR.types.find((t) => t.key === type).name}, ${it.task}, ${k === "sim" ? SR.simLabel : SR.realLabel}`);
+        v.currentTime = 0;
+        if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
+      });
+      $$(".sr-strip button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+    };
+    const strip = () => {
+      $(".sr-strip", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" title="${it.task} · ${it.sim.robot} / ${it.real.robot}"><img src="${it.real.poster}" alt="" loading="lazy"><span>${it.task}</span></button>`).join("");
+      $(".sr-strip", root).hidden = cases().length < 2;
+    };
+    root.addEventListener("click", (e) => {
+      const tab = e.target.closest(".sr-tabs button"), pick = e.target.closest(".sr-strip button");
+      if (tab) {
+        type = tab.dataset.t; idx = 0;
+        $$(".sr-tabs button", root).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
+        strip(); show();
+      } else if (pick) { idx = +pick.dataset.i; show(); }
+    });
+    strip(); show();
+    vids.forEach((v) => videoObserver.observe(v));
+  })();
 
   (function realSlider() {
     const slides = $$(".rw-slide");
