@@ -92,7 +92,7 @@ Object.assign(window.CONTENT, {
     real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores correlate strongly across the 40 combinations. This is preliminary: we ran only a small number of trials." },
     /* One footnote line under the viewer (11-30). */
     pick: "Choose a failure",
-    foot: "All clips: the robot's head camera. Real-world trials are few, so treat them as preliminary.",
+    /* foot line removed (11-30, user) */
     w: {
       title: "Where the human loses time",
       body: "Human delayed time W, averaged over agents and tasks, as a share of the human-alone completion time.",

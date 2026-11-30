@@ -1421,3 +1421,27 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 
 /* 11-30 (user): larger author names in the hero. */
 .hero-authors.is-list { font-size: clamp(1rem, .9rem + .4vw, 1.25rem); }
+
+/* 11-30 (user): 04 more compact, like the Results cards. */
+.fx { gap: .5rem; }
+.fx-hint { display: none; }
+.fx-pick { gap: .375rem; }
+.fx-tab { padding: .5rem .75rem 1.75rem; gap: 0; }
+.fx-tab b { font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+.fx-name { font-size: var(--t-label); }
+.fx-sub { font-size: .6875rem; line-height: 1.3; }
+.fx-go { left: .75rem; bottom: .5rem; font-size: .6875rem; }
+.fx-line { font-size: var(--t-small); }
+.fx-stage { gap: .375rem; }
+.fx-vid video { aspect-ratio: 16 / 10; }
+.fx-col { gap: .25rem; }
+.fx-col .fx-n { font-size: var(--t-label); line-height: 1.4; }
+.fx-n span { font-size: .6875rem; }
+.fx-more { padding: .5rem .75rem .625rem; gap: .375rem; }
+.fx-count { font-size: var(--t-label); }
+.fx-count span { display: none; }
+.fx-nav { width: 1.875rem; height: 1.875rem; }
+.fx-nav.is-next { height: 1.875rem; }
+.fx-dots button { width: 4.75rem; }
+.fx-dots button span { font-size: .625rem; }
+.fx-foot { display: none; }
