@@ -965,7 +965,7 @@
     const ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
     const vids = $$(".fx-vid video", root);
     let type = C.failures.items[0].key, idx = 0;
-    const cases = () => SR.items.filter((x) => x.type === type).sort((a, b) => ORDER.indexOf(a.task) - ORDER.indexOf(b.task));
+    const cases = () => SR.items.filter((x) => x.type === type).sort((a, b) => ((a.labels ? 1 : 0) - (b.labels ? 1 : 0)) || (ORDER.indexOf(a.task) - ORDER.indexOf(b.task))); // sim/real pairs before sim-only comparisons
     const show = () => {
       const list = cases(), it = list[idx]; if (!it) return;
       $(".fx-line", root).textContent = C.failures.items.find((f) => f.key === type).line;
