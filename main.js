@@ -939,7 +939,8 @@
     if (!root || !SR) return;
     const vids = $$(".sr-clip video", root);
     let type = SR.types[0].key, idx = 0;
-    const cases = () => SR.items.filter((x) => x.type === type);
+    const ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];  // the paper's task order
+    const cases = () => SR.items.filter((x) => x.type === type).sort((a, b) => ORDER.indexOf(a.task) - ORDER.indexOf(b.task));
     const show = () => {
       const it = cases()[idx]; if (!it) return;
       $(".sr-short", root).textContent = SR.types.find((t) => t.key === type).short;
