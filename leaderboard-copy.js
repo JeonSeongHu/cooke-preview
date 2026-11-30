@@ -15,6 +15,7 @@ window.BOARD_COPY = {
   tracks: [["all", "All"], ["agents", "Generalist agents"], ["vla", "VLA policies"]],
   modeLabel: "Mode",
   modeNames: {
+    "avg": "Average of the four modes",
     "free-off": "Latency-free · comm. off",
     "free-on": "Latency-free · comm. on",
     "aware-off": "Latency-aware · comm. off",
@@ -35,7 +36,7 @@ window.BOARD_COPY = {
   notes: [
     "Medians over every scored run. “Four tasks” pools Sandwich, Canapé, Fruit Skewer and S'mores; Cleanup joins once the agents' rerun is in. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 4.",
     "Rows are sorted by S; switch “Rank by” to C, or click any column head. The gap between agents is about the size of one agent's spread over its own rollouts, so the order is not a ranking.",
-    "A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public. On a narrow screen the per-task columns are hidden.",
+    "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public. On a narrow screen the per-task columns are hidden.",
   ],
 
   sections: [

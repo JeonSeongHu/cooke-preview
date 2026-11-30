@@ -166,9 +166,23 @@
 .lb-table tbody tr.is-top2 { background: color-mix(in srgb, #9aa1a8 9%, transparent); }
 .lb-table tbody tr.is-top3 { background: color-mix(in srgb, #b8733e 8%, transparent); }
 
-/* 11-30: pooled block D S | B W | C R; the model column keeps its room and the table scrolls when it must. */
-.lb-table { width: max(100%, 76rem); }
-.lb-table .c-model { width: 12.5rem; }
-.lb-table .c-d, .lb-table .c-b, .lb-table .c-c, .lb-table .c-r { width: 3.75rem; }
-.lb-table .c-s { width: 7.5rem; }
-.lb-table .c-w { width: 4rem; }
+/* 11-30 (user: no sideways scrolling): the board section is wider (up to 96rem) and every column is tight enough
+ * that the whole row fits from about 1200px up; the model column takes what is left (at least 10rem). */
+.lb-board .lb-wrap { max-width: 96rem; padding-inline: clamp(1rem, 2.5vw, 2rem); }
+.lb-table { width: 100%; }
+.lb-table .c-rank { width: 2.25rem; }
+.lb-table .c-type { width: 7rem; }
+.lb-table .c-d, .lb-table .c-b, .lb-table .c-c { width: 3.5rem; }
+.lb-table .c-r { width: 3.75rem; }
+.lb-table .c-w { width: 3.75rem; }
+.lb-table .c-s { width: 6.75rem; }
+.lb-table .c-t { width: 5.25rem; }
+.lb-table .c-t:last-child { width: 5.5rem; }
+.lb-table th, .lb-table td { padding-left: .375rem; padding-right: .375rem; }
+@media (max-width: 1250px) { .lb-sbar { display: none; } .lb-table .c-s { width: 4rem; } .lb-table .c-type { width: 6.25rem; } .lb-table .c-t { width: 4.25rem; } .lb-table .c-t:last-child { width: 5rem; } }
+
+/* 11-30 (user): the switches in one row each (Mode, Rank by, Task columns), labels in a column of their own. */
+.lb-bar { flex-direction: column; align-items: stretch; gap: .75rem; }
+.lb-ctl { display: grid; gap: .5rem; justify-items: start; }
+.lb-ctl label { display: grid; grid-template-columns: 7.5rem auto; align-items: center; gap: .75rem; }
+@media (max-width: 640px) { .lb-ctl label { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }

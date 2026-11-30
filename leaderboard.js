@@ -44,7 +44,7 @@
         <dl class="lb-stats">
           <div><dt>${L.stats.tasks}</dt><dd>${D.tasks.length}</dd></div>
           <div><dt>${L.stats.models}</dt><dd>${ready.length}</dd></div>
-          <div><dt>${L.stats.modes}</dt><dd>${D.modes.length}</dd></div>
+          <div><dt>${L.stats.modes}</dt><dd>${D.modes.filter((k) => k !== "avg").length}</dd></div>
           <div><dt>${L.stats.runs}</dt><dd>${D.runs}</dd></div>
         </dl>
         <div class="lb-actions">${L.buttons.map((b) => `<a class="lb-btn${b.primary ? " is-primary" : ""}" href="${b.href}">${b.label}</a>`).join("")}<span class="lb-updated">${L.updated} ${D.updated}</span></div>
