@@ -236,10 +236,13 @@ body[data-theme="cream"] .hero-shade::after { opacity: 1; }
 .hero-notes { margin-top: .25rem; }
 /* Affiliation logos: transparent files in full colour on the light hero; in night mode they turn into
  * light single-colour marks, since several are dark navy or black. */
+/* Eight logos in two rows of four (user, 11-30); two per row on narrow phones. */
 .hero-affs.has-logos {
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .875rem clamp(1.25rem, 2.6vw, 2.5rem);
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: center; justify-items: center; align-items: center;
+  gap: .875rem clamp(1.25rem, 2.6vw, 2.5rem);
   margin-top: 1.25rem;
 }
+@media (max-width: 520px) { .hero-affs.has-logos { grid-template-columns: repeat(2, auto); } }
 body:not([data-theme="cream"]) .hero-logo img { filter: brightness(0) invert(1); opacity: .92; }
 .hero-logo { display: inline-flex; align-items: flex-start; gap: .2rem; }
 .hero-logo img { display: block; width: auto; height: calc(var(--h) * clamp(.46px, .22px + .036vw, .74px)); }
@@ -752,6 +755,18 @@ body[data-theme="cream"] .hero .wm-night { display: none; }
 .fl-stat b { font: var(--display-w) 2rem/1 var(--display); letter-spacing: -.02em; color: var(--tomato); font-variant-numeric: tabular-nums; }
 .fl-stat span { font: 400 var(--t-label)/1.4 var(--mono); color: var(--muted); }
 .fl-body { font-size: var(--t-small); color: var(--muted); }
+
+/* 05 Sim to real: one card per failure, the simulated clip above the real one (11-30). */
+.sr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tile-gap); margin-top: var(--tile-gap); }
+.sr-card { display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: clamp(1rem, 2.4vw, 1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); }
+.sr-card h3 { font: var(--display-w) var(--t-sub)/1.15 var(--display); letter-spacing: -.01em; }
+.sr-short { margin-top: -.375rem; font: 400 var(--t-label)/1.4 var(--mono); color: var(--tomato); }
+.sr-clip { margin: 0; display: grid; gap: .375rem; }
+.sr-clip figcaption { display: flex; justify-content: space-between; align-items: baseline; font: 500 var(--t-label)/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sr-speed { text-transform: none; letter-spacing: 0; }
+.sr-clip video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); border-radius: var(--r-m); }
+.sr-note { font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
+@media (max-width: 900px) { .sr-grid { grid-template-columns: minmax(0, 1fr); max-width: 36rem; } }
 
 /* 06 Real world. */
 .rwr-points { display: grid; gap: .75rem; margin-top: 1.5rem; max-width: var(--measure); }

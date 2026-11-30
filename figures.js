@@ -457,20 +457,23 @@ window.FIG = (() => {
         <g data-ph="4"><path class="tv-window" d="M180 154V148H255V154"/>${label(217, 141, "Take it off here")}</g>
         ${label(26, 192, "Time on the rack", "start")}`);
     },
-    // The table at the start. Each group of items is cleared at its step.
+    // The v13 table at the start, from above with the robot at the top (configs/scenarios/pho_cleanup_ep1_v13.yaml):
+    // one brush and one towel shared in the middle, a dustpan each, four crumbs and two spills on the middle line
+    // both reach, one crumb and one spill only the human reaches. Each group is cleared at its step.
     cleanup: () => {
-      const crumbs = [[64, 62], [78, 74], [120, 124], [136, 112], [182, 58], [210, 132], [226, 120], [262, 70], [292, 128], [304, 116]];
+      const crumb = ([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${FOOD.pineapple}"/>`;
+      const spill = ([x, y]) => `<ellipse class="tv-spill" cx="${x}" cy="${y}" rx="11" ry="7"/>`;
+      const pan = (y) => `<rect class="tv-dish" x="164" y="${y}" width="32" height="18" rx="3"/>${label(204, y + 13, "Dustpan", "start")}`;
       return art(`<rect class="tv-table" x="20" y="20" width="320" height="160" rx="10"/>
-        ${[100, 180, 260].map((x) => `<path class="tv-zone" d="M${x} 28V172"/>`).join("")}
-        <g data-off="3">${crumbs.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${FOOD.bread}"/>`).join("")}</g>
-        <g data-off="4"><ellipse class="tv-spill" cx="144" cy="66" rx="17" ry="9"/><ellipse class="tv-spill" cx="238" cy="100" rx="13" ry="8"/><ellipse class="tv-spill" cx="66" cy="140" rx="15" ry="8"/></g>
-        <g data-off="2"><circle class="tv-dish" cx="120" cy="150" r="16"/><circle class="tv-dish" cx="214" cy="56" r="16"/></g>
-        <g data-off="1"><circle cx="118" cy="148" r="4" fill="${FOOD.tomato}"/><circle cx="216" cy="58" r="4" fill="${FOOD.pickle}"/></g>
-        <g data-off="0"><rect x="280" y="146" width="30" height="9" rx="4" transform="rotate(-24 295 150)" fill="${FOOD.ketchup}"/>
-        <rect x="30" y="94" width="30" height="9" rx="4" transform="rotate(18 45 98)" fill="${FOOD.swiss}"/></g>
-        <rect class="tv-shared" x="158" y="84" width="46" height="30" rx="5"/>${label(181, 103, "Tray")}
-        <circle class="tv-shared" cx="314" cy="42" r="11"/>${label(314, 67, "Cup")}
-        <rect class="tv-shared" x="28" y="30" width="28" height="24" rx="4"/>${label(42, 69, "Bin")}
+        <path class="tv-zone" d="M28 102H332"/>
+        <g data-off="0">${[[55, 102], [79, 102]].map(crumb).join("")}</g>
+        <g data-off="1">${[[232, 102], [256, 102]].map(crumb).join("")}</g>
+        <g data-off="2">${crumb([80, 154])}</g>
+        <g data-off="3">${[[116, 106], [292, 105]].map(spill).join("")}</g>
+        <g data-off="4">${spill([273, 147])}</g>
+        ${pan(35)}${pan(146)}
+        <rect class="tv-shared" x="150" y="90" width="18" height="24" rx="4"/>${label(159, 84, "Brush")}
+        <rect class="tv-shared" x="187" y="90" width="24" height="24" rx="4"/>${label(199, 128, "Towel")}
         <g class="t-robot">${label(180, 14, "Robot")}</g><g class="t-human">${label(180, 194, "Human")}</g>`);
     },
   };

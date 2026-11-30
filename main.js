@@ -111,7 +111,7 @@
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
     ["Rollouts", "tasks", 2, true], ["Results", "results", 3, true], ["Why robots fail", "failures", 4, true],
-    ["Resources", "resources", 0, false],
+    ["Sim to real", "simreal", 5, true], ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
 
@@ -359,6 +359,21 @@
     <p class="fl-real"><span class="badge">${FL.real.badge}</span>${FL.real.text}</p>
   </div></section>`;
 
+  // 05 Sim to real (11-30): each failure as a simulated clip above a real one. Clips loop silently and play only while visible.
+  const SR = C.simReal;
+  const srClip = (m, lab, name) => `<figure class="sr-clip">
+      <figcaption><span class="sr-lab">${lab}</span><span class="sr-speed">${m.speed}</span></figcaption>
+      <video src="${m.src}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${name}, ${lab.toLowerCase()}"></video>
+      <p class="sr-note">${m.note}</p>
+    </figure>`;
+  const simReal = SR ? `<section class="pad" id="simreal"><div class="wrap">
+    ${head({ n: 5, title: SR.kicker, claim: SR.claim, body: SR.body })}
+    <div class="sr-grid">${SR.items.map((it) => `<article class="sr-card" data-r>
+      <h3>${it.name}</h3><p class="sr-short">${it.short}</p>
+      ${srClip(it.sim, SR.simLabel, it.name)}${srClip(it.real, SR.realLabel, it.name)}
+    </article>`).join("")}</div>
+  </div></section>` : "";
+
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
   const rwSetup = (L) => {
     const cap = (x1, y1, x2, y2) => `<path class="k-cap-o" d="M${x1} ${y1}L${x2} ${y2}"/><path class="k-cap-i" d="M${x1} ${y1}L${x2} ${y2}"/>`;
@@ -465,7 +480,7 @@
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${simReal}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 
@@ -915,6 +930,7 @@
 
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
+  $$(".sr-clip video").forEach((v) => videoObserver.observe(v));
 
   (function realSlider() {
     const slides = $$(".rw-slide");

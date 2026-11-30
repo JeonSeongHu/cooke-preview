@@ -141,4 +141,39 @@ Object.assign(window.CONTENT, {
     ],
     note: "Given the small number of participants and trials, the paper regards this evaluation as preliminary.",
   },
+
+  /* 05 Same failures, sim and real (11-30, user): the paper's supplement figure (Fig. sim_real_pairs: inference delays,
+   * manipulation errors, reasoning failures) as matched clips, all Canapé. Sim: Isaac Sim table camera of the paper's
+   * runs (isaac_pp, 4× as rendered). Real: the real-robot overhead camera (cam_high) of the Rollout Studio trials, cut
+   * at the moment the participant reacts. media/simreal/; how they were cut: the commit message. */
+  simReal: {
+    kicker: "Sim to real",
+    claim: "The same failures, <em>in simulation and in the real world.</em>",
+    body: "Each pair shows one failure from the paper in a simulated Canapé episode and in a real one with a human participant. In both, the human loses time to the robot in the same way.",
+    simLabel: "Simulation",
+    realLabel: "Real world",
+    items: [
+      {
+        name: "High inference latency", short: "The arm stays in the human's reach",
+        sim: { src: "media/simreal/latency_sim.mp4", poster: "media/simreal/latency_sim.jpg", speed: "4×",
+          note: "Claude Opus 5.5, latency-aware. The human asks the robot to move its arm; it answers ten simulated seconds later." },
+        real: { src: "media/simreal/latency_real.mp4", poster: "media/simreal/latency_real.jpg", speed: "8×",
+          note: "Gemini 4 Argon. The right arm reaches across the plates and stays there until the participant asks it to move away." },
+      },
+      {
+        name: "Imprecise manipulation", short: "Items land in the wrong place",
+        sim: { src: "media/simreal/manip_sim.mp4", poster: "media/simreal/manip_sim.jpg", speed: "4×",
+          note: "GPT-6 Astra. The shrimp slips onto the plate beside its base instead of on it." },
+        real: { src: "media/simreal/manip_real.mp4", poster: "media/simreal/manip_real.jpg", speed: "4×",
+          note: "Gemini 4 Argon. The robot drops a shrimp the wrong way, and the participant has to fix it." },
+      },
+      {
+        name: "Insufficient planning", short: "It keeps retrying instead of handing over",
+        sim: { src: "media/simreal/retry_sim.mp4", poster: "media/simreal/retry_sim.jpg", speed: "4×",
+          note: "GPT-6 Astra. It tries a loose shrimp again and again before it asks the human to place it." },
+        real: { src: "media/simreal/retry_real.mp4", poster: "media/simreal/retry_real.jpg", speed: "8×",
+          note: "Claude Opus 5.5. It keeps going for a cracker until the participant takes over: “you are so late, I will pick for you.”" },
+      },
+    ],
+  },
 });
