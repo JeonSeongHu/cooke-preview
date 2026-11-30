@@ -9,10 +9,10 @@ Object.assign(window.CONTENT, {
   demo: {
     kicker: "Demo",
     play: "Watch the 2-minute video",
-    /* 11-30 (user): the final cut with a new real-world opening: a real Canapé robot rollout (4x) under the only caption
-     * "Are current robots ready to collaborate with real humans?", then the cut as before (2:21). See
-     * projectpage/build/demo_open/README.md. v11240300-d.mp4 is the unchanged cut. */
-    src: "media/v11240300-r.mp4",
+    /* 11-30 (user): the final cut with a new opening: a real latency-free Canapé rollout (person and robot both working)
+     * that blends into the same task in simulation, under the only caption "Are current robots ready to collaborate with
+     * real humans?", then the cut as before (2:21). See projectpage/build/demo_open/README.md. */
+    src: "media/v11240300-s.mp4",
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
