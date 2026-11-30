@@ -93,10 +93,10 @@ window.CONTENT = {
     /* The link in the button row (leaderboard.html). */
     leaderboard: { label: "Leaderboard", note: "Every agent, every task, four modes", href: "leaderboard.html" },
     /* Silent 24 s loop behind the title (11-30): six tiles in a 3×2 grid, one per task switching between its Isaac Sim
-     * clip and its real-world clip (Cleanup in v13), with Cleanup bottom-left and, bottom-right, a tile cycling the robot head camera of all five tasks. Built by
+     * clip and its real-world clip (Cleanup in v13), bottom row S'mores, Cleanup and a tile cycling the robot head camera of all five tasks. Built by
      * projectpage/build/bg6/build_bg6.py (tile list: tiles_bg6.txt). */
     /* ?v= changes the URL whenever the file is replaced, so browsers do not keep showing a cached copy. */
-    media: { src: "media/cooke_bg_6tasks_sim_real_loop_720p.mp4?v=2", poster: "media/cooke_bg_6tasks_sim_real_loop_720p.jpg?v=2", autoplay: true, label: "The five kitchen tasks in simulation and in the real world, and the simulated human, looping" },
+    media: { src: "media/cooke_bg_6tasks_sim_real_loop_720p.mp4?v=3", poster: "media/cooke_bg_6tasks_sim_real_loop_720p.jpg?v=3", autoplay: true, label: "The five kitchen tasks in simulation and in the real world, and the simulated human, looping" },
   },
 
   /*
