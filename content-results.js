@@ -87,7 +87,7 @@ Object.assign(window.CONTENT, {
   },
 
   failures: {
-    kicker: "Robot Failures",
+    kicker: "Robot Failures in Sim. and Real.",
     /* Short headline like the other sections (11-30, user); the paper's sentence: no single capability bottleneck, but
      * imprecise manipulation, insufficient planning and high latency compounding. */
     claim: "Manipulation, planning and latency failures <em>compound.</em>",

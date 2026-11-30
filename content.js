@@ -415,7 +415,7 @@ window.CONTENT = {
    * are spread evenly after `sync.intro` seconds; `rounds` is how many times the steps repeat.
    */
   tasks: {
-    kicker: "Rollouts",
+    kicker: "Rollout Episodes",
     heading: "Watch a robot and a human <em>collaborate.</em>",
     body: "Pick a task. The video is the robot's view, with the chat beside it. Under the video, <b>latency</b> sets whether the world waits while the robot thinks, and <b>comm.</b> sets whether the two can send messages. On the right is the same task on the real robot.",
     /* Earlier body, kept for reference: "Every task runs in four evaluation modes. With <b>latency off</b> (latency-free), the simulation pauses while the robot's model computes, which isolates decision quality; with <b>latency on</b> (latency-aware), the world keeps running and the human keeps working. With communication off, the agents coordinate only by watching. The videos here run with <b>communication on</b>; switch latency under each video." */
