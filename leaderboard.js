@@ -56,7 +56,6 @@
           <div class="lb-ctl">
             <label><span>${L.modeLabel}</span>${seg("lb-mode", L.modeLabel, Object.entries(L.modeNames), L.defaultMode)}</label>
             <label><span>${L.rankLabel}</span>${seg("lb-rankby", L.rankLabel, L.ranks, "S")}</label>
-            <label><span>${L.taskLabel}</span>${seg("lb-metric", L.taskLabel, L.metrics, "S")}</label>
           </div>
         </div>
         <div class="lb-card"><div class="lb-scroll"><table class="lb-table" id="lb-table"></table></div></div>
@@ -170,7 +169,7 @@
   const syncRank = () => $$("#lb-rankby button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === sort.key)));
   segment($("#lb-rankby"), (v) => { sort = { key: v, dir: "desc" }; draw(); });
   segment($("#lb-mode"), (v) => { mode = v; draw(); });
-  segment($("#lb-metric"), (v) => { metric = v; if (!(sort.key in IDX)) sort = { key: "S", dir: "desc" }; draw(); });
+  // 11-30 (user): no "Task columns" switch; the per-task columns always show S.
   $(".lb-tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
