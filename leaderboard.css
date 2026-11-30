@@ -200,3 +200,7 @@
 .lb-table .c-s { width: 8rem; }
 .lb-table td.lb-s span { display: inline-block; min-width: 2.75rem; text-align: right; }
 @media (max-width: 1250px) { .lb-table .c-s { width: 4.25rem; } }
+
+/* 11-30 (user): no bar in the S column, only the value; the column is as narrow as the others. */
+.lb-table .c-s { width: 4.5rem; }
+@media (max-width: 1250px) { .lb-table .c-s { width: 4.25rem; } }

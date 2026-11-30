@@ -81,10 +81,6 @@
   let metric = "S";
   let sort = { key: "S", dir: "desc" };
 
-  // A small diverging bar for S, on one scale for the whole table: 0 is the human alone, 1 two humans.
-  const lo = -4.5;
-  const at = (v) => ((Math.max(lo, Math.min(1, v)) - lo) / (1 - lo)) * 100;
-  const sbar = (v) => v == null ? "" : `<span class="lb-sbar" aria-hidden="true"><i class="${v < 0 ? "is-neg" : "is-pos"}" style="left:${Math.min(at(0), at(v)).toFixed(1)}%;width:${Math.abs(at(v) - at(0)).toFixed(1)}%"></i><b style="left:${at(0).toFixed(1)}%"></b></span>`;
   const helps = (c) => c && c[0] > 0 && c[1] < 1;
 
   const valueOf = (m, key) => {
@@ -122,14 +118,14 @@
       const c = m.modes[mode];
       const all = c.all;
       return `<tr${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
-        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === "S" ? " lb-s" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `${sbar(v)}<span>${num(v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
+        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === "S" ? " lb-s" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${num(v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
         ${D.tasks.map((t) => { const v = c.tasks[t.id]; const g = t === D.tasks[0] ? " lb-g" : ""; return v ? `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`; }).join("")}
       </tr>`;
     }).join("");
     const muted = rest.map((m) => `<tr class="lb-off">${model(m, null)}<td colspan="${6 + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
     const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
-      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${["D", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `${sbar(vals.S)}<span>${num(vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
+      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${["D", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${num(vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
       ${D.tasks.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${per(t.id)}</td>`).join("")}</tr>`;
     // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-d"><col class="c-s"><col class="c-b"><col class="c-w"><col class="c-c"><col class="c-r">${D.tasks.map(() => '<col class="c-t">').join("")}</colgroup>`;
