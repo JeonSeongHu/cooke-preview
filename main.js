@@ -433,6 +433,7 @@
   const K = C.contrib;
   const rowVisual = (r) => {
     if (r.kind === "tasks") return `<div class="cb-thumbs">${C.tasks.items.map((t, i) => `<button type="button" data-v="${i}" aria-label="${r.go}: ${t.name}"><img src="${r.thumbs[i]}" alt="" loading="lazy"><span class="ro-tag">${pad(i + 1)} ${t.name}</span></button>`).join("")}</div>`;
+    if (r.kind === "human" && window.PARTNER && r.anim) return PARTNER.markup(r.anim);
     if (r.kind === "human") return `<div class="cr-human">
         <img src="${r.image}" alt="${r.alt}" loading="lazy">
         <ol>${(r.steps || C.benchmark.human.steps).map(([name, tone, line], i) => `<li class="t-${tone}"><b><span>${pad(i + 1)}</span>${name}</b><p>${line}</p></li>`).join("")}</ol>
@@ -443,6 +444,7 @@
         <thead><tr><th></th>${r.cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>
         <tbody>${r.rows.map(([k, note, cells]) => `<tr><th scope="row"><b>${k}</b><span>${note}</span></th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
       </table>`;
+    if (r.kind === "real" && window.REALROW && r.cycle) return REALROW.markup(r.cycle);
     if (r.kind === "real") return `<div class="cr-pair" role="img" aria-label="${r.alt}">${r.pair.map(([src, tag]) => `<figure><img src="${src}" alt="" loading="lazy"><span class="ro-tag">${tag}</span></figure>`).join("")}</div>`;
     return "";
   };
@@ -1005,6 +1007,10 @@
 
   const modesRow = C.contrib.rows.find((r) => r.kind === "modes");
   $$(".cr-media .md").forEach((el) => MODES.wire(el, modesRow.anim));
+  // 11-30: the human partner's decision loop and the five tasks in simulation and the real world (partner.js).
+  const humanRow = C.contrib.rows.find((r) => r.kind === "human"), realRow = C.contrib.rows.find((r) => r.kind === "real");
+  if (window.PARTNER) $$(".cr-media .pt").forEach((el) => PARTNER.wire(el, humanRow.anim));
+  if (window.REALROW) $$(".cr-media .rr").forEach((el) => REALROW.wire(el, realRow.cycle));
 
   /* ---------- Benchmark cards: a task thumbnail opens that task's rollout ---------- */
 

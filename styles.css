@@ -1295,3 +1295,55 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 
 /* The per-case caption repeats the two notes under the clips, so it is kept only as the thumbnail tooltip (11-30). */
 .fx > .fx-cap { display: none; }
+
+
+/* 01 Benchmark, partner row (11-30): the simulated human's decision loop, animated (partner.js). */
+.pt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .75rem; align-items: stretch; }
+.pt-fig { position: relative; margin: 0; min-height: 15rem; }
+.pt-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-m); }
+.pt-say { position: absolute; left: 50%; top: 12%; max-width: 85%; transform: translate(-50%, 6px); padding: .5rem .75rem; border-radius: .875rem .875rem .875rem .25rem; background: #fff; color: #1a1714; font: 500 var(--t-small)/1.35 var(--body); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); opacity: 0; transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.pt-say.is-on { opacity: 1; transform: translate(-50%, 0); }
+.pt-src { position: absolute; left: .5rem; bottom: .5rem; padding: .25rem .5rem; border-radius: 999px; background: rgba(20, 18, 16, .6); color: #fff; font: 500 .6875rem/1 var(--mono); }
+.pt-steps { display: grid; gap: .375rem; margin: 0; padding: 0; list-style: none; }
+.pt-step { position: relative; display: grid; grid-template-columns: auto 1fr; gap: .625rem; padding: .625rem .75rem; border-radius: .625rem; background: var(--surface); border-left: 3px solid var(--line); overflow: hidden; opacity: .5; transition: opacity .3s ease, border-color .3s ease, background .3s ease; }
+.pt-step.t-human { --c: var(--human); } .pt-step.t-cool { --c: var(--cool); } .pt-step.t-avatar { --c: var(--robot); }
+.pt-step.is-done { opacity: .85; border-left-color: var(--c); }
+.pt-step.is-on { opacity: 1; border-left-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--surface)); }
+.pt-step.is-bad { border-left-color: var(--tomato); }
+.pt-step.is-bad .pt-txt { color: var(--tomato); font-weight: 600; }
+.pt-step.is-good .pt-txt { color: var(--robot); font-weight: 600; }
+.pt-no { font: 500 var(--t-label)/1.5 var(--mono); color: var(--c); }
+.pt-step b { font-weight: 650; margin-right: .5rem; }
+.pt-who { font: 400 var(--t-label)/1 var(--mono); color: var(--muted); }
+.pt-txt { margin-top: .25rem; min-height: 1.35em; font-size: var(--t-small); line-height: 1.35; }
+.pt-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--c); }
+.pt-step.is-on .pt-bar { animation: pt-fill 1.9s linear forwards; }
+@keyframes pt-fill { to { width: 100%; } }
+.pt-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; font: 400 var(--t-label)/1.4 var(--mono); color: var(--muted); }
+.pt-count { color: var(--fg); font-weight: 500; }
+.pt[data-ok="false"] .pt-count { color: var(--tomato); }
+@media (max-width: 640px) { .pt { grid-template-columns: minmax(0, 1fr); } .pt-fig { min-height: 13rem; } }
+@media (prefers-reduced-motion: reduce) { .pt-step.is-on .pt-bar { animation: none; width: 100%; } }
+
+/* 01 Benchmark, real-world row (11-30): the five tasks in turn, simulation beside the real kitchen (partner.js). */
+.rr { display: grid; gap: .75rem; }
+.rr-stage { position: relative; aspect-ratio: 2 / 1; }
+.rr-slide { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; opacity: 0; transition: opacity .6s ease; }
+.rr-slide.is-on { opacity: 1; }
+.rr-slide figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-m); background: var(--line); }
+.rr-slide img { width: 100%; height: 100%; object-fit: cover; }
+.rr-tag { position: absolute; left: .5rem; top: .5rem; padding: .3rem .5rem; border-radius: 999px; background: rgba(194, 58, 34, .85); color: #fff; font: 500 .6875rem/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.rr-tag.is-real { background: rgba(20, 18, 16, .62); }
+.rr-note { position: absolute; right: .5rem; bottom: .5rem; padding: .25rem .5rem; border-radius: 999px; background: rgba(20, 18, 16, .62); color: #fff; font: 400 .6875rem/1 var(--mono); }
+.rr-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .375rem; }
+.rr-nav button { position: relative; padding: .5rem .25rem .625rem; border: 0; border-top: 2px solid var(--line); background: none; color: var(--muted); font: 500 var(--t-label)/1.2 var(--mono); text-align: left; cursor: pointer; }
+.rr-nav button i { position: absolute; left: 0; top: -2px; height: 2px; width: 0; background: var(--tomato); }
+.rr-nav button[aria-pressed="true"] { color: var(--fg); }
+.rr-nav button[aria-pressed="true"] i { width: 100%; }
+.rr-nav button.is-run i { width: 0; animation: rr-fill var(--dur, 3.5s) linear forwards; }
+@keyframes rr-fill { to { width: 100%; } }
+.rr-same { display: flex; flex-wrap: wrap; gap: .375rem; margin: 0; padding: 0; list-style: none; }
+.rr-same li { padding: .3rem .625rem; border-radius: 999px; border: 1px solid var(--line); font: 500 var(--t-label)/1.2 var(--mono); color: var(--fg); }
+.rr-same li::before { content: "= "; color: var(--robot); }
+.rr-same li.is-diff::before { content: "≠ "; color: var(--tomato); }
+@media (max-width: 640px) { .rr-stage { aspect-ratio: 4 / 3; } .rr-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; } .rr-nav button { font-size: .625rem; } }

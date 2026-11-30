@@ -77,7 +77,9 @@ Object.assign(window.CONTENT, {
 
   failures: {
     kicker: "Collaborative Failures",
-    claim: "Collaborative failures arise not from a single robot capability bottleneck but from the compounding effects of <em>imprecise manipulation, insufficient planning, and high latency.</em>",
+    /* Short headline like the other sections (11-30, user); the paper's sentence: no single capability bottleneck, but
+     * imprecise manipulation, insufficient planning and high latency compounding. */
+    claim: "Manipulation, planning and latency failures <em>compound.</em>",
     body: "Each failure on its own is minor, but when both partners work in the same space, every one of them costs the human time.",
     /* One line on the real world under the cards (from realWorld: points and stats). */
     real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores correlate strongly across the 40 combinations. This is preliminary: we ran only a small number of trials." },

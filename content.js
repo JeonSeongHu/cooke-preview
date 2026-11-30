@@ -289,10 +289,10 @@ window.CONTENT = {
       title: "Human simulator",
       lead: "A simulated person that <em>adapts like a partner and replays like a script.</em>",
       steps: [
-        ["Observe", "human", "Its own camera view, the dialogue and the recipe."],
-        ["Propose", "human", "A vision-language model (Qwen3.5-9B) picks the next subtask, and a message if needed."],
-        ["Validate", "cool", "A state engine checks the subtask against the task state."],
-        ["Execute", "cool", "The engine runs it as a verified whole-body skill, or sends it back."],
+        ["Observation", "human", "Its own camera view, the dialogue and the recipe."],
+        ["Decision", "human", "A vision-language model (Qwen3.5-9B) picks the next subtask, and a message if needed."],
+        ["Validation", "cool", "A state engine checks the subtask against the task state."],
+        ["Execution", "cool", "The engine runs it as a verified whole-body skill, or sends it back."],
       ],
     },
   },
@@ -319,7 +319,24 @@ window.CONTENT = {
         body: "The simulated human is run by a vision-language model that decides what to do next. A state engine checks each decision before the avatar acts it out, so runs are reproducible.",
         image: "media/figure1/task-smores-sim.webp", alt: "The simulated human standing at the S'mores table across from the robot",
         /* Short labels for the four steps beside the still; the full sentences are in the Human simulator section. */
-        steps: [["Observe", "human", "its view, the chat, the recipe"], ["Propose", "human", "the VLM picks a subtask"], ["Validate", "cool", "the state engine checks it"], ["Execute", "cool", "the avatar carries it out"]],
+        steps: [["Observation", "human", "its view, the chat, the recipe"], ["Decision", "human", "the VLM picks a subtask"], ["Validation", "cool", "the state engine checks it"], ["Execution", "cool", "the avatar carries it out"]],
+        /* Animated decision loop (partner.js). Two decisions from the Canapé episode of Claude Opus 5.5, latency-aware,
+         * comm. on (final run 396766): at 90 s the human starts the ham-and-cheese canapé on plate 3 while the robot's
+         * arm is there, asks at 95 s "Could you move your arm out of my way, please?", the robot moves back at 105 s and
+         * the human reports "I'm done on plate three" at 124 s. Rule: supplement B (pause 1 s, ask, give up after 15 s). */
+        anim: {
+          image: "media/figure1/task-canape-sim.webp", alt: "The simulated human at the Canapé table across from the robot",
+          source: "Example from a Canapé episode", every: 1.9,
+          steps: [["Observation", "human"], ["Decision", "human"], ["Validation", "cool"], ["Execution", "avatar"]],
+          who: { human: "VLM", cool: "state engine", avatar: "avatar" },
+          rule: "Blocked? The human pauses 1 s, asks the robot to move, and gives the step up after 15 s.",
+          scenes: [
+            { ok: false, say: "Could you move your arm out of my way, please?",
+              text: ["The robot's arm is over plate 3.", "Build the ham-and-cheese canapé on plate 3.", "✕ Blocked: the robot's arm is in the way.", "Pauses 1 s, then asks the robot to move."] },
+            { ok: true, say: "I'm done on plate three.",
+              text: ["The robot: “Sorry, moving back now.”", "Build the ham-and-cheese canapé on plate 3.", "✓ Allowed: plate 3 is free.", "The avatar places the cheese and the ham."] },
+          ],
+        },
       },
       {
         kind: "modes", role: "Protocol", title: "Four evaluation modes",
@@ -369,6 +386,19 @@ window.CONTENT = {
         body: "We also run every task with the real robot and a real person in place of the simulated human. The robot, prompt and scoring are unchanged, so the two sets of scores can be compared.",
         pair: [["media/figure1/task-canape-sim.webp", "Simulation"], ["media/figure1/task-canape-real.webp", "Real world"]],
         alt: "The Canapé table in simulation and in the real world",
+        /* The five tasks one after another, simulation beside the real kitchen (partner.js REALROW). Cleanup's real
+         * table is the earlier layout; its simulated still is the v13 table. "Latency-aware only": supplement Tab. main_real. */
+        cycle: {
+          every: 3.5, simLabel: "Simulation", realLabel: "Real world",
+          items: [
+            { name: "Sandwich", sim: "media/figure1/task-sandwich-sim.webp", real: "media/figure1/task-sandwich-real.webp" },
+            { name: "Canapé", sim: "media/figure1/task-canape-sim.webp", real: "media/figure1/task-canape-real.webp" },
+            { name: "Fruit Skewer", sim: "media/figure1/task-fruit-sim.webp", real: "media/figure1/task-fruit-real.webp" },
+            { name: "S'mores", sim: "media/figure1/task-smores-sim.webp", real: "media/figure1/task-smores-real.webp" },
+            { name: "Cleanup", sim: "media/overview_task-5-cleanup_v13.jpg", real: "media/figure1/task-cleanup-real.webp", note: "earlier Cleanup table" },
+          ],
+          same: [["same", "Same robot, prompt and metrics"], ["same", "All five tasks"], ["diff", "A real person replaces the simulated human"], ["diff", "Latency-aware only: a real person cannot be paused"]],
+        },
       },
     ],
   },
