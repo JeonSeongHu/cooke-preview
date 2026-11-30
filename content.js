@@ -88,7 +88,7 @@ window.CONTENT = {
     links: [
       { label: "Paper", href: null },
       { label: "Code", href: null },
-      { label: "Video", href: "#demo" },
+      /* 11-30 (user): no Video button; the demo video sits right under the TL;DR. */
     ],
     /* The link in the button row (leaderboard.html). */
     leaderboard: { label: "Leaderboard", note: "Every agent, every task, four modes", href: "leaderboard.html" },

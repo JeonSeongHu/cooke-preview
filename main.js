@@ -322,16 +322,19 @@
   };
   const RS2 = C.results;
   const RT = RS2.table;
-  const rtRows = RT.groups.map((g) => `<tbody${g.ref ? ' class="rt-ref"' : ""}>
+  // 11-30: one set of rows per mode ("avg" = the averaged table); the switch above the table shows one set.
+  const rtVals = (mode, name, vals) => mode === "avg" ? vals : (RT.byMode?.[mode]?.[name] || vals.map(() => null));
+  const rtRows = (RT.modes || [["avg"]]).map(([mode]) => RT.groups.map((g) => `<tbody data-mode="${mode}"${mode === "avg" ? "" : " hidden"}${g.ref ? ' class="rt-ref"' : ""}>
     ${g.ref ? "" : `<tr class="rt-group"><th colspan="7" scope="rowgroup">${g.name}</th></tr>`}
-    ${g.rows.map(([name, vals]) => `<tr><th scope="row">${name}</th>${vals.map((v, i) => `<td${i === 1 ? ' class="rt-s"' : ""}>${v ?? RT.na}</td>`).join("")}</tr>`).join("")}
-  </tbody>`).join("");
+    ${g.rows.map(([name, vals]) => `<tr><th scope="row">${name}</th>${(g.ref ? vals : rtVals(mode, name, vals)).map((v, i) => `<td${i === 1 ? ' class="rt-s"' : ""}>${v ?? RT.na}</td>`).join("")}</tr>`).join("")}
+  </tbody>`).join("")).join("");
   const results = `<section class="pad" id="results"><div class="wrap">
     ${head({ n: 3, title: RS2.kicker, claim: RS2.claim, body: RS2.body })}
     <div class="rt">
       ${RS2.keyNames ? `<div class="mk" aria-label="The six metrics">${RS2.keys.map(([k, dir, v]) => `<div class="mk-card">
         <h4><span>${k}</span>${RS2.keyNames[k]} <i>${dir}</i></h4><p>${v.replace(/^[^:]+: /, "")}</p><div class="mk-gl" data-k="${k}" aria-hidden="true">${MK_GLYPH[k] || ""}</div>
       </div>`).join("")}</div><p class="mk-note">${RS2.keyNote}</p>` : `<dl class="rt-keys">${RS2.keys.map(([k, dir, v]) => `<div><dt>${k} <i>${dir}</i></dt><dd>${v}</dd></div>`).join("")}</dl>`}
+      ${RT.modes ? `<div class="rt-modes" role="group" aria-label="Mode">${RT.modes.map(([k, lab], i) => `<button type="button" data-mode="${k}" aria-pressed="${i === 0}">${lab}</button>`).join("")}</div>` : ""}
       <div class="rt-scroll"><table class="rt-table">
         <thead>
           <tr><th rowspan="2" scope="col">${RT.policy}</th>${RT.cols.map(([g, cs]) => `<th colspan="${cs.length}" scope="colgroup">${g}</th>`).join("")}</tr>
@@ -935,6 +938,14 @@
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
   // 03 Results: the metric cards animate when they come into view (proposal F).
+  // 03 Results: the mode switch shows one set of table rows.
+  $(".rt-modes")?.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $$(".rt-modes button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$(".rt-table tbody").forEach((tb) => { tb.hidden = tb.dataset.mode !== b.dataset.mode; });
+  });
+
   (function setupMetricCards() {
     const root = $(".mk");
     if (!root) return;
