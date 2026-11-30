@@ -311,6 +311,15 @@
 
   // 04 Results: the paper's Table 8, one row per policy averaged over the four modes, columns grouped into
   // team, human and robot as in the paper.
+  // 03 Results: tiny animated glyphs for the metric cards (proposal F, 11-30). Illustrations of what each metric measures.
+  const MK_GLYPH = {
+    D: `<div class="mk-boxes">${Array.from({ length: 10 }, () => "<i></i>").join("")}</div><small>done · out of time</small>`,
+    S: `<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 58 L70 8 L200 3" class="is-two"/><path d="M0 58 L130 6 L200 3" class="is-one"/><path d="M0 58 L60 47 L120 37 L200 20" class="is-rob"/></svg><small><b class="c-two">two humans</b> · <b class="c-one">one human</b> · <b class="c-rob">with robot</b></small>`,
+    B: `<div class="mk-bars"><div>one human<i data-w="80"></i></div><div>two humans<i data-w="40"></i></div><div>with robot<i data-w="94" class="is-rob"></i></div></div>`,
+    W: `<div class="mk-stack"><i data-w="55" class="is-blk"></i><i data-w="25" class="is-wai"></i><i data-w="12" class="is-fix"></i></div><small>blocked · waiting · fixing</small>`,
+    C: `<div class="mk-stack"><i data-w="18" class="is-robot"></i><i data-w="82" class="is-human"></i></div><small>robot · human</small>`,
+    R: `<div class="mk-stack is-tall"><i data-w="72" class="is-think"></i><i data-w="10" class="is-move"></i></div><small>thinking, then a short move</small>`,
+  };
   const RS2 = C.results;
   const RT = RS2.table;
   const rtRows = RT.groups.map((g) => `<tbody${g.ref ? ' class="rt-ref"' : ""}>
@@ -320,7 +329,9 @@
   const results = `<section class="pad" id="results"><div class="wrap">
     ${head({ n: 3, title: RS2.kicker, claim: RS2.claim, body: RS2.body })}
     <div class="rt">
-      <dl class="rt-keys">${RS2.keys.map(([k, dir, v]) => `<div><dt>${k} <i>${dir}</i></dt><dd>${v}</dd></div>`).join("")}</dl>
+      ${RS2.keyNames ? `<div class="mk" aria-label="The six metrics">${RS2.keys.map(([k, dir, v]) => `<div class="mk-card">
+        <h4><span>${k}</span>${RS2.keyNames[k]} <i>${dir}</i></h4><p>${v.replace(/^[^:]+: /, "")}</p><div class="mk-gl" data-k="${k}" aria-hidden="true">${MK_GLYPH[k] || ""}</div>
+      </div>`).join("")}</div><p class="mk-note">${RS2.keyNote}</p>` : `<dl class="rt-keys">${RS2.keys.map(([k, dir, v]) => `<div><dt>${k} <i>${dir}</i></dt><dd>${v}</dd></div>`).join("")}</dl>`}
       <div class="rt-scroll"><table class="rt-table">
         <thead>
           <tr><th rowspan="2" scope="col">${RT.policy}</th>${RT.cols.map(([g, cs]) => `<th colspan="${cs.length}" scope="colgroup">${g}</th>`).join("")}</tr>
@@ -923,6 +934,19 @@
 
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
+  // 03 Results: the metric cards animate when they come into view (proposal F).
+  (function setupMetricCards() {
+    const root = $(".mk");
+    if (!root) return;
+    const run = (on) => {
+      root.classList.toggle("is-run", on);
+      $$("[data-w]", root).forEach((i) => { i.style.width = on ? `${i.dataset.w}%` : "0"; });
+      $$(".mk-boxes i", root).forEach((b, j) => { b.className = ""; if (on) setTimeout(() => { b.className = j < 7 ? "is-ok" : "is-no"; }, 110 * j); });
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return run(true);
+    new IntersectionObserver((es) => es.forEach((e) => run(e.isIntersecting)), { threshold: 0.35 }).observe(root);
+  })();
+
   // 05 Sim to real viewer.
   (function setupFailures() {
     const root = $("#failures .fx");

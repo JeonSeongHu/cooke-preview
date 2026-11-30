@@ -34,6 +34,9 @@ Object.assign(window.CONTENT, {
     claim: "No agent or policy <em>beats the human working alone.</em>",
     body: "Simulation results for every policy, averaged over the four modes. This is Table 8 of the paper; Table 7 has every mode.",
     /* One line per column, worded like the results hub (the full definitions are in the paper). */
+    /* Card titles for the metric key (proposal F, 11-30); the glyphs are illustrations, not data. */
+    keyNames: { D: "Episodes done", S: "Task efficiency", B: "Human burden", W: "Human delayed time", C: "Robot contribution", R: "Robot response" },
+    keyNote: "Glyphs are illustrations of what each metric measures; the numbers are in the table below.",
     keys: [
       ["D", "↑", "runs that finish within the time limit (%)"],
       ["S", "↑", "task efficiency: 0 = one person alone, 1 = two people"],
