@@ -165,3 +165,10 @@
 .lb-table tbody tr.is-top1 { background: color-mix(in srgb, #d4a32a 9%, transparent); }
 .lb-table tbody tr.is-top2 { background: color-mix(in srgb, #9aa1a8 9%, transparent); }
 .lb-table tbody tr.is-top3 { background: color-mix(in srgb, #b8733e 8%, transparent); }
+
+/* 11-30: pooled block D S | B W | C R; the model column keeps its room and the table scrolls when it must. */
+.lb-table { width: max(100%, 76rem); }
+.lb-table .c-model { width: 12.5rem; }
+.lb-table .c-d, .lb-table .c-b, .lb-table .c-c, .lb-table .c-r { width: 3.75rem; }
+.lb-table .c-s { width: 7.5rem; }
+.lb-table .c-w { width: 4rem; }

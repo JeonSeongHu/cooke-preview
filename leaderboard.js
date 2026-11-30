@@ -13,8 +13,11 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const num = (v, d = 2) => (v == null ? "–" : v.toFixed(d).replace("-", "−"));
   const pct = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
-  const fmt = (k, v) => (k === "W" || k === "C" ? pct(v) : num(v));
-  const IDX = { S: 0, B: 1, W: 2, C: 4 };
+  const sec = (v) => (v == null ? "–" : v < 1 ? v.toFixed(2) : v.toFixed(1));
+  const fmt = (k, v) => (k === "W" || k === "C" || k === "D" ? pct(v) : k === "R" ? sec(v) : num(v));
+  const IDX = { S: 0, B: 1, W: 2, C: 4, D: 5, R: 6 };
+  // 11-30: the pooled block follows the project page's Results table: Team D S · Human B W · Robot C R.
+  const POOL = [["team", ["D", "S"]], ["human", ["B", "W"]], ["robot", ["C", "R"]]];
   document.body.dataset.theme = "cream";
 
   const wordmark = () => `<span class="wm" role="img" aria-label="COOK·E"><svg viewBox="0 0 1400 248" aria-hidden="true">
@@ -92,7 +95,7 @@
     const t = c.tasks[key];
     return t ? t[IDX[metric]] : null;
   };
-  const better = (key) => (["S", "C"].includes(key in IDX ? key : metric) ? "desc" : "asc");
+  const better = (key) => (["S", "C", "D"].includes(key in IDX ? key : metric) ? "desc" : "asc");
 
   const head = (key, label, extra = "") => {
     const on = sort.key === key;
@@ -120,35 +123,32 @@
       const c = m.modes[mode];
       const all = c.all;
       return `<tr${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
-        <td class="lb-num lb-s${helps(all) ? " is-help" : ""}">${sbar(all && all[0])}<span>${num(all && all[0])}</span></td>
-        <td class="lb-num${helps(all) ? " is-help" : ""}">${num(all && all[1])}</td>
-        <td class="lb-num${helps(all) ? " is-help" : ""}">${pct(all && all[2])}</td>
-        <td class="lb-num lb-gap${helps(all) ? " is-help" : ""}">${pct(all && all[4])}</td>
+        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === "S" ? " lb-s" : ""}${j === ks.length - 1 && gi === POOL.length - 1 ? " lb-gap" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `${sbar(v)}<span>${num(v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
         ${D.tasks.map((t) => { const v = c.tasks[t.id]; return v ? `<td class="lb-num lb-t${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na">${L.pendingTask}</td>`; }).join("")}
       </tr>`;
     }).join("");
-    const muted = rest.map((m) => `<tr class="lb-off">${model(m, null)}<td colspan="${4 + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
+    const muted = rest.map((m) => `<tr class="lb-off">${model(m, null)}<td colspan="${6 + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
-    const ref = (name, S, B, W, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
-      <td class="lb-num lb-s">${sbar(S)}<span>${num(S)}</span></td><td class="lb-num">${num(B)}</td><td class="lb-num">${W}</td><td class="lb-num lb-gap">–</td>
+    const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
+      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${j === arr.length - 1 ? " lb-gap" : ""}">${k === "S" ? `${sbar(vals.S)}<span>${num(vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
       ${D.tasks.map((t) => `<td class="lb-num lb-t">${per(t.id)}</td>`).join("")}</tr>`;
     // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
-    const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-s"><col class="c-b"><col class="c-w"><col class="c-w">${D.tasks.map(() => '<col class="c-t">').join("")}</colgroup>`;
+    const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-d"><col class="c-s"><col class="c-b"><col class="c-w"><col class="c-c"><col class="c-r">${D.tasks.map(() => '<col class="c-t">').join("")}</colgroup>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th><th colspan="4" scope="colgroup">${L.cols.pooled}</th><th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th></tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup">${L.cols[g]}</th>`).join("")}<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th></tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
-          ${["S", "B", "W", "C"].map((k, j) => head(k, `${H[k][0]} <small>${H[k][1]}</small>`, j === 3 ? " lb-gap" : "")).join("")}
+          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `${H[k][0]} <small>${H[k][1]}</small>`, j === arr.length - 1 ? " lb-gap" : "")).join("")}
           ${D.tasks.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t" : " lb-t")).join("")}
         </tr>
       </thead>
-      <tbody>${body}${muted}</tbody>
       <tbody class="lb-refs">
-        <tr class="lb-refhead"><th colspan="${7 + tcount}" scope="rowgroup">${L.refs.title}</th></tr>
-        ${ref(L.refs.hh, 1, hhB.all, "–", (k) => (metric === "S" ? num(1) : metric === "B" ? num(hhB[k]) : "–"))}
-        ${ref(L.refs.h, 0, 1, "0%", () => (metric === "S" ? num(0) : metric === "B" ? num(1) : "0%"))}
-      </tbody>`;
+        <tr class="lb-refhead"><th colspan="${9 + tcount}" scope="rowgroup">${L.refs.title}</th></tr>
+        ${ref(L.refs.h, { D: 1, S: 0, B: 1, W: 0 }, () => fmt(metric, { D: 1, S: 0, B: 1, W: 0 }[metric] ?? null))}
+        ${ref(L.refs.hh, { D: 1, S: 1, B: hhB.all, W: 0 }, (k) => fmt(metric, { D: 1, S: 1, B: hhB[k], W: 0 }[metric] ?? null))}
+      </tbody>
+      <tbody>${body}${muted}</tbody>`;
   };
 
   table.addEventListener("click", (e) => {
