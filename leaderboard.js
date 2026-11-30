@@ -135,11 +135,11 @@
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-d"><col class="c-s"><col class="c-b"><col class="c-w"><col class="c-c"><col class="c-r">${D.tasks.map(() => '<col class="c-t">').join("")}</colgroup>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g">${L.cols[g]}</th>`).join("")}<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th></tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g">${L.cols[g]}</th>`).join("")}<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th></tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
           ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `${H[k][0]} <small>${H[k][1]}</small>`, ["D", "B", "C"].includes(k) ? " lb-g" : "")).join("")}
-          ${D.tasks.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t" : " lb-t")).join("")}
+          ${D.tasks.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t")).join("")}
         </tr>
       </thead>
       <tbody class="lb-refs">
