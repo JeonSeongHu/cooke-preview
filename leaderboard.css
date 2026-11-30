@@ -204,3 +204,6 @@
 /* 11-30 (user): no bar in the S column, only the value; the column is as narrow as the others. */
 .lb-table .c-s { width: 4.5rem; }
 @media (max-width: 1250px) { .lb-table .c-s { width: 4.25rem; } }
+
+/* 11-30 (user): the title block (heading, stats, buttons) as wide as the table below. */
+.lb-hero .lb-wrap, .lb-top .lb-wrap { max-width: 96rem; padding-inline: clamp(1rem, 2.5vw, 2rem); }
