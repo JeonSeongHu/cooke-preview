@@ -207,3 +207,11 @@
 
 /* 11-30 (user): the title block (heading, stats, buttons) as wide as the table below. */
 .lb-hero .lb-wrap, .lb-top .lb-wrap { max-width: 96rem; padding-inline: clamp(1rem, 2.5vw, 2rem); }
+
+/* 11-30 (user: "# Model Type" too far apart): the model column has a set width and the per-task columns share what is left. */
+.lb-table .c-model { width: 17rem; }
+.lb-table .c-t, .lb-table .c-t:last-child { width: auto; }
+@media (max-width: 1250px) { .lb-table .c-model { width: 13rem; } }
+.lb-table td.lb-num.lb-t, .lb-table thead tr:last-child th.lb-t { text-align: center !important; }
+.lb-table thead th.lb-t button { margin-inline: auto; text-align: center; justify-content: center; }
+.lb-table tr > :last-child.lb-t { padding-right: .625rem; }
