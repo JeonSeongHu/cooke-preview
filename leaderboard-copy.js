@@ -22,9 +22,11 @@ window.BOARD_COPY = {
   },
   defaultMode: "aware-off",
   taskLabel: "Task columns",
-  metrics: [["S", "S"], ["B", "B"], ["W", "W"]],
+  metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
+  rankLabel: "Rank by",
+  ranks: [["S", "S · task efficiency"], ["C", "C · robot contribution"]],
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Four tasks", tasks: "Per task" },
-  heads: { S: ["S", "↑", "Task efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"] },
+  heads: { S: ["S", "↑", "Task efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
   refs: { title: "References", h: "Human-alone (H)", hh: "Two humans (H-H)" },
   pending: "Rollouts still running",
@@ -32,7 +34,7 @@ window.BOARD_COPY = {
   pendingTask: "pending",
   notes: [
     "Medians over every scored run. “Four tasks” pools Sandwich, Canapé, Fruit Skewer and S'mores; Cleanup joins once the agents' rerun is in. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 4.",
-    "Rows are sorted by S. The gap between agents is about the size of one agent's spread over its own rollouts, so the order is not a ranking.",
+    "Rows are sorted by S; switch “Rank by” to C, or click any column head. The gap between agents is about the size of one agent's spread over its own rollouts, so the order is not a ranking.",
     "A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public. On a narrow screen the per-task columns are hidden.",
   ],
 
@@ -56,6 +58,7 @@ window.BOARD_COPY = {
       items: [
         ["S · Task efficiency ↑", "The area under the task-progress curve, placed between the two references: S = 0 matches H, S = 1 matches H-H, and S < 0 indicates less progress over time than the human-alone baseline."],
         ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H: B = 1 for H, B < 1 when the robot takes work off the human, and B ≈ 0.5 for H-H."],
+        ["C · Robot contribution ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
         ["W · Human delayed time ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],
         ["Runs", "Agents: five rollouts per task and mode. VLA policies: three. A run ends at twice the human-alone time and keeps its partial progress."],
       ],
