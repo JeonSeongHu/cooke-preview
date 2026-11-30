@@ -337,27 +337,29 @@
   // simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
   const SR = C.simReal;
   // 04 Why robots fail (11-30, redesign): four slim tabs, two large clips with labels on the frame, one caption.
-  const fxVid = (k) => `<figure class="fx-vid" data-side="${k}">
-      <video muted loop playsinline preload="metadata"></video>
-      <span class="fx-tag"></span><span class="fx-meta"></span>
-    </figure>`;
+  const fxVid = (k) => `<div class="fx-col" data-side="${k}">
+      <figure class="fx-vid"><video muted loop playsinline preload="metadata"></video><span class="fx-tag"></span><span class="fx-meta"></span></figure>
+      <p class="fx-n"></p>
+    </div>`;
   const FL = C.failures;
   const failures = `<section class="pad" id="failures"><div class="wrap">
     ${head({ n: 4, title: FL.kicker, claim: FL.claim })}
     <div class="fx" data-r>
+      <p class="fx-hint">${FL.pick || ""}</p>
       <div class="fx-pick" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fx-tab" data-t="${it.key}" aria-selected="${i === 0}">
-        <b>${it.stat}</b><span class="fx-name">${it.short}</span><span class="fx-sub">${it.sub}</span>
+        <b>${it.tab || it.stat}</b><span class="fx-name">${it.short}</span><span class="fx-sub">${it.sub}</span>
+        <span class="fx-go">${SR.items.filter((x) => x.type === it.key).length} cases<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>`).join("")}</div>
       <p class="fx-line"></p>
       <div class="fx-stage">${fxVid("sim")}${fxVid("real")}</div>
-      <div class="fx-bar">
-        <button type="button" class="fx-nav" data-d="-1" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <p class="fx-cap" aria-live="polite"></p>
-        <span class="fx-count"></span>
-        <button type="button" class="fx-nav" data-d="1" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="fx-cap" aria-live="polite"></p>
+      <div class="fx-more">
+        <div class="fx-more-head">
+          <span class="fx-count"></span>
+          <span class="fx-btns"><button type="button" class="fx-nav" data-d="-1" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fx-nav is-next" data-d="1">Next case<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>
+        </div>
+        <div class="fx-dots" role="group" aria-label="Case"></div>
       </div>
-      <div class="fx-dots" role="group" aria-label="Case"></div>
-      <details class="fx-more"><summary>What happens</summary><p class="fx-n" data-side="sim"></p><p class="fx-n" data-side="real"></p></details>
     </div>
     <p class="fx-foot">${FL.foot || ""}</p>
   </div></section>`;
@@ -931,21 +933,21 @@
       const list = cases(), it = list[idx]; if (!it) return;
       $(".fx-line", root).textContent = C.failures.items.find((f) => f.key === type).line;
       ["sim", "real"].forEach((k, j) => {
-        const m = it[k], fig = $(`.fx-vid[data-side="${k}"]`, root), v = vids[j];
+        const m = it[k], col = $(`.fx-col[data-side="${k}"]`, root), fig = $(".fx-vid", col), v = vids[j];
         const lab = it.labels?.[j] || (k === "sim" ? "Sim" : "Real");
         $(".fx-tag", fig).textContent = `${lab} · ${m.speed}`;
         $(".fx-meta", fig).textContent = `${it.task} · ${m.robot}`;
-        $(`.fx-n[data-side="${k}"]`, root).innerHTML = `<b>${lab}.</b> ${m.note} <span>${m.robot} · ${m.mode}</span>`;
+        $(".fx-n", col).innerHTML = `${m.note}<span>${m.robot} · ${m.mode}</span>`;
         v.poster = m.poster; v.src = m.src; v.currentTime = 0;
         v.setAttribute("aria-label", `${it.task}, ${lab}: ${it.cap || m.note}`);
         if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
       });
       $(".fx-cap", root).textContent = it.cap || it.sim.note;
-      $(".fx-count", root).textContent = `${idx + 1} / ${list.length}`;
+      $(".fx-count", root).innerHTML = `<b>Case ${idx + 1}</b> of ${list.length} · ${it.task}<span>click a clip below to see the others</span>`;
       $$(".fx-dots button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
     };
     const dots = () => {
-      $(".fx-dots", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" aria-label="${it.task}, case ${i + 1}" title="${it.task}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"></button>`).join("");
+      $(".fx-dots", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" aria-label="${it.task}, case ${i + 1}" title="${it.cap || it.task}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"><span>${i + 1} · ${it.task}</span></button>`).join("");
     };
     root.addEventListener("click", (e) => {
       const tab = e.target.closest(".fx-tab"), dot = e.target.closest(".fx-dots button"), nav = e.target.closest(".fx-nav");

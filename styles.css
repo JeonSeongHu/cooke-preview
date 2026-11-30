@@ -1267,3 +1267,31 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
   .fx-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fx-stage { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* 04 redesign, round 2 (11-30): notes under each clip, explicit case browser, clickable-looking tabs. */
+.fx-hint { font: 500 var(--t-label)/1 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.fx-tab { position: relative; padding-bottom: 2.25rem; box-shadow: 0 1px 0 var(--line); }
+.fx-tab:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .08); }
+.fx-go { position: absolute; left: 1rem; bottom: .75rem; display: inline-flex; align-items: center; gap: .25rem; font: 600 var(--t-label)/1 var(--mono); color: var(--tomato); }
+.fx-go svg { width: .875rem; height: .875rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fx-tab[aria-selected="true"] .fx-go { color: var(--bg); }
+.fx-col { display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.fx-col .fx-n { margin: 0; color: var(--fg); }
+.fx-col .fx-n span { color: var(--muted); margin-top: .25rem; }
+.fx-cap { font: 600 var(--t-body)/1.4 var(--body); }
+.fx-more { display: grid; gap: .625rem; padding: .875rem 1rem 1rem; border: 1px solid var(--line); border-radius: var(--r-m); }
+.fx-more-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.fx-count { font: 400 var(--t-small)/1.3 var(--body); color: var(--muted); }
+.fx-count b { color: var(--fg); }
+.fx-count span { display: block; font: 400 var(--t-label)/1.3 var(--mono); }
+.fx-btns { display: inline-flex; gap: .5rem; }
+.fx-nav.is-next { width: auto; padding: 0 .875rem 0 1rem; gap: .25rem; display: inline-flex; border-radius: 999px; background: var(--fg); color: var(--bg); border-color: var(--fg); font: 600 var(--t-label)/1 var(--mono); }
+.fx-nav.is-next:hover { background: var(--tomato); border-color: var(--tomato); }
+.fx-dots button { width: 6.5rem; display: grid; gap: .25rem; text-align: left; }
+.fx-dots button span { font: 400 .6875rem/1.2 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-dots button[aria-pressed="true"] span { color: var(--tomato); }
+.fx-dots img { opacity: .6; }
+
+/* The per-case caption repeats the two notes under the clips, so it is kept only as the thumbnail tooltip (11-30). */
+.fx > .fx-cap { display: none; }

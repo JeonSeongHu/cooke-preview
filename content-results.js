@@ -82,7 +82,8 @@ Object.assign(window.CONTENT, {
     /* One line on the real world under the cards (from realWorld: points and stats). */
     real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores correlate strongly across the 40 combinations. This is preliminary: we ran only a small number of trials." },
     /* One footnote line under the viewer (11-30). */
-    foot: "Robot head camera. Real-world trials are few, so treat them as preliminary.",
+    pick: "Choose a failure",
+    foot: "All clips: the robot's head camera. Real-world trials are few, so treat them as preliminary.",
     w: {
       title: "Where the human loses time",
       body: "Human delayed time W, averaged over agents and tasks, as a share of the human-alone completion time.",
@@ -100,7 +101,12 @@ Object.assign(window.CONTENT, {
       { key: "manip", short: "Manipulation", sub: "episodes where the robot threads fruit", line: "Agents rarely do fine work; the human fixes what lands wrong.", name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
       { key: "planning", short: "Planning", sub: "episodes where the robot saves the human work", line: "Agents claim work, finish it late, and park the arm in the way.", name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
       {
-        key: "latency", short: "Latency", sub: "per robot decision", line: "While the robot thinks, its arm stays in the human's way.", name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
+        key: "latency", short: "Latency",
+        /* Range: median s per decision of the four agents over the four modes, CVPR supplement Tab. main_sim column R
+         * (7.9 s Claude Opus 5.5 latency-free comm. on ... 33.1 s Gemini 4 Argon latency-free comm. off). */
+        tab: "8–33 s", sub: "per robot decision, by agent and mode",
+        line: "Median thinking time runs from 7.9 s (Claude Opus 5.5) to 33.1 s (Gemini 4 Argon); meanwhile the arm stays in the human's way.",
+        name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
         body: "The human keeps working while the robot thinks, so by the time the robot acts, the scene has changed. If its arm is in the human's way, it stays there until the next decision.",
       },
       /* 11-30 (user): VLA failures. Stat from the VLA rerun (final) at the release pin, 330a8d056 (hub_rows.json,
