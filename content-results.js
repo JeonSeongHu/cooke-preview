@@ -32,7 +32,7 @@ Object.assign(window.CONTENT, {
   /* 04 Results: the paper's Table 8 (simulation results averaged over the four modes), copied as printed.
    * Values are strings so they keep the paper's decimals; null is "–". † marks runs without communication. */
   results: {
-    kicker: "Results",
+    kicker: "Main Results",
     claim: "No agent or policy <em>beats the human working alone.</em>",
     body: "Simulation results for every policy: the average of the four modes, or one mode at a time with the switch above the table.",
     /* One line per column, worded like the results hub (the full definitions are in the paper). */
