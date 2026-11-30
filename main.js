@@ -336,43 +336,30 @@
   // 04 Why robots fail (11-30): the failure cards are tabs; under them a viewer plays the chosen failure's cases,
   // simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
   const SR = C.simReal;
-  const srSide = (k) => `<figure class="sr-clip" data-side="${k}">
-      <figcaption><span class="sr-lab">${k === "sim" ? SR.simLabel : SR.realLabel}</span><span class="sr-speed"></span></figcaption>
+  // 04 Why robots fail (11-30, redesign): four slim tabs, two large clips with labels on the frame, one caption.
+  const fxVid = (k) => `<figure class="fx-vid" data-side="${k}">
       <video muted loop playsinline preload="metadata"></video>
-      <p class="sr-meta"></p><p class="sr-note"></p>
+      <span class="fx-tag"></span><span class="fx-meta"></span>
     </figure>`;
   const FL = C.failures;
-  const W = FL.w;
   const failures = `<section class="pad" id="failures"><div class="wrap">
-    ${head({ n: 4, title: FL.kicker, claim: FL.claim, body: FL.body })}
-    <div class="panel wb" data-r hidden>
-      <div class="panel-head"><h3>${W.title}</h3></div>
-      <p class="wb-lede">${W.body}</p>
-      <ul class="wb-legend">${W.names.map((n, i) => `<li class="t-${W.tones[i]}"><i></i>${n}</li>`).join("")}</ul>
-      <div class="wb-rows" id="wb-rows">
-        ${W.rows.map(([lat, comm, parts]) => `<div class="wb-row">
-          <span class="wb-lbl"><b>${lat}</b>${comm}</span>
-          <div class="wb-track">${parts.map((v, i) => `<i class="t-${W.tones[i]}" data-w="${v}" title="${W.names[i]}: ${v}%">${v >= 6 ? `<span>${v.toFixed(0)}</span>` : ""}</i>`).join("")}</div>
-          <span class="wb-sum">${parts.reduce((a, b) => a + b, 0).toFixed(0)}%</span>
-        </div>`).join("")}
-        <div class="wb-axis" aria-hidden="true"><span></span><div>${[0, 20, 40, 60].map((v) => `<b style="left:${(v / 60) * 100}%">${v}%</b>`).join("")}</div><span></span></div>
+    ${head({ n: 4, title: FL.kicker, claim: FL.claim })}
+    <div class="fx" data-r>
+      <div class="fx-pick" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fx-tab" data-t="${it.key}" aria-selected="${i === 0}">
+        <b>${it.stat}</b><span class="fx-name">${it.short}</span><span class="fx-sub">${it.sub}</span>
+      </button>`).join("")}</div>
+      <p class="fx-line"></p>
+      <div class="fx-stage">${fxVid("sim")}${fxVid("real")}</div>
+      <div class="fx-bar">
+        <button type="button" class="fx-nav" data-d="-1" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="fx-cap" aria-live="polite"></p>
+        <span class="fx-count"></span>
+        <button type="button" class="fx-nav" data-d="1" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <p class="wb-note">${W.note}</p>
+      <div class="fx-dots" role="group" aria-label="Case"></div>
+      <details class="fx-more"><summary>What happens</summary><p class="fx-n" data-side="sim"></p><p class="fx-n" data-side="real"></p></details>
     </div>
-    <div class="fl-grid fl-tabs" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fl-card" data-t="${it.key}" aria-selected="${i === 0}" data-r>
-      <h3>${it.name}</h3>
-      <p class="fl-stat"><b>${it.stat}</b><span>${it.statLabel}</span></p>
-      <p class="fl-body">${it.body}</p>
-      ${SR ? `<span class="fl-see">${SR.items.filter((x) => x.type === it.key).length} cases to watch</span>` : ""}
-    </button>`).join("")}</div>
-    ${SR ? `<div class="sr-viewer panel" data-r>
-      <h3 class="sr-title">${SR.claim}</h3>
-      <p class="sr-lede">${SR.body}</p>
-      <p class="sr-short"></p>
-      <div class="sr-stage">${srSide("sim")}${srSide("real")}</div>
-      <div class="sr-strip" role="group" aria-label="Case"></div>
-    </div>` : ""}
-    <p class="fl-real"><span class="badge">${FL.real.badge}</span>${FL.real.text}</p>
+    <p class="fx-foot">${FL.foot || ""}</p>
   </div></section>`;
 
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
@@ -933,43 +920,43 @@
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
   // 05 Sim to real viewer.
-  (function setupSimReal() {
-    const root = $(".sr-viewer"), sec = $("#failures");
+  (function setupFailures() {
+    const root = $("#failures .fx");
     if (!root || !SR) return;
-    const vids = $$(".sr-clip video", root);
-    let type = SR.types[0].key, idx = 0;
-    const ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];  // the paper's task order
+    const ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
+    const vids = $$(".fx-vid video", root);
+    let type = C.failures.items[0].key, idx = 0;
     const cases = () => SR.items.filter((x) => x.type === type).sort((a, b) => ORDER.indexOf(a.task) - ORDER.indexOf(b.task));
     const show = () => {
-      const it = cases()[idx]; if (!it) return;
-      $(".sr-short", root).textContent = SR.types.find((t) => t.key === type).short;
+      const list = cases(), it = list[idx]; if (!it) return;
+      $(".fx-line", root).textContent = C.failures.items.find((f) => f.key === type).line;
       ["sim", "real"].forEach((k, j) => {
-        const m = it[k], fig = $(`.sr-clip[data-side="${k}"]`, root), v = vids[j];
-        $(".sr-speed", fig).textContent = m.speed;
-        $(".sr-lab", fig).textContent = it.labels?.[j] || (k === "sim" ? SR.simLabel : SR.realLabel);
-        $(".sr-meta", fig).textContent = [it.task, m.robot, m.mode].filter(Boolean).join(" · ");
-        $(".sr-note", fig).textContent = m.note;
-        v.poster = m.poster; v.src = m.src;
-        v.setAttribute("aria-label", `${SR.types.find((t) => t.key === type).name}, ${it.task}, ${it.labels?.[j] || (k === "sim" ? SR.simLabel : SR.realLabel)}`);
-        v.currentTime = 0;
+        const m = it[k], fig = $(`.fx-vid[data-side="${k}"]`, root), v = vids[j];
+        const lab = it.labels?.[j] || (k === "sim" ? "Sim" : "Real");
+        $(".fx-tag", fig).textContent = `${lab} · ${m.speed}`;
+        $(".fx-meta", fig).textContent = `${it.task} · ${m.robot}`;
+        $(`.fx-n[data-side="${k}"]`, root).innerHTML = `<b>${lab}.</b> ${m.note} <span>${m.robot} · ${m.mode}</span>`;
+        v.poster = m.poster; v.src = m.src; v.currentTime = 0;
+        v.setAttribute("aria-label", `${it.task}, ${lab}: ${it.cap || m.note}`);
         if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
       });
-      $$(".sr-strip button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+      $(".fx-cap", root).textContent = it.cap || it.sim.note;
+      $(".fx-count", root).textContent = `${idx + 1} / ${list.length}`;
+      $$(".fx-dots button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
     };
-    const strip = () => {
-      $(".sr-strip", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" title="${it.task} · ${it.sim.robot} / ${it.real.robot}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"><span>${it.task}</span></button>`).join("");
-      $(".sr-strip", root).hidden = cases().length < 2;
+    const dots = () => {
+      $(".fx-dots", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" aria-label="${it.task}, case ${i + 1}" title="${it.task}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"></button>`).join("");
     };
     root.addEventListener("click", (e) => {
-      const pick = e.target.closest(".sr-strip button");
-      if (pick) { idx = +pick.dataset.i; show(); }
+      const tab = e.target.closest(".fx-tab"), dot = e.target.closest(".fx-dots button"), nav = e.target.closest(".fx-nav");
+      if (tab) {
+        type = tab.dataset.t; idx = 0;
+        $$(".fx-tab", root).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
+        dots(); show();
+      } else if (dot) { idx = +dot.dataset.i; show(); }
+      else if (nav) { const n = cases().length; idx = (idx + Number(nav.dataset.d) + n) % n; show(); }
     });
-    $$(".fl-tabs button", sec).forEach((tab) => tab.addEventListener("click", () => {
-      type = tab.dataset.t; idx = 0;
-      $$(".fl-tabs button", sec).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
-      strip(); show();
-    }));
-    strip(); show();
+    dots(); show();
     vids.forEach((v) => videoObserver.observe(v));
   })();
 

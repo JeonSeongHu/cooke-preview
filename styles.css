@@ -1224,3 +1224,46 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .sr-lede { margin-top: -.5rem; font-size: var(--t-small); color: var(--muted); max-width: var(--measure); }
 @media (max-width: 1000px) { .fl-grid.fl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .fl-grid.fl-tabs { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* 04 Why robots fail, redesign (11-30): slim number tabs, two large clips with labels on the frame, one caption. */
+.fx { margin-top: var(--tile-gap); display: grid; gap: .875rem; }
+.fx-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.fx-tab { display: grid; gap: .125rem; padding: .875rem 1rem; text-align: left; font: inherit; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: var(--r-m); cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.fx-tab b { font: var(--display-w) clamp(1.375rem, 2.4vw, 1.875rem)/1 var(--display); letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.fx-name { font: 600 var(--t-small)/1.3 var(--body); color: var(--fg); }
+.fx-sub { font: 400 var(--t-label)/1.35 var(--mono); }
+.fx-tab:hover { border-color: var(--muted); }
+.fx-tab[aria-selected="true"] { background: var(--fg); border-color: var(--fg); color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.fx-tab[aria-selected="true"] b, .fx-tab[aria-selected="true"] .fx-name { color: var(--bg); }
+.fx-tab[aria-selected="true"] b { color: var(--tomato); }
+.fx-tab:focus-visible, .fx-nav:focus-visible, .fx-dots button:focus-visible { outline: 2px solid var(--tomato); outline-offset: 2px; }
+.fx-line { font: 500 var(--t-body)/1.4 var(--body); color: var(--fg); }
+.fx-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.fx-vid { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-m); background: #111; }
+.fx-vid video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.fx-tag, .fx-meta { position: absolute; left: .625rem; font: 500 .6875rem/1 var(--mono); letter-spacing: .06em; color: #fff; pointer-events: none; }
+.fx-tag { top: .625rem; padding: .375rem .5rem; text-transform: uppercase; background: rgba(20, 18, 16, .62); border-radius: 999px; backdrop-filter: blur(4px); }
+.fx-vid[data-side="sim"] .fx-tag { background: rgba(194, 58, 34, .85); }
+.fx-meta { bottom: 0; left: 0; right: 0; padding: 1.5rem .75rem .625rem; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); letter-spacing: .02em; }
+.fx-bar { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: .75rem; }
+.fx-cap { font-size: var(--t-small); line-height: 1.4; }
+.fx-count { font: 500 var(--t-label)/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-nav { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--fg); cursor: pointer; }
+.fx-nav:hover { border-color: var(--fg); }
+.fx-nav svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fx-bar .fx-nav:first-child { order: 0; }
+.fx-dots { display: flex; gap: .375rem; overflow-x: auto; padding-bottom: .125rem; }
+.fx-dots button { flex: 0 0 auto; width: 4.5rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.fx-dots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); opacity: .45; border: 2px solid transparent; transition: opacity .2s ease; }
+.fx-dots button:hover img { opacity: .8; }
+.fx-dots button[aria-pressed="true"] img { opacity: 1; border-color: var(--tomato); }
+.fx-more summary { cursor: pointer; font: 500 var(--t-label)/1.4 var(--mono); color: var(--muted); }
+.fx-n { margin-top: .5rem; font-size: var(--t-small); line-height: 1.45; color: var(--muted); max-width: var(--measure); }
+.fx-n b { color: var(--fg); font-weight: 600; }
+.fx-n span { display: block; font: 400 var(--t-label)/1.4 var(--mono); }
+.fx-foot { margin-top: .75rem; font: 400 var(--t-label)/1.4 var(--mono); color: var(--muted); }
+@media (max-width: 720px) {
+  .fx-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-stage { grid-template-columns: minmax(0, 1fr); }
+}
