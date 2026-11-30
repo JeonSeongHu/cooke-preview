@@ -1209,3 +1209,18 @@ html.tt-open { overflow: hidden; }
 .rwo-k { font: 400 10.5px var(--mono); fill: var(--muted); }
 .rwo-arrow { fill: none; stroke: var(--muted); stroke-width: 1; marker-end: none; }
 @media (max-width: 1000px) { .rwx { grid-template-columns: minmax(0, 1fr); } }
+
+/* 04 Why robots fail (11-30): the four failure cards are tabs for the case viewer below them. */
+.fl-grid.fl-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+button.fl-card { font: inherit; color: inherit; text-align: left; cursor: pointer; align-items: stretch; border-top: 3px solid var(--line); opacity: .72; transition: border-color .2s ease, opacity .2s ease; }
+button.fl-card:hover { opacity: 1; border-top-color: var(--muted); }
+button.fl-card[aria-selected="true"] { opacity: 1; border-top-color: var(--tomato); }
+button.fl-card[aria-selected="true"] h3 { color: var(--tomato); }
+button.fl-card:focus-visible { outline: 2px solid var(--tomato); outline-offset: 4px; }
+.fl-see { margin-top: auto; font: 500 var(--t-label)/1.2 var(--mono); color: var(--muted); }
+button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
+.sr-viewer { margin-top: clamp(2rem, 4vw, 3rem); }
+.sr-title { font: var(--display-w) var(--t-sub)/1.2 var(--display); letter-spacing: -.01em; }
+.sr-lede { margin-top: -.5rem; font-size: var(--t-small); color: var(--muted); max-width: var(--measure); }
+@media (max-width: 1000px) { .fl-grid.fl-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .fl-grid.fl-tabs { grid-template-columns: minmax(0, 1fr); } }

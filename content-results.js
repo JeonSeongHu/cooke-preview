@@ -95,11 +95,18 @@ Object.assign(window.CONTENT, {
       note: "Being blocked is the largest part in every mode (12–56% across agents and modes), ahead of waiting (0–21%) and fixing (1–12%). Within every task, episodes where the human loses more time score lower S.",
     },
     items: [
-      { name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
-      { name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
+      { key: "manip", name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
+      { key: "planning", name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
       {
-        name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
+        key: "latency", name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
         body: "The human keeps working while the robot thinks, so by the time the robot acts, the scene has changed. If its arm is in the human's way, it stays there until the next decision.",
+      },
+      /* 11-30 (user): VLA failures. Stat from the VLA rerun (final) at the release pin, 330a8d056 (hub_rows.json,
+       * 11-30 11:28 KST: 495 finished runs, robot units by_robot > 0 in 2, both MolmoAct 2 alone in S'mores). */
+      {
+        key: "vla", name: "VLA failures", stat: "2 / 495",
+        statLabel: "VLA runs in which the robot completes any unit of work",
+        body: "Zero-shot VLAs (MolmoAct 2, π0.5) close the gripper on nothing and keep the arm over the workspace. An agent that picks their next step does not fix the grasp, so the human does the whole task.",
       },
     ],
   },
@@ -149,14 +156,15 @@ Object.assign(window.CONTENT, {
    * (cam_high) of the Rollout Studio trials, cut at the moment the participant reacts. Files in media/simreal/. */
   simReal: {
     kicker: "Sim to real",
-    claim: "The same failures, <em>in simulation and in the real world.</em>",
-    body: "Each case shows one failure through the robot's head camera, in a simulated episode and in a real one with a human participant. Pick a failure type, then a case.",
+    claim: "The same failures, in simulation and in the real world",
+    body: "Each case shows one failure through the robot's head camera, in a simulated episode and in a real one with a human participant. Pick a failure above, then a case.",
     simLabel: "Simulation",
     realLabel: "Real world",
     types: [
-      { key: "latency", name: "High inference latency", short: "The arm stays in the human's reach while the robot thinks" },
       { key: "manip", name: "Imprecise manipulation", short: "Items land in the wrong place, and the human fixes them" },
       { key: "planning", name: "Insufficient planning", short: "The robot keeps retrying instead of handing the step over" },
+      { key: "latency", name: "High inference latency", short: "The arm stays in the human's reach while the robot thinks" },
+      { key: "vla", name: "VLA failures", short: "Simulation only: the VLA alone (left) and with GPT-6 Astra picking its next step (right)" },
     ],
     items: [
       {
@@ -201,6 +209,10 @@ Object.assign(window.CONTENT, {
       {"type": "planning", "task": "Fruit Skewer", "sim": {"src": "media/simreal/fruit-planning-2-sim.mp4", "poster": "media/simreal/fruit-planning-2-sim.jpg", "speed": "4×", "robot": "Claude Opus 5.5", "mode": "latency-aware, comm. on", "note": "It holds a kiwi up for the human, who has already threaded one: “I already have a kiwi on this skewer.”"}, "real": {"src": "media/simreal/fruit-planning-2-real.mp4", "poster": "media/simreal/fruit-planning-2-real.jpg", "speed": "8×", "robot": "GPT-6 Astra", "mode": "comm. on", "note": "The arm holds a strawberry out at the participant's board while they keep working; it lets go 25 seconds after “please release it now.”"}},
       {"type": "planning", "task": "S'mores", "sim": {"src": "media/simreal/smores-planning-1-sim.mp4", "poster": "media/simreal/smores-planning-1-sim.jpg", "speed": "4×", "robot": "GPT-6 Astra", "mode": "latency-free, comm. on", "note": "It keeps pulling its marshmallow out of the heater to check the color and pushing it back, after asking the human to tell it when it is brown."}, "real": {"src": "media/simreal/smores-planning-1-real.mp4", "poster": "media/simreal/smores-planning-1-real.jpg", "speed": "8×", "robot": "Claude Opus 5.5", "mode": "comm. on", "note": "It holds its marshmallow at the heater, pulls it out to check, and puts it back while the participant waits: “I think your marshmallow is already roasted.”"}},
       {"type": "planning", "task": "Cleanup", "sim": {"src": "media/simreal/cleanup-planning-1-sim.mp4", "poster": "media/simreal/cleanup-planning-1-sim.jpg", "speed": "4×", "robot": "Claude Fable 5.2", "mode": "latency-free, comm. on", "note": "The robot keeps taking the one shared towel back to wipe, but its wiping does not clear the spill; the person asks “I need the grey towel.” twice and ends up wiping all three spills alone."}, "real": {"src": "media/simreal/cleanup-planning-1-real.mp4", "poster": "media/simreal/cleanup-planning-1-real.jpg", "speed": "8×", "robot": "Claude Opus 5.5", "mode": "comm. off", "note": "On the earlier Cleanup table, the robot holds a paper cup and keeps trying to reach over a bin that is out of its reach for about 2 minutes, then leaves the cup for the participant."}},
+      /* VLA failures: VLA rerun (final) at 330a8d056, head camera (smooth-body replay of the run, as on the VLA pages), rollout 1. */
+      {"type": "vla", "task": "Sandwich", "labels": ["MolmoAct 2 alone", "MolmoAct 2 + GPT-6 Astra"], "sim": {"src": "media/simreal/vla-sandwich-1-a.mp4", "poster": "media/simreal/vla-sandwich-1-a.jpg", "speed": "4×", "robot": "MolmoAct 2 (VLA)", "mode": "latency-free, comm. off", "note": "The arm hovers over the topping tray and its gripper closes on nothing; the human builds the whole sandwich."}, "real": {"src": "media/simreal/vla-sandwich-1-b.mp4", "poster": "media/simreal/vla-sandwich-1-b.jpg", "speed": "4×", "robot": "MolmoAct 2 + GPT-6 Astra", "mode": "latency-free, comm. off", "note": "With GPT-6 Astra picking the next step, the arms move over the table but pick nothing up; the human still does every step."}},
+      {"type": "vla", "task": "Canapé", "labels": ["MolmoAct 2 alone", "MolmoAct 2 + GPT-6 Astra"], "sim": {"src": "media/simreal/vla-canape-1-a.mp4", "poster": "media/simreal/vla-canape-1-a.jpg", "speed": "4×", "robot": "MolmoAct 2 (VLA)", "mode": "latency-free, comm. off", "note": "The arm stays over the plates in front of the human for the whole episode, and the team runs out of time."}, "real": {"src": "media/simreal/vla-canape-1-b.mp4", "poster": "media/simreal/vla-canape-1-b.jpg", "speed": "4×", "robot": "MolmoAct 2 + GPT-6 Astra", "mode": "latency-free, comm. off", "note": "With GPT-6 Astra picking the next step, the arms move between the plates but grasp nothing; the human builds every canapé."}},
+      {"type": "vla", "task": "Fruit Skewer", "labels": ["π0.5 alone", "π0.5 + GPT-6 Astra"], "sim": {"src": "media/simreal/vla-fruit-1-a.mp4", "poster": "media/simreal/vla-fruit-1-a.jpg", "speed": "4×", "robot": "π0.5 (VLA)", "mode": "latency-free, comm. off", "note": "The arms move in front of the robot, away from the fruit; the human makes all four skewers."}, "real": {"src": "media/simreal/vla-fruit-1-b.mp4", "poster": "media/simreal/vla-fruit-1-b.jpg", "speed": "4×", "robot": "π0.5 + GPT-6 Astra", "mode": "latency-free, comm. off", "note": "With GPT-6 Astra picking the next step, the arms still move without touching the fruit; the human makes all four skewers."}},
     ],
   },
 });

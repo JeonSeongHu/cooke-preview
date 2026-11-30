@@ -81,7 +81,7 @@
         <div class="tp-ctl">
           ${seg("tp-lat", sw.lat.label, sw.lat.options)}
           ${seg("tp-comm", sw.comm.label, sw.comm.options)}
-          <div class="seg is-sm tp-speed" role="group" aria-label="Playback speed"></div>
+          <div class="seg is-sm tp-speed" role="group" aria-label="Playback speed" hidden style="display:none"></div>
         </div>
         <p class="tp-line"><b>${t.behavior}</b>${t.line}</p>
         <p class="tp-meta"></p>
@@ -111,7 +111,7 @@
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
     ["Rollouts", "tasks", 2, true], ["Results", "results", 3, true], ["Why robots fail", "failures", 4, true],
-    ["Sim to real", "simreal", 5, true], ["Resources", "resources", 0, false],
+    ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
 
@@ -333,6 +333,14 @@
     <ul class="rs-takeaways">${RS2.takeaways.map((t) => `<li>${t}</li>`).join("")}</ul>
   </div></section>`;
 
+  // 04 Why robots fail (11-30): the failure cards are tabs; under them a viewer plays the chosen failure's cases,
+  // simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
+  const SR = C.simReal;
+  const srSide = (k) => `<figure class="sr-clip" data-side="${k}">
+      <figcaption><span class="sr-lab">${k === "sim" ? SR.simLabel : SR.realLabel}</span><span class="sr-speed"></span></figcaption>
+      <video muted loop playsinline preload="metadata"></video>
+      <p class="sr-meta"></p><p class="sr-note"></p>
+    </figure>`;
   const FL = C.failures;
   const W = FL.w;
   const failures = `<section class="pad" id="failures"><div class="wrap">
@@ -351,31 +359,21 @@
       </div>
       <p class="wb-note">${W.note}</p>
     </div>
-    <div class="fl-grid">${FL.items.map((it) => `<article class="fl-card" data-r>
+    <div class="fl-grid fl-tabs" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fl-card" data-t="${it.key}" aria-selected="${i === 0}" data-r>
       <h3>${it.name}</h3>
       <p class="fl-stat"><b>${it.stat}</b><span>${it.statLabel}</span></p>
       <p class="fl-body">${it.body}</p>
-    </article>`).join("")}</div>
-    <p class="fl-real"><span class="badge">${FL.real.badge}</span>${FL.real.text}</p>
-  </div></section>`;
-
-  // 05 Sim to real (11-30): a viewer. Tabs pick the failure type, the strip picks the case, and the stage plays the
-  // case's simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
-  const SR = C.simReal;
-  const srSide = (k) => `<figure class="sr-clip" data-side="${k}">
-      <figcaption><span class="sr-lab">${k === "sim" ? SR.simLabel : SR.realLabel}</span><span class="sr-speed"></span></figcaption>
-      <video muted loop playsinline preload="metadata"></video>
-      <p class="sr-meta"></p><p class="sr-note"></p>
-    </figure>`;
-  const simReal = SR ? `<section class="pad" id="simreal"><div class="wrap">
-    ${head({ n: 5, title: SR.kicker, claim: SR.claim, body: SR.body })}
-    <div class="sr-viewer panel" data-r>
-      <div class="sr-tabs" role="tablist" aria-label="Failure type">${SR.types.map((t, i) => `<button type="button" role="tab" data-t="${t.key}" aria-selected="${i === 0}">${t.name}<span>${SR.items.filter((x) => x.type === t.key).length}</span></button>`).join("")}</div>
+      ${SR ? `<span class="fl-see">${SR.items.filter((x) => x.type === it.key).length} cases to watch</span>` : ""}
+    </button>`).join("")}</div>
+    ${SR ? `<div class="sr-viewer panel" data-r>
+      <h3 class="sr-title">${SR.claim}</h3>
+      <p class="sr-lede">${SR.body}</p>
       <p class="sr-short"></p>
       <div class="sr-stage">${srSide("sim")}${srSide("real")}</div>
       <div class="sr-strip" role="group" aria-label="Case"></div>
-    </div>
-  </div></section>` : "";
+    </div>` : ""}
+    <p class="fl-real"><span class="badge">${FL.real.badge}</span>${FL.real.text}</p>
+  </div></section>`;
 
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
   const rwSetup = (L) => {
@@ -483,7 +481,7 @@
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${simReal}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 
@@ -779,7 +777,8 @@
       k.meta.hidden = !k.clip;
       k.modeTag.textContent = mode;
       k.rate = 1;
-      k.speed.innerHTML = (k.clip?.speeds || T.speeds).map(([rate, label]) => `<button type="button" data-v="${rate}" aria-pressed="${rate === 1}">${label}</button>`).join("");
+      // 11-30 (user): no speed buttons; rollouts always play at their recorded 4x (playback rate 1).
+      k.speed.innerHTML = "";
       k.shown = 0;
       k.said = 0;
       k.phase = null;
@@ -935,7 +934,7 @@
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
   // 05 Sim to real viewer.
   (function setupSimReal() {
-    const root = $(".sr-viewer");
+    const root = $(".sr-viewer"), sec = $("#failures");
     if (!root || !SR) return;
     const vids = $$(".sr-clip video", root);
     let type = SR.types[0].key, idx = 0;
@@ -947,27 +946,29 @@
       ["sim", "real"].forEach((k, j) => {
         const m = it[k], fig = $(`.sr-clip[data-side="${k}"]`, root), v = vids[j];
         $(".sr-speed", fig).textContent = m.speed;
+        $(".sr-lab", fig).textContent = it.labels?.[j] || (k === "sim" ? SR.simLabel : SR.realLabel);
         $(".sr-meta", fig).textContent = [it.task, m.robot, m.mode].filter(Boolean).join(" · ");
         $(".sr-note", fig).textContent = m.note;
         v.poster = m.poster; v.src = m.src;
-        v.setAttribute("aria-label", `${SR.types.find((t) => t.key === type).name}, ${it.task}, ${k === "sim" ? SR.simLabel : SR.realLabel}`);
+        v.setAttribute("aria-label", `${SR.types.find((t) => t.key === type).name}, ${it.task}, ${it.labels?.[j] || (k === "sim" ? SR.simLabel : SR.realLabel)}`);
         v.currentTime = 0;
         if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
       });
       $$(".sr-strip button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
     };
     const strip = () => {
-      $(".sr-strip", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" title="${it.task} · ${it.sim.robot} / ${it.real.robot}"><img src="${it.real.poster}" alt="" loading="lazy"><span>${it.task}</span></button>`).join("");
+      $(".sr-strip", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" title="${it.task} · ${it.sim.robot} / ${it.real.robot}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"><span>${it.task}</span></button>`).join("");
       $(".sr-strip", root).hidden = cases().length < 2;
     };
     root.addEventListener("click", (e) => {
-      const tab = e.target.closest(".sr-tabs button"), pick = e.target.closest(".sr-strip button");
-      if (tab) {
-        type = tab.dataset.t; idx = 0;
-        $$(".sr-tabs button", root).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
-        strip(); show();
-      } else if (pick) { idx = +pick.dataset.i; show(); }
+      const pick = e.target.closest(".sr-strip button");
+      if (pick) { idx = +pick.dataset.i; show(); }
     });
+    $$(".fl-tabs button", sec).forEach((tab) => tab.addEventListener("click", () => {
+      type = tab.dataset.t; idx = 0;
+      $$(".fl-tabs button", sec).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
+      strip(); show();
+    }));
     strip(); show();
     vids.forEach((v) => videoObserver.observe(v));
   })();
