@@ -5,12 +5,12 @@
  * behind the Results chart are in leaderboard-data.js (copied from cjh/updates, checked there against facts.json).
  */
 Object.assign(window.CONTENT, {
-  /* The demo video under the hero: the 4-minute walkthrough with sound (benchmark, metrics, findings, real world). */
+  /* The demo video under the hero: the 2:21 walkthrough with sound and music (benchmark, metrics, findings, real world). */
   demo: {
     kicker: "Demo",
-    play: "Watch the 4-minute video",
+    play: "Watch the 2-minute video",
     src: "media/v11240300-d.mp4",
-    poster: "media/v11240300-d-poster.jpg", // frame at 3 s: the opening line in full
+    poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
 
