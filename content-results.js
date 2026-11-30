@@ -9,9 +9,10 @@ Object.assign(window.CONTENT, {
   demo: {
     kicker: "Demo",
     play: "Watch the 2-minute video",
-    /* 11-30 (user): opens on "Are current robots ready to collaborate with real humans?" (v11240300-d.mp4 from 7.40 s,
-     * first frame held 0.8 s, music faded in over 0.5 s; 2:14). The full 2:21 cut stays as v11240300-d.mp4. */
-    src: "media/v11240300-q.mp4",
+    /* 11-30 (user): the final cut with a new real-world opening: a real Canapé robot rollout (4x) under the only caption
+     * "Are current robots ready to collaborate with real humans?", then the cut as before (2:21). See
+     * projectpage/build/demo_open/README.md. v11240300-d.mp4 is the unchanged cut. */
+    src: "media/v11240300-r.mp4",
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
