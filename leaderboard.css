@@ -186,3 +186,17 @@
 .lb-ctl { display: grid; gap: .5rem; justify-items: start; }
 .lb-ctl label { display: grid; grid-template-columns: 7.5rem auto; align-items: center; gap: .75rem; }
 @media (max-width: 640px) { .lb-ctl label { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+
+/* 11-30 (user): one clear line before each group (Team | Human | Robot | Per task) and more room between values. */
+.lb-table tbody td:nth-child(7) { border-left: 0; padding-left: .5rem; }
+.lb-gap-l { border-left: 0; }
+.lb-table .lb-g { border-left: 1px solid var(--line) !important; padding-left: .875rem !important; }
+.lb-table thead .lb-groups th.lb-g { text-align: left; }
+.lb-table th, .lb-table td { padding-left: .5rem; padding-right: .625rem; }
+.lb-table tbody tr + tr td, .lb-table tbody tr + tr th { border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent); }
+.lb-table thead tr:last-child th { border-bottom: 1.5px solid var(--fg); }
+.lb-refs tr:last-child td, .lb-refs tr:last-child th { border-bottom: 1.5px solid var(--line); }
+/* S column: room for the bar and a signed value with the new padding. */
+.lb-table .c-s { width: 8rem; }
+.lb-table td.lb-s span { display: inline-block; min-width: 2.75rem; text-align: right; }
+@media (max-width: 1250px) { .lb-table .c-s { width: 4.25rem; } }
