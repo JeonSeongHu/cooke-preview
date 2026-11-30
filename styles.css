@@ -1445,3 +1445,9 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .fx-dots button { width: 4.75rem; }
 .fx-dots button span { font-size: .625rem; }
 .fx-foot { display: none; }
+
+/* 11-30 (user): the Main Results table a little bigger for readability. */
+.rt-table { font-size: 1rem; line-height: 1.35; }
+.rt-table th, .rt-table td { padding: .625rem .75rem; }
+.rt-table thead th { font-size: .875rem; }
+.rt-group th { font-size: .8125rem; padding-top: 1.5rem; }

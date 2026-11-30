@@ -110,7 +110,7 @@
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
-    ["Rollouts", "tasks", 2, true], ["Main results", "results", 3, true], ["Collaborative failures", "failures", 4, true],
+    ["Rollouts", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
