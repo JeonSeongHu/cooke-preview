@@ -389,11 +389,11 @@
       const m = it[k]; if (!m) return;
       const real = k === "real" && !it.labels;
       const lab = it.labels?.[j] || (real ? "Real" : "Sim");
-      out.push({ type: it.type, task: it.task, sim: !real, robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16×` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
+      out.push({ type: it.type, task: it.task, sim: !real, robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16× · latency-aware` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
         rate: real ? 16 / (parseFloat(m.speed) || 16) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
     }));
     (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
-      tag: "Real · 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
+      tag: "Real · 16× · latency-aware", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
     return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
   })();
   const fseg = (id, label, opts) => `<div class="seg cbx-tabs" id="${id}" role="group" aria-label="${label}">${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
@@ -526,7 +526,7 @@
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}">
-        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? [CB.sim, `${it.speed}×`, latOf(it.mode)].filter(Boolean).join(" · ") : `${CB.real} · 16×`}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? [CB.sim, `${it.speed}×`, latOf(it.mode)].filter(Boolean).join(" · ") : `${CB.real} · 16× · latency-aware`}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}<span>${MODEL(it.robot)} · ${it.mode}</span></figcaption>
       </figure>`).join("")}</div>
     </div>
