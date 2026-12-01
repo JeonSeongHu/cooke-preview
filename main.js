@@ -473,6 +473,7 @@
           <h3>${r.title}</h3>
           <p>${r.body}</p>
           ${r.kind === "tasks" ? `<dl class="cb-chips">${C.benchmark.principles.map((p) => `<div title="${p.body}"><dt>${p.role}</dt><dd>${p.name}</dd></div>`).join("")}</dl>` : ""}
+          ${r.facts ? `<dl class="cb-chips">${r.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
         </div>
         <div class="cr-media">${rowVisual(r)}</div>
       </article>`).join("")}

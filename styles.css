@@ -987,6 +987,7 @@ body[data-theme="ink"] .rt-table td.is-help { background: color-mix(in srgb, #ee
 .cb-chips div { display: contents; }
 .cb-chips dt { font: 500 .6875rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .cb-chips dd { margin: 0; font: 500 .9375rem/1.4 var(--body); }
+.cb-chips dd b { color: var(--tomato); font-weight: 600; }
 /* The tasks row gives its pictures more of the width than the other rows. */
 .cr-row.is-tasks { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 /* The five tasks at equal height: three 4:3 head-camera views across the top, two wider crops across the bottom. */
