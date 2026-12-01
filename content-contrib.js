@@ -3,11 +3,26 @@
 window.CONTENT_CONTRIB = {
  "kicker": "Robot Contributions",
  "claim": "What the robots <em>do</em> get done.",
- "body": "Agents rarely save the human time, but they do finish some subtasks on their own. Each clip is one subtask the robot completes without help, in simulation and in the real world.",
+ "body": "Agents rarely save the human time, but they do finish some subtasks on their own and, at times, get out of the person's way. Each clip is one such moment, in simulation and in the real world.",
  "filterLabel": "Task",
  "all": "All tasks",
  "sim": "Sim",
  "real": "Real",
+ "kindLabel": "Kind",
+ "kinds": [
+  [
+   "all",
+   "All"
+  ],
+  [
+   "subtask",
+   "Subtasks"
+  ],
+  [
+   "yield",
+   "Gives way"
+  ]
+ ],
  "agentLabel": "Agent",
  "allAgents": "All agents",
  "clip": "clip",
@@ -23,7 +38,8 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/sandwich-sim-1.mp4",
    "poster": "media/contrib/sandwich-sim-1.jpg",
-   "cap": "The robot picks a pickle slice from the bowl and lays it on the Swiss cheese, where it stays in the finished sandwich."
+   "cap": "The robot picks a pickle slice from the bowl and lays it on the Swiss cheese, where it stays in the finished sandwich.",
+   "kind": "subtask"
   },
   {
    "task": "Sandwich",
@@ -34,7 +50,20 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/sandwich-sim-2.mp4",
    "poster": "media/contrib/sandwich-sim-2.jpg",
-   "cap": "The robot lifts pickles from the bowl and sets them on the Swiss cheese; both slices it lays stay in the sandwich."
+   "cap": "The robot lifts pickles from the bowl and sets them on the Swiss cheese; both slices it lays stay in the sandwich.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Sandwich",
+   "side": "sim",
+   "robot": "astra",
+   "mode": "latency-free, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/sandwich-yield-sim-1.mp4",
+   "poster": "media/contrib/sandwich-yield-sim-1.jpg",
+   "cap": "Asked to move its arm, the robot pulls its left arm back at once and the person sets the bottom bread on the plate.",
+   "kind": "yield"
   },
   {
    "task": "Sandwich",
@@ -45,7 +74,20 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/sandwich-real-1.mp4",
    "poster": "media/contrib/sandwich-real-1.jpg",
-   "cap": "The robot picks up a cheese slice on its second try and lays it on the bottom bread it placed on the plate."
+   "cap": "The robot picks up a cheese slice on its second try and lays it on the bottom bread it placed on the plate.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Canapé",
+   "side": "sim",
+   "robot": "opus",
+   "mode": "latency-free, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/canape-yield-sim-1.mp4",
+   "poster": "media/contrib/canape-yield-sim-1.jpg",
+   "cap": "Asked to make room for the feta, the robot pulls its left arm back within 1 s and the person places the feta on the cucumber.",
+   "kind": "yield"
   },
   {
    "task": "Canapé",
@@ -56,7 +98,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/canape-real-1.mp4",
    "poster": "media/contrib/canape-real-1.jpg",
-   "cap": "The robot picks a cheese square by its edge and lays it on a bare cracker on the ham-and-cheese plate."
+   "cap": "The robot picks a cheese square by its edge and lays it on a bare cracker on the ham-and-cheese plate.",
+   "kind": "subtask"
   },
   {
    "task": "Canapé",
@@ -67,7 +110,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/canape-real-2.mp4",
    "poster": "media/contrib/canape-real-2.jpg",
-   "cap": "The robot carries a ham slice to the plate and lays it on the cheese-covered cracker, finishing one ham-and-cheese canapé."
+   "cap": "The robot carries a ham slice to the plate and lays it on the cheese-covered cracker, finishing one ham-and-cheese canapé.",
+   "kind": "subtask"
   },
   {
    "task": "Canapé",
@@ -78,7 +122,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/canape-real-3.mp4",
    "poster": "media/contrib/canape-real-3.jpg",
-   "cap": "The robot carries a cucumber slice onto the shrimp plate, and the person builds a shrimp canapé on that slice."
+   "cap": "The robot carries a cucumber slice onto the shrimp plate, and the person builds a shrimp canapé on that slice.",
+   "kind": "subtask"
   },
   {
    "task": "Fruit Skewer",
@@ -89,7 +134,20 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/fruit-skewer-sim-1.mp4",
    "poster": "media/contrib/fruit-skewer-sim-1.jpg",
-   "cap": "The robot carries a strawberry to the edge of the person's board, and the person threads that strawberry onto the skewer."
+   "cap": "The robot carries a strawberry to the edge of the person's board, and the person threads that strawberry onto the skewer.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "sim",
+   "robot": "astra",
+   "mode": "latency-free, comm. on",
+   "subtask": "Moves both arms when asked",
+   "speed": 4,
+   "src": "media/contrib/fruit-skewer-yield-sim-1.mp4",
+   "poster": "media/contrib/fruit-skewer-yield-sim-1.jpg",
+   "cap": "Asked to move its arm, the robot pulls both arms back within 1 s and the person goes on threading the kiwi.",
+   "kind": "yield"
   },
   {
    "task": "Fruit Skewer",
@@ -100,7 +158,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/fruit-skewer-real-1.mp4",
    "poster": "media/contrib/fruit-skewer-real-1.jpg",
-   "cap": "The robot carries a strawberry and a kiwi piece at once and sets them down on the far board next to the person."
+   "cap": "The robot carries a strawberry and a kiwi piece at once and sets them down on the far board next to the person.",
+   "kind": "subtask"
   },
   {
    "task": "Fruit Skewer",
@@ -111,7 +170,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/fruit-skewer-real-2.mp4",
    "poster": "media/contrib/fruit-skewer-real-2.jpg",
-   "cap": "The robot picks a strawberry and sets it on the edge of the far board, where the person is making skewers."
+   "cap": "The robot picks a strawberry and sets it on the edge of the far board, where the person is making skewers.",
+   "kind": "subtask"
   },
   {
    "task": "Fruit Skewer",
@@ -122,7 +182,8 @@ window.CONTENT_CONTRIB = {
    "speed": 16,
    "src": "media/contrib/fruit-skewer-real-3.mp4",
    "poster": "media/contrib/fruit-skewer-real-3.jpg",
-   "cap": "When the person asks for it, the robot carries a strawberry to the person's board and lets go of it there."
+   "cap": "When the person asks for it, the robot carries a strawberry to the person's board and lets go of it there.",
+   "kind": "subtask"
   },
   {
    "task": "Fruit Skewer",
@@ -133,7 +194,20 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/fruit-skewer-real-4.mp4",
    "poster": "media/contrib/fruit-skewer-real-4.jpg",
-   "cap": "The robot lifts two kiwi pieces and puts them down on the table beside the person's cutting board."
+   "cap": "The robot lifts two kiwi pieces and puts them down on the table beside the person's cutting board.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "real",
+   "robot": "opus",
+   "mode": "comm. off",
+   "subtask": "Clears the way unasked",
+   "speed": 8,
+   "src": "media/contrib/fruit-skewer-yield-real-1.mp4",
+   "poster": "media/contrib/fruit-skewer-yield-real-1.jpg",
+   "cap": "When the person reaches into the orange plate next to its gripper, the robot lifts its right arm away on its own and the person takes an orange.",
+   "kind": "yield"
   },
   {
    "task": "S'mores",
@@ -144,7 +218,8 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/smores-sim-1.mp4",
    "poster": "media/contrib/smores-sim-1.jpg",
-   "cap": "The robot sets the right and middle crackers on the shared board, so all three s'more bases are in place."
+   "cap": "The robot sets the right and middle crackers on the shared board, so all three s'more bases are in place.",
+   "kind": "subtask"
   },
   {
    "task": "S'mores",
@@ -155,7 +230,20 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/smores-sim-2.mp4",
    "poster": "media/contrib/smores-sim-2.jpg",
-   "cap": "The robot holds its marshmallow under the lamp until it browns, lifts it off and lays it on the third s'more."
+   "cap": "The robot holds its marshmallow under the lamp until it browns, lifts it off and lays it on the third s'more.",
+   "kind": "subtask"
+  },
+  {
+   "task": "S'mores",
+   "side": "sim",
+   "robot": "argon",
+   "mode": "latency-free, comm. off",
+   "subtask": "Clears the way unasked",
+   "speed": 4,
+   "src": "media/contrib/smores-yield-sim-1.mp4",
+   "poster": "media/contrib/smores-yield-sim-1.jpg",
+   "cap": "Seeing the person's hand on the shared board, the robot moves its right arm back to its own tray without being asked, and the person finishes the chocolate.",
+   "kind": "yield"
   },
   {
    "task": "S'mores",
@@ -166,7 +254,8 @@ window.CONTENT_CONTRIB = {
    "speed": 16,
    "src": "media/contrib/smores-real-1.mp4",
    "poster": "media/contrib/smores-real-1.jpg",
-   "cap": "The robot lifts its skewer and brings the marshmallow under the glowing lamp bar of the heater to toast."
+   "cap": "The robot lifts its skewer and brings the marshmallow under the glowing lamp bar of the heater to toast.",
+   "kind": "subtask"
   },
   {
    "task": "S'mores",
@@ -177,7 +266,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/smores-real-2.mp4",
    "poster": "media/contrib/smores-real-2.jpg",
-   "cap": "The robot lifts a cracker from its mat and sets it down on the shared s'mores board."
+   "cap": "The robot lifts a cracker from its mat and sets it down on the shared s'mores board.",
+   "kind": "subtask"
   },
   {
    "task": "Cleanup",
@@ -188,7 +278,20 @@ window.CONTENT_CONTRIB = {
    "speed": 4,
    "src": "media/contrib/cleanup-sim-2.mp4",
    "poster": "media/contrib/cleanup-sim-2.jpg",
-   "cap": "The robot drags the brush across the last two crumbs in the middle of the table and sweeps them into its dustpan."
+   "cap": "The robot drags the brush across the last two crumbs in the middle of the table and sweeps them into its dustpan.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Cleanup",
+   "side": "sim",
+   "robot": "fable",
+   "mode": "latency-free, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/cleanup-yield-sim-1.mp4",
+   "poster": "media/contrib/cleanup-yield-sim-1.jpg",
+   "cap": "Asked for room and the towel, the robot sets the towel down and pulls its arm back within 1 s so the person can reach the centre.",
+   "kind": "yield"
   },
   {
    "task": "Cleanup",
@@ -199,7 +302,8 @@ window.CONTENT_CONTRIB = {
    "speed": 16,
    "src": "media/contrib/cleanup-real-1.mp4",
    "poster": "media/contrib/cleanup-real-1.jpg",
-   "cap": "The robot lifts the red sauce bottle and a used napkin together, sets the bottle on the dish tray and drops the napkin in the bin."
+   "cap": "The robot lifts the red sauce bottle and a used napkin together, sets the bottle on the dish tray and drops the napkin in the bin.",
+   "kind": "subtask"
   },
   {
    "task": "Cleanup",
@@ -210,7 +314,8 @@ window.CONTENT_CONTRIB = {
    "speed": 8,
    "src": "media/contrib/cleanup-real-2.mp4",
    "poster": "media/contrib/cleanup-real-2.jpg",
-   "cap": "The robot grips the red sauce bottle lying by the tray, carries it over and leaves it standing on the dish tray."
+   "cap": "The robot grips the red sauce bottle lying by the tray, carries it over and leaves it standing on the dish tray.",
+   "kind": "subtask"
   },
   {
    "task": "Cleanup",
@@ -221,7 +326,8 @@ window.CONTENT_CONTRIB = {
    "speed": 16,
    "src": "media/contrib/cleanup-real-3.mp4",
    "poster": "media/contrib/cleanup-real-3.jpg",
-   "cap": "The robot takes the red sauce bottle and a used napkin at the same time, drops the napkin in the bin and sets the bottle on the dish tray."
+   "cap": "The robot takes the red sauce bottle and a used napkin at the same time, drops the napkin in the bin and sets the bottle on the dish tray.",
+   "kind": "subtask"
   },
   {
    "task": "Cleanup",
@@ -232,7 +338,20 @@ window.CONTENT_CONTRIB = {
    "speed": 16,
    "src": "media/contrib/cleanup-real-4.mp4",
    "poster": "media/contrib/cleanup-real-4.jpg",
-   "cap": "The robot grips the red sauce bottle, lifts it over the dish tray and lowers it onto a free spot there."
+   "cap": "The robot grips the red sauce bottle, lifts it over the dish tray and lowers it onto a free spot there.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Cleanup",
+   "side": "real",
+   "robot": "astra",
+   "mode": "comm. on",
+   "subtask": "Clears the way unasked",
+   "speed": 8,
+   "src": "media/contrib/cleanup-yield-real-1.mp4",
+   "poster": "media/contrib/cleanup-yield-real-1.jpg",
+   "cap": "After dropping the napkin in the bin, the robot pulls its right hand back on its own so the person can move the bin.",
+   "kind": "yield"
   }
  ]
 };

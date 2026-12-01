@@ -522,9 +522,9 @@
     ${head({ n: 5, title: CB.kicker, claim: CB.claim, body: CB.body })}
     <div class="cbx" data-r>
       <div class="seg cbx-tabs" id="cbx-tabs" role="group" aria-label="${CB.filterLabel}">${[["all", CB.all], ...C.tasks.items.map((t) => [t.name, t.name])].filter(([v]) => v === "all" || CB.items.some((it) => it.task === v)).map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
-      <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div><span class="cbx-count"></span></div>
+      <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
-      <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}">
+      <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}">
         <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}<span>${MODEL(it.robot)} · ${it.mode}</span></figcaption>
       </figure>`).join("")}</div>
@@ -725,11 +725,11 @@
     const cards = $$(".cbx-card"), none = $(".cbx-none");
     cards.forEach((c) => videoObserver.observe($("video", c)));
     // 12-01 (user): filter by task and by agent; both apply together.
-    const f = { task: "all", robot: "all" };
+    const f = { task: "all", robot: "all", kind: "all" };
     const apply = () => {
       let n = 0;
       cards.forEach((c) => {
-        const on = (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot);
+        const on = (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot) && (f.kind === "all" || c.dataset.kind === f.kind);
         c.hidden = !on; n += on;
         if (!on) $("video", c).pause();
       });
@@ -739,6 +739,7 @@
     };
     segment(tabs, (v) => { f.task = v; apply(); });
     segment($("#cbx-agents"), (v) => { f.robot = v; apply(); });
+    if ($("#cbx-kinds")) segment($("#cbx-kinds"), (v) => { f.kind = v; apply(); });
     apply();
   })();
 
