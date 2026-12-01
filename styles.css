@@ -1457,3 +1457,7 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 @media (max-width: 640px) { .dm video { border-inline: 0; } }
 /* 12-01 (user): failure cards show the failure name only. */
 .fx-tab b { font: 600 clamp(1rem, 1.35vw, 1.1875rem)/1.25 var(--body); letter-spacing: -.01em; }
+
+/* 12-01 (user): TL;DR as wide as the content column, so each row fits in about two lines. */
+.tldr-rows { max-width: none; }
+.tldr-rows b { white-space: normal; }

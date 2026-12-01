@@ -106,11 +106,11 @@ window.CONTENT = {
    */
   tldr: {
     kicker: "TL;DR",
-    /* 12-01 (user): new wording; the three number tiles (4 / 4, 40 / 40, 8.2 s) removed. */
+    /* 12-01 (user): new wording (2nd pass: the why, benchmark not tasks evaluate, the paper's three failures); the three number tiles removed. */
     rows: [
-      ["Motivation", "Existing robot benchmarks <b>cannot reliably assess</b> how well robots collaborate with people."],
-      ["COOK·E", "Five collaborative kitchen tasks that <b>jointly evaluate</b> a robot's manipulation, planning, communication and latency, for reliable human–robot collaboration (HRC)."],
-      ["Finding", "Today's embodied policies make the human–robot team <em>slower than a person working alone</em>. They are clumsy, plan poorly and think slowly."],
+      ["Motivation", "Existing benchmarks test robots alone or with scripted partners and ignore how long they take to think, so they <b>cannot show whether a robot really helps a person</b>."],
+      ["COOK·E", "Evaluates <b>manipulation, planning, communication and inference latency together</b> on five kitchen tasks where a robot and a person work side by side, in simulation and in the real world."],
+      ["Finding", "Today's embodied policies make the team <em>slower than a person working alone</em>. They manipulate imprecisely, plan poorly and think slowly."],
     ],
     stats: [],
     more: "Read the full abstract",
