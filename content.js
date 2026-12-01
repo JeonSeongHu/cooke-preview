@@ -26,8 +26,8 @@
  * The abstract is the paper's. Results, failures and real-world copy live in content-results.js.
  *
  * Task facts, evaluation settings and results follow the code merged from integrate/hrc-all-tasks
- * (configs/evaluation, configs/scenario_scripts, docs/runbooks). Results are the Fruit Skewer v5c
- * runs in docs/runbooks/simulation-fruit-skewer-v5c.md. Marshmallow keeps its earlier text: it is
+ * (configs/evaluation, configs/scenario_scripts, docs/runbooks). Result numbers are not in this file: they
+ * come from the final run set (content-results.js, leaderboard-board.js).
  * not in that evaluation yet.
  *
  * TEMP MEDIA: every file in media/ is stand-in footage from this repository.
@@ -581,10 +581,7 @@ window.CONTENT = {
   /*
    * 03 Metrics: the S-vs-B plot first, then the two formulas.
    *
-   * Fruit Skewer v5c, from docs/runbooks/simulation-fruit-skewer-v5c.md ("Validated runs"):
-   * seeds 7, 8, 9, Qwen3.5-9B simulated human, runs of 2026-11-03 to 11-06. S and B are scored
-   * against the same seed's human-alone and two-human runs. Means and success counts are computed
-   * from that table. "Public" includes the comm-off runs, where both agents get the order.
+   * The metric cards (score, burden, delay). Not on the page at the moment.
    */
   metrics: {
     kicker: "Metrics",
@@ -592,61 +589,8 @@ window.CONTENT = {
     /* Wording of the references and the value stops follows the paper (Sec. 3.4). */
     body: "We compare every human–robot team (H-R) with two human references: <b>human-alone (H)</b> and <b>two humans (H-H)</b>.",
     badge: "Preliminary",
-    /* Fruit Skewer v5c (25 runs) and Canapé v3 (4 runs); two-human burden from the reference files
-     * of Table Cleanup (0.38), Fruit Skewer (0.50–0.54) and Sandwich (0.66). */
-    findings: "So far no robot helps: in all 29 human–robot runs (Fruit Skewer, Canapé) the team is slower than the human alone (S &lt; 0) and the human keeps at least 93% of the work, against 38–66% with a second human. Latency hurts most: while the world runs during inference, the robot's arm often blocks the human.",
-    /* S against B for every Fruit Skewer v5c run in the evaluation's modes (public recipe).
-     * Points: [S, B, seed]. Two humans: one point per seed. */
-    scatter: {
-      title: "Collaboration vs. human burden",
-      corner: "Higher and further left is better",
-      y: "Collaboration S",
-      x: "Human burden B · lower is better",
-      modes: { aware: "Latency on", free: "Latency off" },
-      comms: { on: "Comm. on", off: "Comm. off" },
-      empty: "not run in this mode",
-      tasks: [
-        {
-          id: "fruit",
-          name: "Fruit Skewer",
-          solo: [0, 1.0],
-          pair: [[1, 0.54, 7], [1, 0.50, 8], [1, 0.53, 9]],
-          series: [
-            { name: "Gemini 4 Argon", tone: "cool", runs: {
-              "aware-on": [[-6.00, 1.09, 7], [-3.15, 0.93, 8], [-1.27, 1.03, 9]],
-              "aware-off": [[-5.72, 1.64, 7]],
-              "free-on": [[-0.19, 0.94, 7], [-0.45, 0.99, 8], [-0.26, 0.95, 9]],
-              "free-off": [[-0.38, 0.96, 7], [-0.30, 0.93, 8], [-0.46, 0.99, 9]],
-            } },
-            { name: "GPT-6 Astra", tone: "tomato", runs: {
-              "aware-on": [],
-              "aware-off": [[-6.45, 1.17, 7]],
-              "free-on": [[-2.30, 1.17, 7]],
-              "free-off": [[-2.29, 1.05, 7]],
-            } },
-          ],
-        },
-        {
-          /* docs/runbooks/simulation-canape-v3.md: Argon, shared recipe, latency-free, seeds 0 and 1,
-           * on the earlier scene without the food floor. No two-human burden was recorded. */
-          id: "canape",
-          name: "Canapé",
-          note: "Provisional: an earlier scene; two-human burden not recorded",
-          solo: [0, 1.0],
-          pair: [],
-          series: [
-            { name: "Gemini 4 Argon", tone: "cool", runs: {
-              "aware-on": [], "aware-off": [],
-              "free-on": [[-1.33, 1.52, 0], [-0.82, 1.72, 1]],
-              "free-off": [[-1.76, 1.52, 0], [-1.90, 1.75, 1]],
-            } },
-          ],
-        },
-        { id: "sandwich", name: "Sandwich" },
-        { id: "cleanup", name: "Cleanup" },
-      ],
-      soon: "no runs yet",
-    },
+    /* 12-01: the old-set findings line and S-B scatter (Fruit Skewer v5c, Canapé v3) were removed; the page's
+     * results come from the final run set (content-results.js, leaderboard-board.js). */
     score: {
       name: "Task efficiency S",
       short: "How much sooner the work gets done, on a scale from one human (0) to two (1).",

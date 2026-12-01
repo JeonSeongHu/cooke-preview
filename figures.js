@@ -166,7 +166,7 @@ window.FIG = (() => {
   };
 
   // Two scales that read the same way: further right is better for the human. The marker is a measured
-  // team (Fruit Skewer v5c, Gemini 4 Argon, latency-free, comm on, mean of 3 seeds: S = -0.30, B = 0.96);
+  // team (final run set: Gemini 4 Argon, five tasks, all modes, median S = -1.32, B = 1.19; drawn at the scale's left end);
   // it slides in from "human alone".
   const ovMetrics = () => {
     const X = (f) => 40 + f * 400;
@@ -183,17 +183,17 @@ window.FIG = (() => {
     const fB = (v) => 0.25 + (1 - v);
     return `<svg class="ovv-svg ovv-metrics" viewBox="0 0 480 300">
       ${scale({
-        y: 90, title: "Collaboration score S", at: fS(-0.30), from: fS(0),
+        y: 90, title: "Collaboration score S", at: Math.max(0.03, fS(-1.32)), from: fS(0),
         zones: [[0, 0.25, "ovv-zone-neg", "slower"], [0.25, 0.8, "ovv-zone-pos", "helping"]],
         ticks: [[0.25, "0", "human alone"], [0.8, "1", "two humans"]],
       })}
       ${scale({
-        y: 216, title: "Human burden B", at: fB(0.96), from: fB(1),
+        y: 216, title: "Human burden B", at: fB(1.19), from: fB(1),
         zones: [[0, 0.25, "ovv-zone-neg", "more work"], [0.25, 0.75, "ovv-zone-pos", "less work"]],
         ticks: [[0.25, "1", "human alone"], [0.75, "0.5", "two humans"]],
       })}
       <g class="ovv-mark"><circle cx="46" cy="286" r="6"/></g>
-      <text class="ovv-key" x="58" y="290">Gemini 4 Argon, Fruit Skewer, latency-free (mean of 3 seeds)</text>
+      <text class="ovv-key" x="58" y="290">Gemini 4 Argon, five tasks, all modes (median)</text>
     </svg>`;
   };
 
