@@ -1536,3 +1536,12 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .cbx-more button:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .cbx-more button[data-more="all"] { color: var(--muted); }
 .cbx-more[hidden] { display: none; }
+/* 12-01 (user): ‹ 1–8 of 27 › under the long clip grids, in place of Show more / Show all. */
+.cbx-more { display: none !important; }
+.cbx-pages { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.cbx-pages[hidden] { display: none; }
+.cbx-pages span { min-width: 7.5rem; text-align: center; font: 500 var(--t-label)/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cbx-pages button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; color: var(--fg); background: var(--bg); transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+.cbx-pages button svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cbx-pages button:hover:not(:disabled) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cbx-pages button:disabled { opacity: .35; cursor: default; }

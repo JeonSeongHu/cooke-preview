@@ -717,28 +717,35 @@
     });
   })();
 
-  // 12-01 (user): a long clip grid shows two rows (8 clips) first; "Show 8 more" adds two rows, "Show all" the rest.
-  // A filter change starts again from two rows. pager(grid) returns show(matchedCards).
+  // 12-01 (user): a long clip grid shows one page of two rows (8 clips); the ‹ › arrows step to the previous or next 8.
+  // A filter change goes back to the first page. pager(grid) returns show(matchedCards).
   const PAGE = 8;
+  const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const pager = (grid) => {
     const bar = document.createElement("div");
-    bar.className = "cbx-more";
-    bar.innerHTML = `<button type="button" data-more="page"></button><button type="button" data-more="all"></button>`;
+    bar.className = "cbx-pages";
+    bar.innerHTML = `<button type="button" data-d="-1" aria-label="Previous 8 clips">${arrow("M15 5l-7 7 7 7")}</button><span aria-live="polite"></span><button type="button" data-d="1" aria-label="Next 8 clips">${arrow("M9 5l7 7-7 7")}</button>`;
     grid.after(bar);
-    let lim = PAGE, list = [];
+    let page = 0, list = [];
+    const pages = () => Math.max(1, Math.ceil(list.length / PAGE));
     const draw = () => {
-      list.forEach((c, i) => { c.hidden = i >= lim; if (c.hidden) $("video", c).pause(); });
-      const left = list.length - lim;
-      bar.hidden = left <= 0;
-      $("[data-more=page]", bar).textContent = `Show ${Math.min(PAGE, Math.max(left, 0))} more`;
-      $("[data-more=all]", bar).textContent = `Show all ${list.length}`;
+      list.forEach((c, i) => { c.hidden = Math.floor(i / PAGE) !== page; if (c.hidden) $("video", c).pause(); });
+      bar.hidden = list.length <= PAGE;
+      const a = page * PAGE + 1, b = Math.min(list.length, (page + 1) * PAGE);
+      $("span", bar).textContent = `${a}–${b} of ${list.length}`;
+      $("[data-d='-1']", bar).disabled = page === 0;
+      $("[data-d='1']", bar).disabled = page >= pages() - 1;
       ScrollTrigger.refresh();
     };
     bar.addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      lim = b.dataset.more === "all" ? list.length : lim + PAGE; draw();
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      page = Math.min(pages() - 1, Math.max(0, page + Number(b.dataset.d)));
+      draw();
+      const top = grid.getBoundingClientRect().top;
+      if (top < 0) grid.scrollIntoView({ block: "start", behavior: "smooth" }); // keep the new page in view
+      list.slice(page * PAGE, (page + 1) * PAGE).forEach((c) => { const v = $("video", c); if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v); });
     });
-    return (matched) => { list = matched; lim = PAGE; draw(); };
+    return (matched) => { list = matched; page = 0; draw(); };
   };
 
   // 05: the task filter for the contribution clips.
