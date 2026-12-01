@@ -387,8 +387,10 @@
   const agentKey = (name) => (/molmo|π|pi0|vla/i.test(name) ? "vla" : ["astra", "argon", "opus", "fable"].find((k) => name.toLowerCase().includes(k)) || "other");
   const failCards = (() => {
     const out = [], ti = (t) => FL.items.findIndex((x) => x.key === t);
+    const seen = new Set(); // 12-01: a real clip reused by several sim cases is shown once
     (SR?.items || []).forEach((it, n) => ["sim", "real"].forEach((k, j) => {
-      const m = it[k]; if (!m) return;
+      const m = it[k]; if (!m || seen.has(m.src)) return;
+      seen.add(m.src);
       const real = k === "real" && !it.labels;
       const lab = it.labels?.[j] || (real ? "Real" : "Sim");
       out.push({ type: it.type, task: it.task, sim: !real, set: settingOf(!real, m.mode), robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16× · latency-aware` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
