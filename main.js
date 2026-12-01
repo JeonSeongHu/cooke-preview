@@ -105,7 +105,7 @@
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Abstract", "abstract", 0, false], ["Benchmark", "benchmark-cards", 1, true],
-    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true],
+    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true], ["Robot contributions", "contrib", 5, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
@@ -515,12 +515,25 @@
     </details>
   </div></section>`;
 
+  // 05 Robot contributions (12-01, user): the subtasks the agents do finish on their own, simulation and real world.
+  const CB = window.CONTENT_CONTRIB || null;
+  const contribSec = CB?.items?.length ? `<section class="pad" id="contrib"><div class="wrap">
+    ${head({ n: 5, title: CB.kicker, claim: CB.claim, body: CB.body })}
+    <div class="cbx" data-r>
+      <div class="seg cbx-tabs" id="cbx-tabs" role="group" aria-label="${CB.filterLabel}">${[["all", CB.all], ...C.tasks.items.map((t) => [t.name, t.name])].filter(([v]) => v === "all" || CB.items.some((it) => it.task === v)).map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+      <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}">
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <figcaption><b>${it.subtask}</b>${it.cap}<span>${MODEL(it.robot)} · ${it.mode}</span></figcaption>
+      </figure>`).join("")}</div>
+    </div>
+  </div></section>` : "";
+
   $("#app").innerHTML = `
     <nav class="nav" aria-label="Sections"><div class="wrap nav-in">
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${contribSec}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 
@@ -660,6 +673,22 @@
     if (v.dataset.rate) { v.defaultPlaybackRate = Number(v.dataset.rate); v.playbackRate = Number(v.dataset.rate); } // 12-01 (user): real clips in 04 at 16x
     videoObserver.observe(v);
   }); // 12-01: also the partner clip in 01
+
+  // 05: the task filter for the contribution clips.
+  (function contribGrid() {
+    const tabs = $("#cbx-tabs");
+    if (!tabs) return;
+    const cards = $$(".cbx-card");
+    cards.forEach((c) => videoObserver.observe($("video", c)));
+    segment(tabs, (v) => {
+      cards.forEach((c) => {
+        const on = v === "all" || c.dataset.task === v;
+        c.hidden = !on;
+        if (!on) $("video", c).pause();
+      });
+      ScrollTrigger.refresh();
+    });
+  })();
 
   /* ---------- Task players ---------- */
 

@@ -1489,3 +1489,12 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 /* 12-01 (user): the Abstract heading as a subtitle heading (same as the 01 card titles), not the small mono label. */
 .abs .kr-title { font: var(--display-w) var(--t-sub)/1.15 var(--display); letter-spacing: -.01em; text-transform: none; color: var(--fg); }
 .pt-fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-m); }
+
+/* 12-01 (user): 05 Robot contributions: task filter, then the same clip cards as the extra real-world failures,
+   with the subtask in the robot's colour. */
+.cbx { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+.cbx-tabs { justify-self: start; flex-wrap: wrap; }
+.cbx-card[hidden] { display: none; }
+.cbx-card figcaption b { color: var(--robot); }
+.cbx-card figcaption span { display: block; margin-top: .375rem; font: 400 var(--t-label)/1.3 var(--mono); color: var(--muted); }
+.cbx-card .fx-vid.is-sim .fx-tag { background: rgba(194, 58, 34, .85); }
