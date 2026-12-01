@@ -91,6 +91,18 @@ window.CONTENT_CONTRIB = {
   },
   {
    "task": "Canapé",
+   "side": "sim",
+   "robot": "opus",
+   "mode": "latency-aware, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/canape-sim-aware-1.mp4",
+   "poster": "media/contrib/canape-sim-aware-1.jpg",
+   "cap": "Asked to move its arm, the robot pulls its left arm back within 4 s and the person finishes the second shrimp canapé.",
+   "kind": "yield"
+  },
+  {
+   "task": "Canapé",
    "side": "real",
    "robot": "astra",
    "mode": "comm. off",
@@ -147,6 +159,30 @@ window.CONTENT_CONTRIB = {
    "src": "media/contrib/fruit-skewer-yield-sim-1.mp4",
    "poster": "media/contrib/fruit-skewer-yield-sim-1.jpg",
    "cap": "Asked to move its arm, the robot pulls both arms back within 1 s and the person goes on threading the kiwi.",
+   "kind": "yield"
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "sim",
+   "robot": "opus",
+   "mode": "latency-aware, comm. off",
+   "subtask": "Brings an orange over",
+   "speed": 4,
+   "src": "media/contrib/fruit-skewer-sim-aware-1.mp4",
+   "poster": "media/contrib/fruit-skewer-sim-aware-1.jpg",
+   "cap": "The robot carries an orange wedge across and sets it down beside the person's board, where it later goes on a skewer.",
+   "kind": "subtask"
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "sim",
+   "robot": "fable",
+   "mode": "latency-aware, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/fruit-skewer-sim-aware-2.mp4",
+   "poster": "media/contrib/fruit-skewer-sim-aware-2.jpg",
+   "cap": "Asked again to move, the robot pulls its left arm home 3 s later and the person takes a strawberry for the next skewer.",
    "kind": "yield"
   },
   {
@@ -247,6 +283,18 @@ window.CONTENT_CONTRIB = {
   },
   {
    "task": "S'mores",
+   "side": "sim",
+   "robot": "opus",
+   "mode": "latency-aware, comm. on",
+   "subtask": "Clears the way unasked",
+   "speed": 4,
+   "src": "media/contrib/smores-sim-aware-2.mp4",
+   "poster": "media/contrib/smores-sim-aware-2.jpg",
+   "cap": "Seeing the person build the s'mores, the robot pulls its left arm off the board on its own while the person sets a marshmallow on the chocolate.",
+   "kind": "yield"
+  },
+  {
+   "task": "S'mores",
    "side": "real",
    "robot": "opus",
    "mode": "comm. on",
@@ -291,6 +339,18 @@ window.CONTENT_CONTRIB = {
    "src": "media/contrib/cleanup-yield-sim-1.mp4",
    "poster": "media/contrib/cleanup-yield-sim-1.jpg",
    "cap": "Asked for room and the towel, the robot sets the towel down and pulls its arm back within 1 s so the person can reach the centre.",
+   "kind": "yield"
+  },
+  {
+   "task": "Cleanup",
+   "side": "sim",
+   "robot": "astra",
+   "mode": "latency-aware, comm. on",
+   "subtask": "Moves its arm when asked",
+   "speed": 4,
+   "src": "media/contrib/cleanup-sim-aware-1.mp4",
+   "poster": "media/contrib/cleanup-sim-aware-1.jpg",
+   "cap": "Asked to move its arm, the robot withdraws its left arm within 4 s and the person returns the brush and towel area.",
    "kind": "yield"
   },
   {

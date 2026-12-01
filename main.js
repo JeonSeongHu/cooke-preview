@@ -382,6 +382,8 @@
   const FAIL_ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
   // 12-01 (user): simulation cards say which latency setting the clip is from, so they compare with the real ones.
   const latOf = (mode) => (/aware/i.test(mode || "") ? "latency-aware" : /free/i.test(mode || "") ? "latency-free" : "");
+  const SETTINGS = [["all", "All settings"], ["sim-free", "Sim · latency-free"], ["sim-aware", "Sim · latency-aware"], ["real", "Real · latency-aware"]];
+  const settingOf = (sim, mode) => (!sim ? "real" : latOf(mode) === "latency-aware" ? "sim-aware" : "sim-free");
   const agentKey = (name) => (/molmo|π|pi0|vla/i.test(name) ? "vla" : ["astra", "argon", "opus", "fable"].find((k) => name.toLowerCase().includes(k)) || "other");
   const failCards = (() => {
     const out = [], ti = (t) => FL.items.findIndex((x) => x.key === t);
@@ -389,10 +391,10 @@
       const m = it[k]; if (!m) return;
       const real = k === "real" && !it.labels;
       const lab = it.labels?.[j] || (real ? "Real" : "Sim");
-      out.push({ type: it.type, task: it.task, sim: !real, robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16× · latency-aware` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
+      out.push({ type: it.type, task: it.task, sim: !real, set: settingOf(!real, m.mode), robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16× · latency-aware` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
         rate: real ? 16 / (parseFloat(m.speed) || 16) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
     }));
-    (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
+    (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, set: "real", robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
       tag: "Real · 16× · latency-aware", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
     return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
   })();
@@ -402,10 +404,11 @@
     <div class="cbx fxg" data-r>
       ${fseg("fxg-types", "Failure type", [["all", "All failures"], ...FL.items.filter((x) => failCards.some((c) => c.type === x.key)).map((x) => [x.key, x.tab || x.name])])}
       ${fseg("fxg-tasks", "Task", [["all", "All tasks"], ...FAIL_ORDER.filter((t) => failCards.some((c) => c.task === t)).map((t) => [t, t])])}
+      ${fseg("fxg-sets", "Setting", SETTINGS.filter(([v]) => v === "all" || failCards.some((c) => c.set === v)))}
       <div class="cbx-row">${fseg("fxg-agents", "Agent", [["all", "All agents"], ...["astra", "argon", "opus", "fable", "vla"].filter((k) => failCards.some((c) => c.rk === k)).map((k) => [k, k === "vla" ? FL.vlaLabel : MODEL(k)])])}<span class="cbx-count"></span></div>
       <p class="fxg-line" hidden></p>
       <p class="cbx-none" hidden>${FL.none}</p>
-      <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}">
+      <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
         <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}<span>${c.sub}</span></figcaption>
       </figure>`).join("")}</div>
@@ -523,9 +526,10 @@
     ${head({ n: 5, title: CB.kicker, claim: CB.claim, body: CB.body })}
     <div class="cbx" data-r>
       <div class="seg cbx-tabs" id="cbx-tabs" role="group" aria-label="${CB.filterLabel}">${[["all", CB.all], ...C.tasks.items.map((t) => [t.name, t.name])].filter(([v]) => v === "all" || CB.items.some((it) => it.task === v)).map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+      ${fseg("cbx-sets", "Setting", SETTINGS.filter(([v]) => v === "all" || CB.items.some((it) => settingOf(it.side === "sim", it.mode) === v)))}
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
-      <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}">
+      <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
         <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? [CB.sim, `${it.speed}×`, latOf(it.mode)].filter(Boolean).join(" · ") : `${CB.real} · 16× · latency-aware`}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}<span>${MODEL(it.robot)} · ${it.mode}</span></figcaption>
       </figure>`).join("")}</div>
@@ -765,12 +769,12 @@
     const cards = $$(".cbx-card"), none = $(".cbx-none");
     cards.forEach((c) => videoObserver.observe($("video", c)));
     // 12-01 (user): filter by task and by agent; both apply together.
-    const f = { task: "all", robot: "all", kind: "all" };
+    const f = { task: "all", robot: "all", kind: "all", set: "all" };
     const show = pager($("#contrib .cbx-grid"), $("#contrib .cbx-count"));
     const apply = () => {
       const m = [];
       cards.forEach((c) => {
-        const on = (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot) && (f.kind === "all" || c.dataset.kind === f.kind);
+        const on = (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot) && (f.kind === "all" || c.dataset.kind === f.kind) && (f.set === "all" || c.dataset.set === f.set);
         c.hidden = !on; if (on) m.push(c);
         if (!on) $("video", c).pause();
       });
@@ -783,6 +787,7 @@
     segment(tabs, (v) => { f.task = v; apply(); });
     segment($("#cbx-agents"), (v) => { f.robot = v; apply(); });
     if ($("#cbx-kinds")) segment($("#cbx-kinds"), (v) => { f.kind = v; apply(); });
+    segment($("#cbx-sets"), (v) => { f.set = v; apply(); });
     apply();
   })();
 
@@ -1175,12 +1180,12 @@
     const root = $("#failures .fxg");
     if (!root) return;
     const cards = $$(".fxg-card", root), none = $(".cbx-none", root), line = $(".fxg-line", root), count = $(".cbx-count", root);
-    const f = { type: "all", task: "all", robot: "all" };
+    const f = { type: "all", task: "all", robot: "all", set: "all" };
     const show = pager($(".cbx-grid", root), count);
     const apply = () => {
       const m = [];
       cards.forEach((c) => {
-        const on = (f.type === "all" || c.dataset.type === f.type) && (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot);
+        const on = (f.type === "all" || c.dataset.type === f.type) && (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot) && (f.set === "all" || c.dataset.set === f.set);
         c.hidden = !on; if (on) m.push(c);
         if (!on) $("video", c).pause();
       });
@@ -1195,6 +1200,7 @@
     segment($("#fxg-types"), (v) => { f.type = v; apply(); });
     segment($("#fxg-tasks"), (v) => { f.task = v; apply(); });
     segment($("#fxg-agents"), (v) => { f.robot = v; apply(); });
+    segment($("#fxg-sets"), (v) => { f.set = v; apply(); });
     apply();
   })();
 
