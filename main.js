@@ -374,42 +374,41 @@
     <ul class="rs-takeaways">${RS2.takeaways.map((t) => `<li>${t}</li>`).join("")}</ul>
   </div></section>`;
 
-  // 04 Why robots fail (11-30): the failure cards are tabs; under them a viewer plays the chosen failure's cases,
-  // simulated and real head-camera clips side by side (both restart together). Filled in by setupSimReal().
+  // 04 Robot failures (12-01, user: same layout as 05): one grid of clip cards, filtered by failure type, task and
+  // agent. Each sim/real case (content-results.js simReal) gives two adjacent cards with their own notes; the real-only
+  // failures (content-real.js) join the grid. Real clips play at 16x. Wired by failGrid().
   const SR = C.simReal;
-  // 04 Why robots fail (11-30, redesign): four slim tabs, two large clips with labels on the frame, one caption.
-  const fxVid = (k) => `<div class="fx-col" data-side="${k}">
-      <figure class="fx-vid"><video muted loop playsinline preload="metadata"></video><span class="fx-tag"></span><span class="fx-meta"></span></figure>
-      <p class="fx-n"></p>
-    </div>`;
   const FL = C.failures;
+  const FAIL_ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
+  const agentKey = (name) => (/molmo|π|pi0|vla/i.test(name) ? "vla" : ["astra", "argon", "opus", "fable"].find((k) => name.toLowerCase().includes(k)) || "other");
+  const failCards = (() => {
+    const out = [], ti = (t) => FL.items.findIndex((x) => x.key === t);
+    (SR?.items || []).forEach((it, n) => ["sim", "real"].forEach((k, j) => {
+      const m = it[k]; if (!m) return;
+      const real = k === "real" && !it.labels;
+      const lab = it.labels?.[j] || (real ? "Real" : "Sim");
+      out.push({ type: it.type, task: it.task, sim: !real, robot: m.robot, rk: agentKey(m.robot), tag: `${lab} · ${real ? "16×" : m.speed}`,
+        rate: real ? 16 / (parseFloat(m.speed) || 16) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
+    }));
+    (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
+      tag: "Real · 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
+    return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
+  })();
+  const fseg = (id, label, opts) => `<div class="seg cbx-tabs" id="${id}" role="group" aria-label="${label}">${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
   const failures = `<section class="pad" id="failures"><div class="wrap">
     ${head({ n: 4, title: FL.kicker, claim: FL.claim })}
-    <div class="fx" data-r>
-      <p class="fx-hint">${FL.pick || ""}</p>
-      <div class="fx-pick" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fx-tab" data-t="${it.key}" aria-selected="${i === 0}">
-        <b>${it.tab || it.name}</b>
-        <span class="fx-go">${SR.items.filter((x) => x.type === it.key).length} cases<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
-      </button>`).join("")}</div>
-      <p class="fx-line"></p>
-      <div class="fx-stage">${fxVid("sim")}${fxVid("real")}</div>
-      <p class="fx-cap" aria-live="polite"></p>
-      <div class="fx-more">
-        <div class="fx-more-head">
-          <span class="fx-count"></span>
-          <span class="fx-btns"><button type="button" class="fx-nav" data-d="-1" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fx-nav is-next" data-d="1">Next case<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>
-        </div>
-        <div class="fx-dots" role="group" aria-label="Case"></div>
-      </div>
+    <div class="cbx fxg" data-r>
+      ${fseg("fxg-types", "Failure type", [["all", "All failures"], ...FL.items.filter((x) => failCards.some((c) => c.type === x.key)).map((x) => [x.key, x.tab || x.name])])}
+      ${fseg("fxg-tasks", "Task", [["all", "All tasks"], ...FAIL_ORDER.filter((t) => failCards.some((c) => c.task === t)).map((t) => [t, t])])}
+      <div class="cbx-row">${fseg("fxg-agents", "Agent", [["all", "All agents"], ...["astra", "argon", "opus", "fable", "vla"].filter((k) => failCards.some((c) => c.rk === k)).map((k) => [k, k === "vla" ? FL.vlaLabel : MODEL(k)])])}<span class="cbx-count"></span></div>
+      <p class="fxg-line" hidden></p>
+      <p class="cbx-none" hidden>${FL.none}</p>
+      <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}">
+        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
+        <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}<span>${c.sub}</span></figcaption>
+      </figure>`).join("")}</div>
     </div>
     <p class="fx-foot">${FL.foot || ""}</p>
-    ${RR?.failures?.items?.length ? `<div class="rf" id="failures-real" data-r>
-      <header class="rr-head"><span class="cb-role">${RR.failures.role}</span><h3>${RR.failures.title}</h3><p>${RR.failures.body}</p></header>
-      <div class="rf-grid">${RR.failures.items.map((it) => `<figure class="rf-card">
-        <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${16 / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${RR.failures.tag} · 16×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
-        <figcaption><b>${(FL.items.find((x) => x.key === it.type) || {}).tab || it.type}</b>${it.cap}</figcaption>
-      </figure>`).join("")}</div>
-    </div>` : ""}
   </div></section>`;
 
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
@@ -718,6 +717,30 @@
     });
   })();
 
+  // 12-01 (user): a long clip grid shows two rows (8 clips) first; "Show 8 more" adds two rows, "Show all" the rest.
+  // A filter change starts again from two rows. pager(grid) returns show(matchedCards).
+  const PAGE = 8;
+  const pager = (grid) => {
+    const bar = document.createElement("div");
+    bar.className = "cbx-more";
+    bar.innerHTML = `<button type="button" data-more="page"></button><button type="button" data-more="all"></button>`;
+    grid.after(bar);
+    let lim = PAGE, list = [];
+    const draw = () => {
+      list.forEach((c, i) => { c.hidden = i >= lim; if (c.hidden) $("video", c).pause(); });
+      const left = list.length - lim;
+      bar.hidden = left <= 0;
+      $("[data-more=page]", bar).textContent = `Show ${Math.min(PAGE, Math.max(left, 0))} more`;
+      $("[data-more=all]", bar).textContent = `Show all ${list.length}`;
+      ScrollTrigger.refresh();
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      lim = b.dataset.more === "all" ? list.length : lim + PAGE; draw();
+    });
+    return (matched) => { list = matched; lim = PAGE; draw(); };
+  };
+
   // 05: the task filter for the contribution clips.
   (function contribGrid() {
     const tabs = $("#cbx-tabs");
@@ -726,13 +749,16 @@
     cards.forEach((c) => videoObserver.observe($("video", c)));
     // 12-01 (user): filter by task and by agent; both apply together.
     const f = { task: "all", robot: "all", kind: "all" };
+    const show = pager($("#contrib .cbx-grid"));
     const apply = () => {
-      let n = 0;
+      const m = [];
       cards.forEach((c) => {
         const on = (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot) && (f.kind === "all" || c.dataset.kind === f.kind);
-        c.hidden = !on; n += on;
+        c.hidden = !on; if (on) m.push(c);
         if (!on) $("video", c).pause();
       });
+      const n = m.length;
+      show(m);
       none.hidden = n > 0;
       $(".cbx-count").textContent = `${n} ${n === 1 ? CB.clip : CB.clips}`;
       ScrollTrigger.refresh();
@@ -1127,48 +1153,32 @@
     new IntersectionObserver((es) => es.forEach((e) => run(e.isIntersecting)), { threshold: 0.35 }).observe(root);
   })();
 
-  // 05 Sim to real viewer.
-  (function setupFailures() {
-    const root = $("#failures .fx");
-    if (!root || !SR) return;
-    const ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
-    const vids = $$(".fx-vid video", root);
-    let type = C.failures.items[0].key, idx = 0;
-    const cases = () => SR.items.filter((x) => x.type === type).sort((a, b) => ((a.labels ? 1 : 0) - (b.labels ? 1 : 0)) || (ORDER.indexOf(a.task) - ORDER.indexOf(b.task))); // sim/real pairs before sim-only comparisons
-    const show = () => {
-      const list = cases(), it = list[idx]; if (!it) return;
-      $(".fx-line", root).textContent = C.failures.items.find((f) => f.key === type).line;
-      ["sim", "real"].forEach((k, j) => {
-        const m = it[k], col = $(`.fx-col[data-side="${k}"]`, root), fig = $(".fx-vid", col), v = vids[j];
-        const lab = it.labels?.[j] || (k === "sim" ? "Sim" : "Real");
-        // 12-01 (user): real-world clips play at 16x (the files are 4x or 8x; the browser speeds them up).
-        const real = k === "real" && !it.labels, rate = real ? 16 / (parseFloat(m.speed) || 16) : 1;
-        $(".fx-tag", fig).textContent = `${lab} · ${real ? "16×" : m.speed}`;
-        $(".fx-meta", fig).textContent = `${it.task} · ${m.robot}`;
-        $(".fx-n", col).innerHTML = `${m.note}<span>${m.robot} · ${m.mode}</span>`;
-        v.poster = m.poster; v.src = m.src; v.currentTime = 0;
-        v.defaultPlaybackRate = rate; v.playbackRate = rate;
-        v.setAttribute("aria-label", `${it.task}, ${lab}: ${it.cap || m.note}`);
-        if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
+  // 04: filters for the failure grid (type, task, agent), applied together.
+  (function failGrid() {
+    const root = $("#failures .fxg");
+    if (!root) return;
+    const cards = $$(".fxg-card", root), none = $(".cbx-none", root), line = $(".fxg-line", root), count = $(".cbx-count", root);
+    const f = { type: "all", task: "all", robot: "all" };
+    const show = pager($(".cbx-grid", root));
+    const apply = () => {
+      const m = [];
+      cards.forEach((c) => {
+        const on = (f.type === "all" || c.dataset.type === f.type) && (f.task === "all" || c.dataset.task === f.task) && (f.robot === "all" || c.dataset.robot === f.robot);
+        c.hidden = !on; if (on) m.push(c);
+        if (!on) $("video", c).pause();
       });
-      $(".fx-cap", root).textContent = it.cap || it.sim.note;
-      $(".fx-count", root).innerHTML = `<b>Case ${idx + 1}</b> of ${list.length} · ${it.task}<span>click a clip below to see the others</span>`;
-      $$(".fx-dots button", root).forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+      const n = m.length;
+      show(m);
+      none.hidden = n > 0;
+      count.textContent = `${n} ${n === 1 ? "clip" : "clips"}`;
+      line.hidden = f.type === "all";
+      if (!line.hidden) line.textContent = FL.items.find((x) => x.key === f.type)?.line || "";
+      ScrollTrigger.refresh();
     };
-    const dots = () => {
-      $(".fx-dots", root).innerHTML = cases().map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === idx}" aria-label="${it.task}, case ${i + 1}" title="${it.cap || it.task}"><img src="${it.type === "vla" ? it.sim.poster : it.real.poster}" alt="" loading="lazy"><span>${i + 1} · ${it.task}</span></button>`).join("");
-    };
-    root.addEventListener("click", (e) => {
-      const tab = e.target.closest(".fx-tab"), dot = e.target.closest(".fx-dots button"), nav = e.target.closest(".fx-nav");
-      if (tab) {
-        type = tab.dataset.t; idx = 0;
-        $$(".fx-tab", root).forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
-        dots(); show();
-      } else if (dot) { idx = +dot.dataset.i; show(); }
-      else if (nav) { const n = cases().length; idx = (idx + Number(nav.dataset.d) + n) % n; show(); }
-    });
-    dots(); show();
-    vids.forEach((v) => videoObserver.observe(v));
+    segment($("#fxg-types"), (v) => { f.type = v; apply(); });
+    segment($("#fxg-tasks"), (v) => { f.task = v; apply(); });
+    segment($("#fxg-agents"), (v) => { f.robot = v; apply(); });
+    apply();
   })();
 
   (function realSlider() {

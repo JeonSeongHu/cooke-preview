@@ -98,6 +98,8 @@ Object.assign(window.CONTENT, {
     real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores are correlated across the 32 combinations of the four tasks with the same layout. This is preliminary: we ran only a small number of trials." },
     /* One footnote line under the viewer (11-30). */
     pick: "Choose a failure",
+    /* 12-01 (user): 04 as a clip grid like 05 (main.js failGrid). */
+    realOnly: "real world, no simulated pair", vlaLabel: "VLA baselines", none: "No clip for this choice yet.",
     /* foot line removed (11-30, user) */
     w: {
       title: "Where the human loses time",
