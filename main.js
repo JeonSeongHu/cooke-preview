@@ -109,7 +109,7 @@
 
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
-    ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
+    ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Abstract", "abstract", 0, false], ["Benchmark", "benchmark-cards", 1, true],
     ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
@@ -190,17 +190,12 @@
     ? `<section class="sec-fig1" id="figure1" aria-label="Figure 1"><div class="wrap">${TEASER.markup(TEASER_DATA, { wordmark })}</div></section>`
     : "";
 
-  // TL;DR right under the hero: three lines, then the paper's abstract, always open (12-01, user: no fold).
+  // TL;DR right under the hero: three lines. The paper's abstract follows the demo video (abstractSec).
   const T = C.tldr;
   const tldr = `<section class="pad tldr" id="tldr"><div class="wrap">
     <h2 class="kr-title">${T.kicker}</h2>
     <dl class="tldr-rows">${T.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     ${T.stats.length ? `<ul class="kr-stats">${T.stats.map((x) => `<li data-r><b>${x.value}</b><span>${x.label}</span></li>`).join("")}</ul>` : ""}
-    <div class="tldr-abs" id="abstract">
-      <h3 class="abs-kicker">${C.abstract.kicker}</h3>
-      <p class="abs-lead">${C.abstract.lead}</p>
-      <p class="abs-body">${C.abstract.body}</p>
-    </div>
   </div></section>`;
 
   // The demo video, right under the TL;DR (the Video button points here). It plays only when the reader starts it.
@@ -213,6 +208,13 @@
     </div>
     ${DM.note ? `<p class="dm-note" lang="ko">${DM.note}</p>` : ""}
   </section>`;
+
+  // 12-01 (user): the paper's abstract as its own section under the demo video, as on recent project pages
+  // (OpenVLA, Mobile ALOHA, DROID): a plain heading and one open paragraph that starts with the paper's question.
+  const abstractSec = `<section class="pad abs" id="abstract"><div class="wrap">
+    <h2 class="kr-title">${C.abstract.kicker}</h2>
+    <p class="abs-text"><strong>${C.abstract.lead}</strong> ${C.abstract.body}</p>
+  </div></section>`;
 
   const KR = C.keyResults;
   // Key results as a race: one line per team, filled at the team's average pace (raceLines() below).
@@ -486,7 +488,7 @@
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 

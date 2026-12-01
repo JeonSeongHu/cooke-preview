@@ -683,11 +683,13 @@ body[data-theme="cream"] .hero .wm-night { display: none; }
 .tldr-rows div:last-child dd { color: var(--fg); }
 .tldr .kr-stats { margin-top: 1.75rem; }
 .tldr .kr-stats span { font-size: 1rem; }
-.tldr-abs { margin-top: 1.5rem; }
-.tldr-abs { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.tldr-abs .abs-kicker { font: 500 var(--t-label)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
-.tldr-abs .abs-lead { margin-top: 1rem; font-weight: 600; }
-.tldr-abs .abs-body { margin-top: .75rem; color: var(--muted); }
+/* 12-01 (user): the abstract as its own open section under the demo video: one paragraph in the body colour,
+   justified, at a reading width, starting with the paper's question in bold. */
+.abs .abs-text { margin-top: 1.25rem; max-width: 50rem; font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.7; color: var(--fg); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.abs .abs-text strong { font-weight: 600; }
+.abs .wrap > * { max-width: 50rem; margin-inline: auto; } /* centred under the demo video */
+@media (max-width: 720px) { .abs .abs-text { text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
+.abs .abs-text b { font-weight: 600; }
 @media (max-width: 640px) {
   .tldr-rows div { grid-template-columns: 1fr; gap: .25rem; }
   .tldr .kr-stats { grid-template-columns: 1fr; }
@@ -867,9 +869,9 @@ body[data-theme="cream"] .hero .wm-night { display: none; }
 
 /* Side rail: the top bar turns into a column once there is room for one. */
 @media (min-width: 1280px) {
-  main > section:not(.hero):not(.dm):not(.sec-fig1):not(.tldr) { padding-left: var(--rail); } /* Figure 1 and the demo video are centred on the whole page */
+  main > section:not(.hero):not(.dm):not(.sec-fig1):not(.tldr):not(.abs) { padding-left: var(--rail); } /* Figure 1 and the demo video are centred on the whole page */
   /* 12-01 (user): the TL;DR is centred on the page like the demo video below it, and kept clear of the side rail. */
-  .tldr .wrap { max-width: calc(min(1040px, 100vw - 2 * var(--rail)) + 2 * var(--gutter)); }
+  .tldr .wrap, .abs .wrap { max-width: calc(min(1040px, 100vw - 2 * var(--rail)) + 2 * var(--gutter)); }
   .nav { inset: 0 auto 0 0; width: var(--rail); padding: 1.5rem 0 1.5rem 1.5rem; transform: translateX(-.5rem); }
   .nav::before { display: none; }
   .nav.is-on.is-end { opacity: 0; pointer-events: none; }

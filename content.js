@@ -100,7 +100,7 @@ window.CONTENT = {
   },
 
   /*
-   * TL;DR right under the hero: the abstract in three lines, three numbers, and the full abstract folded below.
+   * TL;DR right under the hero: the abstract in three lines. The full abstract is its own section under the demo video.
    * DRAFT wording, to be agreed with the co-authors. Numbers: sim from 04 Results (every median S < 0),
    * real world from realWorld.stats, latency from failures.items (content-results.js).
    */
@@ -113,19 +113,15 @@ window.CONTENT = {
       ["Finding", "Today's embodied policies make the team <em>slower than a person working alone</em>. They manipulate imprecisely, plan poorly and think slowly."],
     ],
     stats: [],
-    more: "Read the full abstract",
   },
 
-  /*
-   * Verbatim from the draft abstract. The final sentence stands in for the
-   * draft's unfinished "key findings" sentences: replace it with the final text.
-   */
-  /* Verbatim from the submitted paper's abstract (28664.pdf). */
+  /* Verbatim from the arXiv paper's abstract (overleaf/cooke_arxiv_version/paper, sec/0_abstract.tex). 12-01 (user):
+   * shown as its own section under the demo video, open, one paragraph, as on recent project pages. */
   abstract: {
     kicker: "Abstract",
     lead: "Are current embodied policies ready to collaborate with real humans?",
     body:
-      "While reliable human–robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce <b>COOK·E</b> (<b>CO</b>llaborative <b>O</b>pen <b>K</b>itchen-<b>E</b>valuation), a benchmark comprising five long-horizon kitchen tasks spanning sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. Evaluations of frontier generalist embodied policies, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, show that human–robot teams underperform a human working alone on average, in both simulation and the real world. Collaborative failures arise not from a single capability bottleneck but from the compounding effects of imprecise manipulation, insufficient planning, and high latency, which collectively obstruct shared workspaces and cause errors that require human recovery. Our metrics capture task efficiency (completion time and task progress) and human burden (time spent on subtasks), providing a comprehensive assessment of task performance and the impact of robot assistance on human workload. We will publicly release COOK·E.",
+      "While reliable human–robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benchmarks typically evaluate these capabilities in human-free environments, with scripted partners, or in simplified setups, and they neglect inference latency. Consequently, the ability of current embodied policies to collaborate with humans in practice remains unclear. We introduce <b>COOK·E</b> (<b>CO</b>llaborative <b>O</b>pen <b>K</b>itchen-<b>E</b>valuation), a benchmark comprising five long-horizon kitchen tasks spanning sequential and parallel collaboration, fine-grained manipulation, time-dependent constraints, and shared-resource constraints. It pairs the robot with an adaptive simulated human, a vision-language model (VLM) with a state engine, whose choices participants of a user study accept in 81% of planning decisions, compared with 50% for random candidates. Evaluations of frontier generalist embodied agents, including GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.2, and of vision-language-action (VLA) models, alone or instructed by a planner, show that human–robot teams underperform a human working alone on average, in simulation and, for the agents, in the real world. Collaborative failures arise not from a single capability bottleneck but from the compounding effects of imprecise manipulation, insufficient planning, and high latency, which collectively obstruct shared workspaces and cause errors that require human recovery. Our metrics capture task efficiency (completion time and task progress) and human burden (time spent on subtasks), providing a comprehensive assessment of task performance and the impact of robot assistance on human workload. We will publicly release COOK·E.",
   },
 
   /* TEMP: stands in for the paper's teaser figure. */
