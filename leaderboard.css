@@ -215,3 +215,12 @@
 .lb-table td.lb-num.lb-t, .lb-table thead tr:last-child th.lb-t { text-align: center !important; }
 .lb-table thead th.lb-t button { margin-inline: auto; text-align: center; justify-content: center; }
 .lb-table tr > :last-child.lb-t { padding-right: .625rem; }
+
+/* 12-01 (user): B and W behind a toggle in the table head. */
+.lb-table thead .lb-bwcell { text-align: left; vertical-align: bottom; }
+.lb-bw { padding: .25rem .625rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 500 .6875rem/1.2 var(--mono); letter-spacing: .02em; cursor: pointer; white-space: nowrap; }
+.lb-bw:hover { color: var(--fg); border-color: var(--muted); }
+.lb-bw[aria-pressed="true"] { background: #1b1817; border-color: #1b1817; color: #fff; }
+.lb-bw:focus-visible { outline: 2px solid var(--tomato); outline-offset: 2px; }
+.lb-table thead .lb-bw { font: 500 .6875rem/1.2 var(--mono); letter-spacing: .02em; text-transform: none; }
+.lb-table thead .lb-bw[aria-pressed="true"], .lb-table thead .lb-bw[aria-pressed="true"]:hover { color: #fff; }

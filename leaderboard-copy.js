@@ -29,6 +29,7 @@ window.BOARD_COPY = {
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
   heads: { S: ["S", "↑", "Task efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
+  showBW: "+ Show B, W", hideBW: "− Hide B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
   refs: { title: "References", h: "Human-alone (H)", hh: "Two humans (H-H)" },
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
