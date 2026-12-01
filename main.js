@@ -955,7 +955,8 @@
       k.said = 0;
       k.phase = null;
       k.readText = "";
-      k.log.innerHTML = k.clip?.dialogue ? "" : `<li class="ro-empty">${T.chat.none}</li>`;
+      // 12-01: a comm.-off rollout has no messages (empty dialogue); say so instead of leaving the panel blank.
+      k.log.innerHTML = !k.clip ? `<li class="ro-empty">${T.chat.none}</li>` : k.clip.dialogue?.length ? "" : `<li class="ro-empty">${T.chat.off}</li>`;
       k.count.textContent = "";
       k.clock = reduced ? k.intro + k.steps * STEP : 0;
       if (k.video) {
