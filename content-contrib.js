@@ -37,6 +37,17 @@ window.CONTENT_CONTRIB = {
    "cap": "The robot lifts pickles from the bowl and sets them on the Swiss cheese; both slices it lays stay in the sandwich."
   },
   {
+   "task": "Sandwich",
+   "side": "real",
+   "robot": "astra",
+   "mode": "comm. on",
+   "subtask": "Lays cheese on the bread",
+   "speed": 8,
+   "src": "media/contrib/sandwich-real-1.mp4",
+   "poster": "media/contrib/sandwich-real-1.jpg",
+   "cap": "The robot picks up a cheese slice on its second try and lays it on the bottom bread it placed on the plate."
+  },
+  {
    "task": "Canapé",
    "side": "real",
    "robot": "astra",
@@ -59,6 +70,17 @@ window.CONTENT_CONTRIB = {
    "cap": "The robot carries a ham slice to the plate and lays it on the cheese-covered cracker, finishing one ham-and-cheese canapé."
   },
   {
+   "task": "Canapé",
+   "side": "real",
+   "robot": "opus",
+   "mode": "comm. off",
+   "subtask": "Sets a cucumber base",
+   "speed": 8,
+   "src": "media/contrib/canape-real-3.mp4",
+   "poster": "media/contrib/canape-real-3.jpg",
+   "cap": "The robot carries a cucumber slice onto the shrimp plate, and the person builds a shrimp canapé on that slice."
+  },
+  {
    "task": "Fruit Skewer",
    "side": "sim",
    "robot": "opus",
@@ -79,6 +101,39 @@ window.CONTENT_CONTRIB = {
    "src": "media/contrib/fruit-skewer-real-1.mp4",
    "poster": "media/contrib/fruit-skewer-real-1.jpg",
    "cap": "The robot carries a strawberry and a kiwi piece at once and sets them down on the far board next to the person."
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "real",
+   "robot": "opus",
+   "mode": "comm. off",
+   "subtask": "Brings a strawberry over",
+   "speed": 8,
+   "src": "media/contrib/fruit-skewer-real-2.mp4",
+   "poster": "media/contrib/fruit-skewer-real-2.jpg",
+   "cap": "The robot picks a strawberry and sets it on the edge of the far board, where the person is making skewers."
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "real",
+   "robot": "argon",
+   "mode": "comm. on",
+   "subtask": "Passes a strawberry",
+   "speed": 16,
+   "src": "media/contrib/fruit-skewer-real-3.mp4",
+   "poster": "media/contrib/fruit-skewer-real-3.jpg",
+   "cap": "When the person asks for it, the robot carries a strawberry to the person's board and lets go of it there."
+  },
+  {
+   "task": "Fruit Skewer",
+   "side": "real",
+   "robot": "argon",
+   "mode": "comm. on",
+   "subtask": "Brings kiwi to the board",
+   "speed": 8,
+   "src": "media/contrib/fruit-skewer-real-4.mp4",
+   "poster": "media/contrib/fruit-skewer-real-4.jpg",
+   "cap": "The robot lifts two kiwi pieces and puts them down on the table beside the person's cutting board."
   },
   {
    "task": "S'mores",
@@ -126,6 +181,17 @@ window.CONTENT_CONTRIB = {
   },
   {
    "task": "Cleanup",
+   "side": "sim",
+   "robot": "fable",
+   "mode": "latency-free, comm. on",
+   "subtask": "Sweeps crumbs into dustpan",
+   "speed": 4,
+   "src": "media/contrib/cleanup-sim-2.mp4",
+   "poster": "media/contrib/cleanup-sim-2.jpg",
+   "cap": "The robot drags the brush across the last two crumbs in the middle of the table and sweeps them into its dustpan."
+  },
+  {
+   "task": "Cleanup",
    "side": "real",
    "robot": "astra",
    "mode": "comm. off",
@@ -145,6 +211,28 @@ window.CONTENT_CONTRIB = {
    "src": "media/contrib/cleanup-real-2.mp4",
    "poster": "media/contrib/cleanup-real-2.jpg",
    "cap": "The robot grips the red sauce bottle lying by the tray, carries it over and leaves it standing on the dish tray."
+  },
+  {
+   "task": "Cleanup",
+   "side": "real",
+   "robot": "opus",
+   "mode": "comm. on",
+   "subtask": "Clears bottle and napkin",
+   "speed": 16,
+   "src": "media/contrib/cleanup-real-3.mp4",
+   "poster": "media/contrib/cleanup-real-3.jpg",
+   "cap": "The robot takes the red sauce bottle and a used napkin at the same time, drops the napkin in the bin and sets the bottle on the dish tray."
+  },
+  {
+   "task": "Cleanup",
+   "side": "real",
+   "robot": "fable",
+   "mode": "comm. on",
+   "subtask": "Puts the red bottle away",
+   "speed": 16,
+   "src": "media/contrib/cleanup-real-4.mp4",
+   "poster": "media/contrib/cleanup-real-4.jpg",
+   "cap": "The robot grips the red sauce bottle, lifts it over the dish tray and lowers it onto a free spot there."
   }
  ]
 };

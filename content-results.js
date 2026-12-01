@@ -1,8 +1,9 @@
 /*
  * COOK·E project page: copy for the sections that report the paper's results (Key results, 04 Results,
  * 05 Why robots fail, 06 Real world) and the temporary demo-candidates section. Loaded after content.js and
- * merged into window.CONTENT. Numbers follow the submitted paper (Secs. 4.2–4.6, Figs. 4–6); the per-agent medians
- * behind the Results chart are in leaderboard-data.js (copied from cjh/updates, checked there against facts.json).
+ * merged into window.CONTENT. 12-01: every rendered number follows the FINAL run set and the arXiv v2 paper
+ * (overleaf/cooke_arxiv_version/paper) and is checked by projectpage/build/check_page_numbers_final.py.
+ * keyResults and realWorld are not on the page; leaderboard-data.js (11-20 set) is not used by any rendered section.
  */
 Object.assign(window.CONTENT, {
   /* The demo video under the hero: the 2:23 walkthrough with sound and music (benchmark, metrics, findings, real world). */
@@ -82,7 +83,7 @@ Object.assign(window.CONTENT, {
       note: "† Runs without communication. A VLA policy runs alone or takes instructions from the simulated human's planner or from GPT-6 Astra; for an instructed VLA, R is the time of the instructing model.",
     },
     takeaways: [
-      "Every S is below zero, so no team finishes sooner than one person alone.",
+      "Every S is below zero: on average, no team finishes sooner than one person alone.",
       "Every B is above 1.00, so no robot takes work off the human on average.",
     ],
   },

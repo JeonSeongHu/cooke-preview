@@ -1,6 +1,7 @@
 /*
  * Copy for the leaderboard page (leaderboard.html, leaderboard.js). Numbers come from leaderboard-board.js; task
  * names and one-line descriptions from content.js. Metric wording follows the paper (Sec. 3.4).
+ * Every number quoted here is checked by projectpage/build/check_page_numbers_final.py (final run set, arXiv v2 paper).
  */
 window.BOARD_COPY = {
   title: "COOK·E Leaderboard",
@@ -35,8 +36,8 @@ window.BOARD_COPY = {
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
   notes: [
-    "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 4.",
-    "Rows are sorted by S; switch “Rank by” to C, or click any column head. The gap between agents is about the size of one agent's spread over its own rollouts, so the order is not a ranking.",
+    "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 5.",
+    "Rows are sorted by S; switch “Rank by” to C, or click any column head. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
     "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public. On a narrow screen the per-task columns are hidden.",
   ],
 
@@ -59,7 +60,7 @@ window.BOARD_COPY = {
       id: "metrics", title: "How we evaluate",
       items: [
         ["S · Task efficiency ↑", "The area under the task-progress curve, placed between the two references: S = 0 matches H, S = 1 matches H-H, and S < 0 indicates less progress over time than the human-alone baseline."],
-        ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H: B = 1 for H, B < 1 when the robot takes work off the human, and B ≈ 0.5 for H-H."],
+        ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only): B = 1 for H, B < 1 when the robot takes work off the human, and B ≈ 0.5 for H-H on average across the tasks."],
         ["C · Robot contribution ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
         ["W · Human delayed time ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],
         ["Runs", "Five rollouts per task and mode for every policy. A run ends at twice the human-alone time and keeps its partial progress."],
