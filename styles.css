@@ -865,7 +865,9 @@ body[data-theme="cream"] .hero .wm-night { display: none; }
 
 /* Side rail: the top bar turns into a column once there is room for one. */
 @media (min-width: 1280px) {
-  main > section:not(.hero):not(.dm):not(.sec-fig1) { padding-left: var(--rail); } /* Figure 1 and the demo video are centred on the whole page */
+  main > section:not(.hero):not(.dm):not(.sec-fig1):not(.tldr) { padding-left: var(--rail); } /* Figure 1 and the demo video are centred on the whole page */
+  /* 12-01 (user): the TL;DR is centred on the page like the demo video below it, and kept clear of the side rail. */
+  .tldr .wrap { max-width: calc(min(1040px, 100vw - 2 * var(--rail)) + 2 * var(--gutter)); }
   .nav { inset: 0 auto 0 0; width: var(--rail); padding: 1.5rem 0 1.5rem 1.5rem; transform: translateX(-.5rem); }
   .nav::before { display: none; }
   .nav.is-on.is-end { opacity: 0; pointer-events: none; }
