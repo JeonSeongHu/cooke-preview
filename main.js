@@ -778,8 +778,8 @@
         ? `${media({ src: k.clip.src, poster: k.clip.poster, label: k.clip.label })}<span class="ro-tag">${k.clip.view}</span><span class="ro-tag ro-model">${T.models[k.clip.robot] || k.clip.robot}</span>`
         : media({ src: "", poster: k.t.poster, label: `${k.t.name}: ${mode}`, spec: T.pending });
       k.video = $("video", k.slot);
-      k.meta.textContent = k.clip?.meta || "";
-      k.meta.hidden = !k.clip;
+      k.meta.textContent = "";
+      k.meta.hidden = true; // 12-01 (user): no "<model> with the simulated human · public recipe" line under the video
       k.modeTag.textContent = mode;
       k.rate = 1;
       // 11-30 (user): no speed buttons; rollouts always play at their recorded 4x (playback rate 1).

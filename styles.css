@@ -1453,7 +1453,7 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .rt-group th { font-size: .8125rem; padding-top: 1.5rem; }
 
 /* 12-01 (user): the demo video gets a visible edge (its white slides blend into the page otherwise). */
-.dm video { border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); box-shadow: 0 2px 6px rgba(0, 0, 0, .06), 0 14px 36px rgba(0, 0, 0, .14); }
+.dm video { border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 12px 32px rgba(72, 52, 36, .10); } /* 12-01 (user): the page's warm line colour, as on the cards, not black */
 @media (max-width: 640px) { .dm video { border-inline: 0; } }
 /* 12-01 (user): failure cards show the failure name only. */
 .fx-tab b { font: 600 clamp(1rem, 1.35vw, 1.1875rem)/1.25 var(--body); letter-spacing: -.01em; }
