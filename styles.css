@@ -1515,3 +1515,9 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .rr .tp-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .875rem; margin-top: .75rem; }
 .rr-lat { font: 400 var(--t-label)/1.3 var(--mono); color: var(--muted); }
 .zoom .fx-meta { top: 2.75rem; left: .625rem; right: auto; max-width: calc(100% - 4rem); }
+/* 12-01 (user): agent filter under the task filter, with the number of clips shown. */
+.cbx { gap: .75rem; }
+.cbx-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.cbx-count { font: 400 var(--t-label)/1.3 var(--mono); color: var(--muted); }
+.cbx-none { color: var(--muted); padding: 1.5rem 0; }
+.cbx-grid { margin-top: .5rem; }

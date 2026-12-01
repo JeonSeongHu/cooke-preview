@@ -8,6 +8,11 @@ window.CONTENT_CONTRIB = {
  "all": "All tasks",
  "sim": "Sim",
  "real": "Real",
+ "agentLabel": "Agent",
+ "allAgents": "All agents",
+ "clip": "clip",
+ "clips": "clips",
+ "none": "No clip for this task and agent yet.",
  "items": [
   {
    "task": "Sandwich",
