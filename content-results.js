@@ -5,7 +5,7 @@
  * behind the Results chart are in leaderboard-data.js (copied from cjh/updates, checked there against facts.json).
  */
 Object.assign(window.CONTENT, {
-  /* The demo video under the hero: the 2:30 walkthrough with sound and music (benchmark, metrics, findings, real world). */
+  /* The demo video under the hero: the 2:28 walkthrough with sound and music (benchmark, metrics, findings, real world). */
   demo: {
     kicker: "Demo",
     play: "Watch the 2-minute video",
@@ -13,7 +13,7 @@ Object.assign(window.CONTENT, {
      * that blends into the same task in simulation, under the only caption "Are current robots ready to collaborate with
      * real humans?"; the sim shot plays on inside the cut's first montage panel, so the montage starts as before; the motivation slides are held longer (build/demo_open/README.md).
      * See projectpage/build/demo_open/README.md and build_opening.sh. */
-    src: "media/v11240300-v.mp4",
+    src: "media/v11240300-w.mp4", // 12-01: sim shot +1 bar, intro slides held 2 bars instead of 4
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
