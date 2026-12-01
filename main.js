@@ -721,24 +721,32 @@
   // A filter change goes back to the first page. pager(grid) returns show(matchedCards).
   const PAGE = 8;
   const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const pager = (grid) => {
+  // 12-01 (user, 2nd): the arrows sit at the far left and right of the grid, centred on its height; the position
+  // ("9–16 of 74") sits next to the clip count.
+  const pager = (grid, countEl) => {
     const bar = document.createElement("div");
-    bar.className = "cbx-pages";
-    bar.innerHTML = `<button type="button" data-d="-1" aria-label="Previous 8 clips">${arrow("M15 5l-7 7 7 7")}</button><span aria-live="polite"></span><button type="button" data-d="1" aria-label="Next 8 clips">${arrow("M9 5l7 7-7 7")}</button>`;
-    grid.after(bar);
+    bar.className = "cbx-stage";
+    grid.before(bar);
+    bar.append(grid);
+    bar.insertAdjacentHTML("beforeend", `<button type="button" class="cbx-arrow is-prev" data-d="-1" aria-label="Previous 8 clips">${arrow("M15 5l-7 7 7 7")}</button><button type="button" class="cbx-arrow is-next" data-d="1" aria-label="Next 8 clips">${arrow("M9 5l7 7-7 7")}</button>`);
+    const pos = document.createElement("span");
+    pos.className = "cbx-pos"; pos.setAttribute("aria-live", "polite");
+    countEl.after(pos);
     let page = 0, list = [];
     const pages = () => Math.max(1, Math.ceil(list.length / PAGE));
     const draw = () => {
       list.forEach((c, i) => { c.hidden = Math.floor(i / PAGE) !== page; if (c.hidden) $("video", c).pause(); });
-      bar.hidden = list.length <= PAGE;
+      const many = list.length > PAGE;
+      $$(".cbx-arrow", bar).forEach((b) => { b.hidden = !many; });
+      pos.hidden = !many;
       const a = page * PAGE + 1, b = Math.min(list.length, (page + 1) * PAGE);
-      $("span", bar).textContent = `${a}–${b} of ${list.length}`;
+      pos.textContent = `showing ${a}–${b}`;
       $("[data-d='-1']", bar).disabled = page === 0;
       $("[data-d='1']", bar).disabled = page >= pages() - 1;
       ScrollTrigger.refresh();
     };
     bar.addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      const b = e.target.closest(".cbx-arrow"); if (!b || b.disabled) return;
       page = Math.min(pages() - 1, Math.max(0, page + Number(b.dataset.d)));
       draw();
       const top = grid.getBoundingClientRect().top;
@@ -756,7 +764,7 @@
     cards.forEach((c) => videoObserver.observe($("video", c)));
     // 12-01 (user): filter by task and by agent; both apply together.
     const f = { task: "all", robot: "all", kind: "all" };
-    const show = pager($("#contrib .cbx-grid"));
+    const show = pager($("#contrib .cbx-grid"), $("#contrib .cbx-count"));
     const apply = () => {
       const m = [];
       cards.forEach((c) => {
@@ -767,7 +775,7 @@
       const n = m.length;
       show(m);
       none.hidden = n > 0;
-      $(".cbx-count").textContent = `${n} ${n === 1 ? CB.clip : CB.clips}`;
+      $("#contrib .cbx-count").textContent = `${n} ${n === 1 ? CB.clip : CB.clips}`;
       ScrollTrigger.refresh();
     };
     segment(tabs, (v) => { f.task = v; apply(); });
@@ -1166,7 +1174,7 @@
     if (!root) return;
     const cards = $$(".fxg-card", root), none = $(".cbx-none", root), line = $(".fxg-line", root), count = $(".cbx-count", root);
     const f = { type: "all", task: "all", robot: "all" };
-    const show = pager($(".cbx-grid", root));
+    const show = pager($(".cbx-grid", root), count);
     const apply = () => {
       const m = [];
       cards.forEach((c) => {
