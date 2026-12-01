@@ -1433,7 +1433,7 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .fx-go { left: .75rem; bottom: .5rem; font-size: .6875rem; }
 .fx-line { font-size: var(--t-small); }
 .fx-stage { gap: .375rem; }
-.fx-vid video { aspect-ratio: 16 / 10; }
+.fx-vid video { aspect-ratio: 4 / 3; object-fit: contain; } /* 12-01 (user: looked cropped): the whole 4:3 head-camera frame, no 16:10 crop */
 .fx-col { gap: .25rem; }
 .fx-col .fx-n { font-size: var(--t-label); line-height: 1.4; }
 .fx-n span { font-size: .6875rem; }
