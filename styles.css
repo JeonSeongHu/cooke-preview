@@ -1521,3 +1521,5 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .cbx-count { font: 400 var(--t-label)/1.3 var(--mono); color: var(--muted); }
 .cbx-none { color: var(--muted); padding: 1.5rem 0; }
 .cbx-grid { margin-top: .5rem; }
+/* 12-01 (user): the Abstract title at the size of the section titles. */
+.abs .kr-title { font: var(--display-w) var(--t-h2)/1.1 var(--display); letter-spacing: -.015em; }
