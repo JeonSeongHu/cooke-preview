@@ -951,7 +951,7 @@
         li.innerHTML = `<p class="ro-meta"><b>${k.clip.who[who]}</b><span>${clockText(sim)}</span></p><p>${text}</p>`;
         k.log.append(li);
       }
-      k.count.textContent = `${k.shown} / ${lines.length}`;
+      k.count.textContent = lines.length ? `${k.shown} / ${lines.length}` : ""; // 12-01: no "0 / 0" with comm. off
       if (k.shown !== k.said) { k.said = k.shown; follow(k); }
     };
 

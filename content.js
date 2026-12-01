@@ -431,7 +431,7 @@ window.CONTENT = {
     /* The robot model of each rollout (its `robot`), shown on the video. */
     models: { Argon: "Gemini 4 Argon", Astra: "GPT-6 Astra", Fable: "Claude Fable 5.2", Opus: "Claude Opus 5.5" },
     pending: "Human–robot rollout coming soon",
-    chat: { title: "Dialogue", none: "No rollout in this mode yet.", off: "Communication is off: the robot and the human send no messages." },
+    chat: { title: "Dialogue", none: "No rollout in this mode yet.", off: "Communication is off: the robot and the human send no messages. The robot has to coordinate its actions with the human using visual observations only." },
     /* A schematic of the selected latency mode, its playhead tied to the video. Durations are illustrative:
      * one answer every `latency` s, a decision every `every` s of simulation (configs/evaluation/settings.yaml). */
     /* The 360° scene viewer (turntable.js): Isaac Sim turntable renders, one folder of frames per task. */

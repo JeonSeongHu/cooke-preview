@@ -9,7 +9,7 @@ window.CONTENT_REAL = {
   "tag": "Real world",
   "line": "The real robot with a real participant. One real trial per task and communication setting, with the same robot.",
   "latency": "Latency on only: a real person cannot be paused",
-  "silent": "Communication is off: the robot and the participant send no messages.",
+  "silent": "Communication is off: the robot and the participant send no messages. The robot has to coordinate its actions with the participant using visual observations only.",
   "who": {
    "human": "Participant",
    "robot": "Robot"

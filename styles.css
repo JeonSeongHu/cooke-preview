@@ -1574,3 +1574,5 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .cbx-arrow.is-next { right: -4.5rem; }
 @media (max-width: 1100px) { .cbx-arrow.is-prev { left: -.75rem; } .cbx-arrow.is-next { right: -.75rem; } .cbx-arrow { background: var(--fg); } }
 @media (max-width: 700px) { .cbx-stage { padding-bottom: 4.5rem; } .cbx-arrow.is-prev { left: calc(50% - 4rem); } .cbx-arrow.is-next { right: calc(50% - 4rem); } }
+/* 12-01 (user): the longer comm.-off note stays readable in the dialogue panel. */
+.ro-empty { max-width: 24rem; margin-inline: auto; line-height: 1.5; text-align: center; }
