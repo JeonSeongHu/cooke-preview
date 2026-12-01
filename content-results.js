@@ -87,7 +87,7 @@ Object.assign(window.CONTENT, {
   },
 
   failures: {
-    kicker: "Robot Failures in Sim. and Real.",
+    kicker: "Robot Failures",
     /* Short headline like the other sections (11-30, user); the paper's sentence: no single capability bottleneck, but
      * imprecise manipulation, insufficient planning and high latency compounding. */
     claim: "Manipulation, planning and latency failures <em>compound.</em>",
@@ -111,13 +111,13 @@ Object.assign(window.CONTENT, {
       note: "Being blocked is the largest part in every mode (12–56% across agents and modes), ahead of waiting (0–21%) and fixing (1–12%). Within every task, episodes where the human loses more time score lower S.",
     },
     items: [
-      { key: "manip", short: "Manipulation", sub: "episodes where the robot threads fruit", line: "Agents rarely do fine work; the human fixes what lands wrong.", name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
-      { key: "planning", short: "Planning", sub: "episodes where the robot saves the human work", line: "Agents claim work, finish it late, and park the arm in the way.", name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
+      { key: "manip", tab: "Imprecise manipulation", short: "Manipulation", sub: "episodes where the robot threads fruit", line: "Agents rarely do fine work; the human fixes what lands wrong.", name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
+      { key: "planning", tab: "Insufficient planning", short: "Planning", sub: "episodes where the robot saves the human work", line: "Agents claim work, finish it late, and park the arm in the way.", name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
       {
         key: "latency", short: "Latency",
-        /* Range: median s per decision of the four agents over the four modes, CVPR supplement Tab. main_sim column R
+        /* (12-01, user: the cards show the failure names, not the numbers.) Old card number 8–33 s. Range: median s per decision of the four agents over the four modes, CVPR supplement Tab. main_sim column R
          * (7.9 s Claude Opus 5.5 latency-free comm. on ... 33.1 s Gemini 4 Argon latency-free comm. off). */
-        tab: "8–33 s", sub: "per robot decision, by agent and mode",
+        tab: "High inference latency", sub: "per robot decision, by agent and mode",
         line: "Median thinking time runs from 7.9 s (Claude Opus 5.5) to 33.1 s (Gemini 4 Argon); meanwhile the arm stays in the human's way.",
         name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
         body: "The human keeps working while the robot thinks, so by the time the robot acts, the scene has changed. If its arm is in the human's way, it stays there until the next decision.",
@@ -125,7 +125,7 @@ Object.assign(window.CONTENT, {
       /* 11-30 (user): VLA failures. Stat from the VLA rerun (final) at the release pin, 330a8d056 (hub_rows.json,
        * 11-30 11:28 KST: 495 finished runs, robot units by_robot > 0 in 2, both MolmoAct 2 alone in S'mores). */
       {
-        key: "vla", short: "VLA", sub: "VLA runs with any work done", line: "Zero-shot VLAs grasp nothing, with or without an agent.", name: "VLA failures", stat: "2 / 495",
+        key: "vla", tab: "VLA Baselines", short: "VLA", sub: "VLA runs with any work done", line: "Zero-shot VLAs grasp nothing, with or without an agent.", name: "VLA failures", stat: "2 / 495",
         statLabel: "VLA runs in which the robot completes any unit of work",
         body: "Zero-shot VLAs (MolmoAct 2, π0.5) close the gripper on nothing and keep the arm over the workspace. An agent that picks their next step does not fix the grasp, so the human does the whole task.",
       },

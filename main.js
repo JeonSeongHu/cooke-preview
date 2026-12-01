@@ -110,7 +110,7 @@
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
-    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures in sim. and real", "failures", 4, true],
+    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
@@ -361,7 +361,7 @@
     <div class="fx" data-r>
       <p class="fx-hint">${FL.pick || ""}</p>
       <div class="fx-pick" role="tablist" aria-label="Failure type">${FL.items.map((it, i) => `<button type="button" role="tab" class="fx-tab" data-t="${it.key}" aria-selected="${i === 0}">
-        <b>${it.tab || it.stat}</b><span class="fx-name">${it.short}</span><span class="fx-sub">${it.sub}</span>
+        <b>${it.tab || it.name}</b>
         <span class="fx-go">${SR.items.filter((x) => x.type === it.key).length} cases<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
       </button>`).join("")}</div>
       <p class="fx-line"></p>
