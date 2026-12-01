@@ -68,7 +68,7 @@
 
   // One task player: the video with its controls and a line on the task, beside it the dialogue and
   // a small timeline. The task players below fill in the video, the speeds, and the dialogue.
-  // rw: the same task's real-world run (CONTENT.real.items), shown beside the simulation run above the dialogue.
+  // 12-01 (user): only the simulation video and the dialogue; the real runs have their own player below (realRollouts).
   const player = (t, rw) => {
     const sw = C.tasks.switches;
     return `<div class="tp">
@@ -87,11 +87,6 @@
         <p class="tp-meta"></p>
       </div>
       <div class="tp-side"><div class="tp-side-in">
-        ${rw ? `<figure class="tp-real">
-          <video src="${rw.src}" poster="${rw.poster}" muted loop playsinline preload="metadata" aria-label="${rw.name}, real-world run with ${rw.robot}, overhead camera"></video>
-          <span class="ro-tag">${C.real.tag}</span>
-          <figcaption>${rw.robot} · ${rw.mode} · ${C.real.speed}</figcaption>
-        </figure>` : ""}
         <div class="ro-chat">
           <p class="ro-chat-head"><b>${C.tasks.chat.title}</b><span class="ro-count"></span></p>
           <ol class="ro-log" aria-live="polite"></ol>
@@ -271,6 +266,35 @@
     </div>`;
 
   const P = C.tasks.prompts;
+  // 12-01 (user): under the simulation player, the same layout for the real robot with a real participant: the overhead
+  // video on the left, the trial's dialogue on the right (content-real.js, cut from Rollout Studio trials). Wired by realPlayers().
+  const RR = window.CONTENT_REAL || null;
+  const MODEL = (k) => C.tasks.models[k ? k[0].toUpperCase() + k.slice(1) : ""] || k;
+  const realRollouts = RR?.rollouts?.items?.length ? `<div class="rr" id="tasks-real" data-r>
+    <header class="rr-head"><span class="cb-role">${RR.rollouts.role}</span><h3>${RR.rollouts.title}</h3><p>${RR.rollouts.body}</p></header>
+    <div class="panel tasks-panel rr-panel">
+      <div class="tabs" id="rr-tabs" role="group" aria-label="Real-world task">
+        ${RR.rollouts.items.map((it, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}"><b>${pad(C.tasks.items.findIndex((t) => t.name === it.task) + 1)}</b>${it.task}</button>`).join("")}
+      </div>
+      ${RR.rollouts.items.map((it, i) => `<article class="rr-task"${i ? " hidden" : ""}><div class="tp">
+        <div class="tp-main">
+          <div class="tp-media">${media({ src: it.src, poster: it.poster, label: `${it.task}: real robot with ${MODEL(it.robot)} and a real participant` })}<span class="ro-tag">${RR.rollouts.tag} · ${it.speed}×</span><span class="ro-tag ro-model">${MODEL(it.robot)}</span></div>
+          <div class="ro-bar">
+            <button class="ro-play is-playing" type="button" aria-label="Pause">${playIcons}</button>
+            ${track("", "Playback position")}
+          </div>
+          <p class="tp-line"><b>${it.task}</b>${RR.rollouts.line}</p>
+        </div>
+        <div class="tp-side"><div class="tp-side-in">
+          <div class="ro-chat">
+            <p class="ro-chat-head"><b>${C.tasks.chat.title}</b><span class="ro-count"></span></p>
+            <ol class="ro-log" aria-live="polite"></ol>
+          </div>
+        </div></div>
+      </div></article>`).join("")}
+    </div>
+  </div>` : "";
+
   const tasks = `<section class="pad" id="tasks"><div class="wrap">
     ${head({ n: 2, title: C.tasks.kicker, claim: C.tasks.heading, body: C.tasks.body })}
     ${window.TURNTABLE ? `<button type="button" class="tt-btn" id="tt-btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>${C.tasks.turntable.button}</button>` : ""}
@@ -290,9 +314,9 @@
       <div class="tabs" id="task-tabs" role="group" aria-label="Task">
         ${C.tasks.items.map((t, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 0}"><b>${pad(i + 1)}</b>${t.name}</button>`).join("")}
       </div>
-      ${C.tasks.items.map((t, i) => `<article class="task"${i ? " hidden" : ""}>${player(t, C.real.items[i])}</article>`).join("")}
+      ${C.tasks.items.map((t, i) => `<article class="task"${i ? " hidden" : ""}>${player(t)}</article>`).join("")}
     </div>
-    ${"" /* The separate real-world slider (realFootage) is not on the page: each task shows its real run beside the simulation. */}
+    ${realRollouts}
   </div></section>`;
 
   const tex = (list) => list.map((src) => `<div class="tex" data-tex="${src}">${src}</div>`).join("");
@@ -378,6 +402,13 @@
       </div>
     </div>
     <p class="fx-foot">${FL.foot || ""}</p>
+    ${RR?.failures?.items?.length ? `<div class="rf" id="failures-real" data-r>
+      <header class="rr-head"><span class="cb-role">${RR.failures.role}</span><h3>${RR.failures.title}</h3><p>${RR.failures.body}</p></header>
+      <div class="rf-grid">${RR.failures.items.map((it) => `<figure class="rf-card">
+        <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${RR.failures.tag} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <figcaption><b>${(FL.items.find((x) => x.key === it.type) || {}).tab || it.type}</b>${it.cap}</figcaption>
+      </figure>`).join("")}</div>
+    </div>` : ""}
   </div></section>`;
 
   // 06 Real world: the setup from above (after the paper's Fig. 7), in the same soft style as the decision-loop kitchen.
@@ -577,6 +608,55 @@
       else if (!e.target.dataset.held) playMuted(e.target);
     });
   }, { threshold: 0.35 });
+
+  /* ---------- Real-world players (12-01) ---------- */
+
+  // The 02 real-world player: one trial per task; the dialogue follows the video's time (content-real.js).
+  (function realPlayers() {
+    const arts = $$(".rr-task");
+    if (!arts.length) return;
+    const at = (x) => `${Math.floor(x / 60)}:${pad(Math.floor(x % 60))}`;
+    const who = RR.rollouts.who;
+    const ks = arts.map((el, i) => ({ el, it: RR.rollouts.items[i], v: $("video", el), log: $(".ro-log", el), count: $(".ro-count", el), play: $(".ro-play", el), track: $(".ro-track", el), shown: 0 }));
+    const sync = (k) => {
+      const d = k.v.duration, t = k.v.currentTime, lines = k.it.dialogue;
+      if (Number.isFinite(d) && d > 0) showPosition(k.track, t / d);
+      const due = lines.filter(([a0]) => a0 <= t + 0.05).length;
+      if (due < k.shown) { k.log.innerHTML = ""; k.shown = 0; }
+      for (; k.shown < due; k.shown += 1) {
+        const [, w, tt, text, x] = lines[k.shown];
+        const li = document.createElement("li");
+        li.className = `ro-msg is-${w}`;
+        li.innerHTML = `<p class="ro-meta"><b>${who[w]}</b><span>${at(tt)}${x && x.ko ? ` · ${RR.rollouts.translated}` : ""}</span></p><p>${text}</p>`;
+        k.log.append(li);
+        k.log.scrollTo({ top: k.log.scrollHeight, behavior: "smooth" });
+      }
+      k.count.textContent = lines.length ? `${k.shown} / ${lines.length}` : "";
+    };
+    const state = (k) => { k.play.classList.toggle("is-playing", !k.v.paused); k.play.setAttribute("aria-label", k.v.paused ? "Play" : "Pause"); };
+    ks.forEach((k) => {
+      ["timeupdate", "seeked", "loadedmetadata"].forEach((e) => k.v.addEventListener(e, () => sync(k)));
+      ["play", "pause"].forEach((e) => k.v.addEventListener(e, () => state(k)));
+      k.play.addEventListener("click", () => {
+        if (k.v.paused) { delete k.v.dataset.held; playMuted(k.v); } else { k.v.dataset.held = "1"; k.v.pause(); }
+      });
+      scrubber(k.track, (f) => { if (Number.isFinite(k.v.duration)) { k.v.currentTime = f * k.v.duration; sync(k); } });
+      videoObserver.observe(k.v);
+      sync(k);
+    });
+    segment($("#rr-tabs"), (v) => {
+      ks.forEach((k, i) => {
+        const on = i === Number(v);
+        k.el.hidden = !on;
+        if (!on) k.v.pause();
+        else { k.v.currentTime = 0; k.log.innerHTML = ""; k.shown = 0; if (!k.v.dataset.held) playMuted(k.v); sync(k); }
+      });
+      ScrollTrigger.refresh();
+    });
+  })();
+
+  // 04: the extra real-world failure clips play while on screen.
+  $$(".rf-card video").forEach((v) => videoObserver.observe(v));
 
   /* ---------- Task players ---------- */
 

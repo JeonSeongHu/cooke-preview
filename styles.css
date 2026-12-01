@@ -1468,3 +1468,21 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 /* 12-01 (user): TL;DR as wide as the content column, so each row fits in about two lines. */
 .tldr-rows { max-width: none; }
 .tldr-rows b { white-space: normal; }
+
+/* 12-01 (user): 02 shows the simulation video and the dialogue only (no timeline, no real-world clip beside it). */
+.tasks-panel .tl { display: none; }
+
+/* 12-01 (user): real-world subsections. 02: the same player as the simulation one (video left, dialogue right).
+   04: "Additional real-world failures", real clips without a simulated pair, in a grid. */
+.rr, .rf { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.rr-head { display: grid; gap: .5rem; justify-items: start; max-width: 46rem; margin-bottom: 1.25rem; }
+.rr-head h3 { font: var(--display-w) var(--t-sub)/1.15 var(--display); letter-spacing: -.01em; }
+.rr-head p { font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.rf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .875rem; }
+.rf-card { margin: 0; display: grid; gap: .625rem; align-content: start; }
+.rf-card figcaption { font-size: var(--t-small); line-height: 1.45; }
+.rf-card figcaption b { display: block; margin-bottom: .25rem; font: 500 var(--t-label)/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tomato); }
+@media (max-width: 900px) { .rf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .rf-grid { grid-template-columns: minmax(0, 1fr); } }
+.rr .tasks-panel { margin-top: 0; }
+@media (min-width: 1200px) { .rf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
