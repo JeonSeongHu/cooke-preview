@@ -278,11 +278,12 @@
       </div>
       ${RR.rollouts.items.map((it, i) => `<article class="rr-task"${i ? " hidden" : ""}><div class="tp">
         <div class="tp-main">
-          <div class="tp-media">${media({ src: it.src, poster: it.poster, label: `${it.task}: real robot with ${MODEL(it.robot)} and a real participant` })}<span class="ro-tag">${RR.rollouts.tag} · ${it.speed}×</span><span class="ro-tag ro-model">${MODEL(it.robot)}</span></div>
+          <div class="tp-media">${media({ src: it.clips.on.src, poster: it.clips.on.poster, label: `${it.task}: real robot with ${MODEL(it.robot)} and a real participant` })}<span class="ro-tag rr-speed">${RR.rollouts.tag} · ${it.clips.on.speed}×</span><span class="ro-tag ro-model">${MODEL(it.robot)}</span></div>
           <div class="ro-bar">
             <button class="ro-play is-playing" type="button" aria-label="Pause">${playIcons}</button>
             ${track("", "Playback position")}
           </div>
+          <div class="tp-ctl">${seg("rr-comm", C.tasks.switches.comm.label, C.tasks.switches.comm.options)}<span class="rr-lat">${RR.rollouts.latency}</span></div>
           <p class="tp-line"><b>${it.task}</b>${RR.rollouts.line}</p>
         </div>
         <div class="tp-side"><div class="tp-side-in">
@@ -630,9 +631,9 @@
     if (!arts.length) return;
     const at = (x) => `${Math.floor(x / 60)}:${pad(Math.floor(x % 60))}`;
     const who = RR.rollouts.who;
-    const ks = arts.map((el, i) => ({ el, it: RR.rollouts.items[i], v: $("video", el), log: $(".ro-log", el), count: $(".ro-count", el), play: $(".ro-play", el), track: $(".ro-track", el), shown: 0 }));
+    const ks = arts.map((el, i) => ({ el, it: RR.rollouts.items[i], comm: "on", clip: RR.rollouts.items[i].clips.on, v: $("video", el), log: $(".ro-log", el), count: $(".ro-count", el), play: $(".ro-play", el), track: $(".ro-track", el), shown: 0 }));
     const sync = (k) => {
-      const d = k.v.duration, t = k.v.currentTime, lines = k.it.dialogue;
+      const d = k.v.duration, t = k.v.currentTime, lines = k.clip.dialogue;
       if (Number.isFinite(d) && d > 0) showPosition(k.track, t / d);
       const due = lines.filter(([a0]) => a0 <= t + 0.05).length;
       if (due < k.shown) { k.log.innerHTML = ""; k.shown = 0; }
@@ -645,6 +646,16 @@
         k.log.scrollTo({ top: k.log.scrollHeight, behavior: "smooth" });
       }
       k.count.textContent = lines.length ? `${k.shown} / ${lines.length}` : "";
+      if (!lines.length && !k.log.children.length) k.log.innerHTML = `<li class="ro-empty">${RR.rollouts.silent}</li>`;
+    };
+    // 12-01 (user): comm. on / off switch; each task has one real trial per setting (same robot).
+    const load = (k) => {
+      k.clip = k.it.clips[k.comm] || k.it.clips.on;
+      k.v.src = k.clip.src; k.v.poster = k.clip.poster;
+      $(".rr-speed", k.el).textContent = `${RR.rollouts.tag} · ${k.clip.speed}×`;
+      k.log.innerHTML = ""; k.shown = 0; k.v.currentTime = 0;
+      if (!k.v.dataset.held && !k.el.hidden) playMuted(k.v);
+      sync(k);
     };
     const state = (k) => { k.play.classList.toggle("is-playing", !k.v.paused); k.play.setAttribute("aria-label", k.v.paused ? "Play" : "Pause"); };
     ks.forEach((k) => {
@@ -655,6 +666,7 @@
       });
       scrubber(k.track, (f) => { if (Number.isFinite(k.v.duration)) { k.v.currentTime = f * k.v.duration; sync(k); } });
       videoObserver.observe(k.v);
+      segment($(".rr-comm", k.el), (m) => { k.comm = m; load(k); });
       sync(k);
     });
     segment($("#rr-tabs"), (v) => {
@@ -673,6 +685,36 @@
     if (v.dataset.rate) { v.defaultPlaybackRate = Number(v.dataset.rate); v.playbackRate = Number(v.dataset.rate); } // 12-01 (user): real clips in 04 at 16x
     videoObserver.observe(v);
   }); // 12-01: also the partner clip in 01
+
+  // 12-01 (user): a click on a clip card (04 extra real-world failures, 05 contributions) opens it magnified, with its
+  // tags and caption; Esc, the close button or a click outside the clip closes it.
+  (function clipZoom() {
+    const cards = $$(".rf-card");
+    if (!cards.length) return;
+    const box = document.createElement("dialog");
+    box.className = "zoom";
+    box.innerHTML = `<div class="zoom-in"><button type="button" class="zoom-x" aria-label="Close">×</button><div class="zoom-vid"><video muted loop playsinline controls></video><span class="fx-tag"></span><span class="fx-meta"></span></div><p class="zoom-cap"></p></div>`;
+    document.body.append(box);
+    const zv = $("video", box);
+    const close = () => { zv.pause(); box.close(); };
+    $(".zoom-x", box).addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    box.addEventListener("close", () => zv.pause());
+    cards.forEach((c) => {
+      const v = $("video", c);
+      v.closest(".fx-vid").classList.add("is-zoomable");
+      v.closest(".fx-vid").addEventListener("click", () => {
+        zv.src = v.currentSrc || v.src; zv.poster = v.poster;
+        const r = Number(v.dataset.rate) || 1;
+        zv.defaultPlaybackRate = r; zv.playbackRate = r;
+        $(".fx-tag", box).textContent = $(".fx-tag", c)?.textContent || "";
+        $(".fx-meta", box).textContent = $(".fx-meta", c)?.textContent || "";
+        $(".zoom-cap", box).innerHTML = $("figcaption", c)?.innerHTML || "";
+        box.showModal();
+        zv.currentTime = 0; zv.playbackRate = r; playMuted(zv);
+      });
+    });
+  })();
 
   // 05: the task filter for the contribution clips.
   (function contribGrid() {
