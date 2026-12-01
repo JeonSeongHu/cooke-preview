@@ -190,17 +190,17 @@
     ? `<section class="sec-fig1" id="figure1" aria-label="Figure 1"><div class="wrap">${TEASER.markup(TEASER_DATA, { wordmark })}</div></section>`
     : "";
 
-  // TL;DR right under the hero: three lines, three numbers, then the paper's abstract folded away.
+  // TL;DR right under the hero: three lines, then the paper's abstract, always open (12-01, user: no fold).
   const T = C.tldr;
   const tldr = `<section class="pad tldr" id="tldr"><div class="wrap">
     <h2 class="kr-title">${T.kicker}</h2>
     <dl class="tldr-rows">${T.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     ${T.stats.length ? `<ul class="kr-stats">${T.stats.map((x) => `<li data-r><b>${x.value}</b><span>${x.label}</span></li>`).join("")}</ul>` : ""}
-    <details class="ev-more tldr-abs" id="abstract">
-      <summary>${T.more}</summary>
+    <div class="tldr-abs" id="abstract">
+      <h3 class="abs-kicker">${C.abstract.kicker}</h3>
       <p class="abs-lead">${C.abstract.lead}</p>
       <p class="abs-body">${C.abstract.body}</p>
-    </details>
+    </div>
   </div></section>`;
 
   // The demo video, right under the TL;DR (the Video button points here). It plays only when the reader starts it.

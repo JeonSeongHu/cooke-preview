@@ -684,7 +684,9 @@ body[data-theme="cream"] .hero .wm-night { display: none; }
 .tldr .kr-stats { margin-top: 1.75rem; }
 .tldr .kr-stats span { font-size: 1rem; }
 .tldr-abs { margin-top: 1.5rem; }
-.tldr-abs .abs-lead { margin-top: 1.25rem; font-weight: 600; }
+.tldr-abs { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.tldr-abs .abs-kicker { font: 500 var(--t-label)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.tldr-abs .abs-lead { margin-top: 1rem; font-weight: 600; }
 .tldr-abs .abs-body { margin-top: .75rem; color: var(--muted); }
 @media (max-width: 640px) {
   .tldr-rows div { grid-template-columns: 1fr; gap: .25rem; }
