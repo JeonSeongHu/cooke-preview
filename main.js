@@ -405,7 +405,7 @@
     ${RR?.failures?.items?.length ? `<div class="rf" id="failures-real" data-r>
       <header class="rr-head"><span class="cb-role">${RR.failures.role}</span><h3>${RR.failures.title}</h3><p>${RR.failures.body}</p></header>
       <div class="rf-grid">${RR.failures.items.map((it) => `<figure class="rf-card">
-        <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${RR.failures.tag} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${16 / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${RR.failures.tag} · 16×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === it.type) || {}).tab || it.type}</b>${it.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>` : ""}
@@ -656,7 +656,10 @@
   })();
 
   // 04: the extra real-world failure clips play while on screen.
-  $$(".rf-card video, .pt-fig video").forEach((v) => videoObserver.observe(v)); // 12-01: also the partner clip in 01
+  $$(".rf-card video, .pt-fig video").forEach((v) => {
+    if (v.dataset.rate) { v.defaultPlaybackRate = Number(v.dataset.rate); v.playbackRate = Number(v.dataset.rate); } // 12-01 (user): real clips in 04 at 16x
+    videoObserver.observe(v);
+  }); // 12-01: also the partner clip in 01
 
   /* ---------- Task players ---------- */
 
@@ -1055,10 +1058,13 @@
       ["sim", "real"].forEach((k, j) => {
         const m = it[k], col = $(`.fx-col[data-side="${k}"]`, root), fig = $(".fx-vid", col), v = vids[j];
         const lab = it.labels?.[j] || (k === "sim" ? "Sim" : "Real");
-        $(".fx-tag", fig).textContent = `${lab} · ${m.speed}`;
+        // 12-01 (user): real-world clips play at 16x (the files are 4x or 8x; the browser speeds them up).
+        const real = k === "real" && !it.labels, rate = real ? 16 / (parseFloat(m.speed) || 16) : 1;
+        $(".fx-tag", fig).textContent = `${lab} · ${real ? "16×" : m.speed}`;
         $(".fx-meta", fig).textContent = `${it.task} · ${m.robot}`;
         $(".fx-n", col).innerHTML = `${m.note}<span>${m.robot} · ${m.mode}</span>`;
         v.poster = m.poster; v.src = m.src; v.currentTime = 0;
+        v.defaultPlaybackRate = rate; v.playbackRate = rate;
         v.setAttribute("aria-label", `${it.task}, ${lab}: ${it.cap || m.note}`);
         if (!v.dataset.held && v.getBoundingClientRect().top < innerHeight) playMuted(v);
       });
