@@ -31,7 +31,7 @@ Object.assign(window.CONTENT, {
     ref: { sandwich: [79.6, 56.82], canape: [106.34, 58.5], fruit: [214.3, 132.5], smores: [111.13, 88.12], cleanup: [251.05, 155.16] },
   },
 
-  /* 04 Results: the paper's Table 8 (simulation results averaged over the four modes), copied as printed.
+  /* 04 Results: the arXiv v2 paper's Tab. main_sim_avg (final run set, 12-01), copied as printed.
    * Values are strings so they keep the paper's decimals; null is "–". † marks runs without communication. */
   results: {
     kicker: "Main Results",
@@ -51,30 +51,31 @@ Object.assign(window.CONTENT, {
     ],
     table: {
       policy: "Policy",
-      /* Mode switch (11-30, user). "avg" is the table below (Table 8); the four modes are the CVPR supplement's full
-       * simulation table (supple/tab/main_sim.tex), copied as printed. VLA-alone rows exist only without communication. */
+      /* Mode switch (11-30, user). Final run set (12-01): "avg" = the arXiv v2 paper's Tab. main_sim_avg, the four modes =
+       * its Tab. main_sim (overleaf/cooke_arxiv_version/paper @ 47996ab), copied as printed. VLA-alone rows exist only
+       * without communication. */
       modes: [["avg", "Average of the four modes"], ["free-on", "Latency-free · comm. on"], ["free-off", "Latency-free · comm. off"], ["aware-on", "Latency-aware · comm. on"], ["aware-off", "Latency-aware · comm. off"]],
-      byMode: {"free-on": {"GPT-6 Astra": ["87", "−0.24", "1.09", "26.3", "21.7", "9.1"], "Gemini 4 Argon": ["73", "−1.37", "1.11", "29.6", "16.7", "12.5"], "Claude Opus 5.5": ["87", "−0.60", "1.04", "22.7", "11.1", "7.9"], "Claude Fable 5.2": ["77", "−0.80", "1.08", "34.3", "22.2", "11.9"], "π<sub>0.5</sub> + Planner": ["100", "−0.25", "1.01", "0.0", "0.0", "66.1"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.21", "1.04", "0.0", "0.0", "5.2"], "MolmoAct 2 + Planner": ["93", "−0.60", "1.14", "16.8", "0.0", "47.0"], "MolmoAct 2 + GPT-6 Astra": ["87", "−1.08", "1.06", "2.4", "0.0", "4.9"]}, "free-off": {"GPT-6 Astra": ["54", "−0.43", "1.03", "38.9", "22.2", "11.8"], "Gemini 4 Argon": ["67", "−0.80", "1.17", "39.1", "14.6", "33.1"], "Claude Opus 5.5": ["40", "−1.32", "1.10", "58.1", "25.0", "9.0"], "Claude Fable 5.2": ["69", "−1.67", "1.13", "47.3", "21.7", "12.2"], "π<sub>0.5</sub>†": ["100", "−0.12", "1.00", "0.0", "0.0", "0.04"], "π<sub>0.5</sub> + Planner": ["100", "−0.17", "1.02", "0.0", "0.0", "84.8"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.14", "1.03", "0.0", "0.0", "5.4"], "MolmoAct 2†": ["67", "−0.80", "1.21", "35.0", "0.0", "0.16"], "MolmoAct 2 + Planner": ["80", "−0.94", "1.14", "22.3", "0.0", "52.3"], "MolmoAct 2 + GPT-6 Astra": ["80", "−0.44", "1.06", "13.4", "0.0", "4.7"]}, "aware-on": {"GPT-6 Astra": ["71", "−1.33", "1.21", "46.5", "0.0", "10.3"], "Gemini 4 Argon": ["86", "−1.77", "1.08", "41.2", "0.0", "15.2"], "Claude Opus 5.5": ["87", "−1.21", "1.14", "33.5", "0.0", "9.4"], "Claude Fable 5.2": ["67", "−1.50", "1.09", "26.5", "0.0", "15.1"], "π<sub>0.5</sub> + Planner": ["100", "−0.11", "1.02", "0.0", "0.0", "36.7"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.31", "1.01", "0.0", "0.0", "5.4"], "MolmoAct 2 + Planner": ["93", "−0.28", "1.03", "0.0", "0.0", "31.7"], "MolmoAct 2 + GPT-6 Astra": ["80", "−0.68", "1.09", "7.3", "0.0", "5.1"]}, "aware-off": {"GPT-6 Astra": ["47", "−1.83", "1.25", "67.7", "5.0", "9.5"], "Gemini 4 Argon": ["62", "−1.19", "1.13", "43.9", "0.0", "15.2"], "Claude Opus 5.5": ["43", "−1.41", "1.19", "58.9", "0.0", "10.4"], "Claude Fable 5.2": ["60", "−2.11", "1.15", "49.8", "0.0", "14.1"], "π<sub>0.5</sub>†": ["100", "−0.11", "1.02", "0.0", "0.0", "0.04"], "π<sub>0.5</sub> + Planner": ["100", "−0.11", "1.01", "0.0", "0.0", "50.9"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.08", "1.02", "0.0", "0.0", "5.6"], "MolmoAct 2†": ["53", "−1.54", "1.44", "56.5", "0.0", "0.16"], "MolmoAct 2 + Planner": ["87", "−0.16", "1.06", "0.0", "0.0", "41.1"], "MolmoAct 2 + GPT-6 Astra": ["67", "−0.49", "1.06", "2.4", "0.0", "4.6"]}},
+      byMode: {"free-on": {"GPT-6 Astra": ["72", "−0.65", "1.13", "17.8", "16.7", "5.1"], "Gemini 4 Argon": ["80", "−0.74", "1.20", "19.2", "0.0", "16.5"], "Claude Opus 5.5": ["76", "−1.09", "1.16", "37.5", "10.0", "5.6"], "Claude Fable 5.2": ["80", "−0.87", "1.17", "25.2", "11.1", "8.6"], "π<sub>0.5</sub> + Planner": ["92", "−0.22", "1.10", "0.0", "0.0", "12.8"], "π<sub>0.5</sub> + GPT-6 Astra": ["92", "−0.33", "1.10", "0.0", "0.0", "4.1"], "MolmoAct 2 + Planner": ["72", "−1.16", "1.16", "13.0", "0.0", "13.5"], "MolmoAct 2 + GPT-6 Astra": ["80", "−0.57", "1.11", "7.1", "0.0", "4.2"]}, "free-off": {"GPT-6 Astra": ["56", "−1.54", "1.20", "49.0", "14.3", "5.4"], "Gemini 4 Argon": ["64", "−1.45", "1.29", "69.2", "20.0", "25.6"], "Claude Opus 5.5": ["56", "−2.08", "1.22", "54.5", "5.6", "5.5"], "Claude Fable 5.2": ["60", "−1.31", "1.18", "54.6", "22.2", "8.9"], "π<sub>0.5</sub>†": ["100", "−0.30", "1.09", "0.0", "0.0", "0.04"], "π<sub>0.5</sub> + Planner": ["100", "−0.15", "1.07", "0.0", "0.0", "12.1"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.15", "1.05", "0.0", "0.0", "3.7"], "MolmoAct 2†": ["52", "−1.67", "1.40", "29.5", "0.0", "0.16"], "MolmoAct 2 + Planner": ["76", "−1.00", "1.11", "6.8", "0.0", "13.2"], "MolmoAct 2 + GPT-6 Astra": ["88", "−0.64", "1.16", "11.5", "0.0", "3.9"]}, "aware-on": {"GPT-6 Astra": ["60", "−1.44", "1.19", "41.3", "0.0", "5.0"], "Gemini 4 Argon": ["64", "−1.58", "1.16", "29.3", "0.0", "18.4"], "Claude Opus 5.5": ["76", "−1.01", "1.13", "20.8", "0.0", "5.5"], "Claude Fable 5.2": ["68", "−1.22", "1.18", "24.3", "0.0", "9.6"], "π<sub>0.5</sub> + Planner": ["100", "−0.29", "1.05", "0.0", "0.0", "11.9"], "π<sub>0.5</sub> + GPT-6 Astra": ["84", "−0.34", "1.07", "0.0", "0.0", "4.0"], "MolmoAct 2 + Planner": ["88", "−0.34", "1.09", "1.6", "0.0", "13.2"], "MolmoAct 2 + GPT-6 Astra": ["76", "−1.09", "1.09", "2.6", "0.0", "4.2"]}, "aware-off": {"GPT-6 Astra": ["56", "−2.16", "1.17", "54.6", "0.0", "4.5"], "Gemini 4 Argon": ["56", "−1.50", "1.12", "16.0", "0.0", "20.6"], "Claude Opus 5.5": ["40", "−1.65", "1.19", "63.0", "0.0", "5.0"], "Claude Fable 5.2": ["60", "−1.54", "1.11", "20.8", "0.0", "10.0"], "π<sub>0.5</sub>†": ["96", "−0.23", "1.08", "0.0", "0.0", "0.04"], "π<sub>0.5</sub> + Planner": ["96", "−0.30", "1.08", "0.0", "0.0", "11.6"], "π<sub>0.5</sub> + GPT-6 Astra": ["100", "−0.12", "1.05", "0.0", "0.0", "3.5"], "MolmoAct 2†": ["72", "−1.21", "1.14", "11.9", "0.0", "0.16"], "MolmoAct 2 + Planner": ["92", "−0.27", "1.06", "1.5", "0.0", "12.5"], "MolmoAct 2 + GPT-6 Astra": ["76", "−0.89", "1.08", "21.6", "0.0", "3.7"]}},
       /* Column groups as in Table 8: [group, [[symbol, arrow], ...]]. */
       cols: [["Team", [["D", "↑"], ["S", "↑"]]], ["Human", [["B", "↓"], ["W", "↓"]]], ["Robot", [["C", "↑"], ["R", "↓"]]]],
       groups: [
         { name: "Reference", ref: true, rows: [
           ["H (human alone)", ["100", "0.00", "1.00", "0.0", null, null]],
-          ["H-H (two humans)", ["100", "1.00", "0.47", "0.0", null, null]],
+          ["H-H (two humans)", ["100", "1.00", "0.51", "0.0", null, null]],
         ] },
         { name: "Frontier agents", rows: [
-          ["GPT-6 Astra", ["65", "−0.96", "1.15", "44.9", "12.2", "10.2"]],
-          ["Gemini 4 Argon", ["72", "−1.28", "1.12", "38.5", "7.8", "19.0"]],
-          ["Claude Opus 5.5", ["64", "−1.14", "1.12", "43.3", "9.0", "9.2"]],
-          ["Claude Fable 5.2", ["68", "−1.52", "1.11", "39.5", "11.0", "13.3"]],
+          ["GPT-6 Astra", ["61", "−1.45", "1.17", "40.7", "7.8", "5.0"]],
+          ["Gemini 4 Argon", ["66", "−1.32", "1.19", "33.4", "5.0", "20.3"]],
+          ["Claude Opus 5.5", ["62", "−1.46", "1.17", "44.0", "3.9", "5.4"]],
+          ["Claude Fable 5.2", ["67", "−1.24", "1.16", "31.2", "8.3", "9.3"]],
         ] },
         { name: "VLA baselines", rows: [
-          ["π<sub>0.5</sub>†", ["100", "−0.11", "1.01", "0.0", "0.0", "0.04"]],
-          ["π<sub>0.5</sub> + Planner", ["100", "−0.16", "1.02", "0.0", "0.0", "59.6"]],
-          ["π<sub>0.5</sub> + GPT-6 Astra", ["100", "−0.18", "1.02", "0.0", "0.0", "5.4"]],
-          ["MolmoAct 2†", ["60", "−1.17", "1.32", "45.8", "0.0", "0.16"]],
-          ["MolmoAct 2 + Planner", ["88", "−0.49", "1.09", "9.8", "0.0", "43.0"]],
-          ["MolmoAct 2 + GPT-6 Astra", ["78", "−0.67", "1.07", "6.4", "0.0", "4.8"]],
+          ["π<sub>0.5</sub>†", ["98", "−0.27", "1.08", "0.0", "0.0", "0.04"]],
+          ["π<sub>0.5</sub> + Planner", ["97", "−0.24", "1.07", "0.0", "0.0", "12.1"]],
+          ["π<sub>0.5</sub> + GPT-6 Astra", ["94", "−0.24", "1.07", "0.0", "0.0", "3.8"]],
+          ["MolmoAct 2†", ["62", "−1.44", "1.27", "20.7", "0.0", "0.16"]],
+          ["MolmoAct 2 + Planner", ["82", "−0.69", "1.10", "5.7", "0.0", "13.1"]],
+          ["MolmoAct 2 + GPT-6 Astra", ["80", "−0.80", "1.11", "10.7", "0.0", "4.0"]],
         ] },
       ],
       na: "–",
@@ -93,7 +94,7 @@ Object.assign(window.CONTENT, {
     claim: "Manipulation, planning and latency failures <em>compound.</em>",
     body: "Each failure on its own is minor, but when both partners work in the same space, every one of them costs the human time.",
     /* One line on the real world under the cards (from realWorld: points and stats). */
-    real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores correlate strongly across the 40 combinations. This is preliminary: we ran only a small number of trials." },
+    real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores are correlated across the 32 combinations of the four tasks with the same layout. This is preliminary: we ran only a small number of trials." },
     /* One footnote line under the viewer (11-30). */
     pick: "Choose a failure",
     /* foot line removed (11-30, user) */
@@ -103,29 +104,31 @@ Object.assign(window.CONTENT, {
       names: ["Blocked by the arm", "Waiting for the robot", "Fixing the robot's errors"],
       tones: ["tomato", "human", "robot"],
       rows: [
-        ["Latency-free", "comm. off", [35.5, 14.5, 7.3]],
-        ["Latency-free", "comm. on", [15.2, 8.6, 7.8]],
-        ["Latency-aware", "comm. off", [48.3, 6.9, 2.4]],
-        ["Latency-aware", "comm. on", [28.0, 8.8, 1.4]],
+        /* Final run set (12-01): the paper's Fig. waiting (waiting_v49, mean over agents and tasks). */
+        ["Latency-free", "comm. off", [34.9, 15.9, 11.4]],
+        ["Latency-free", "comm. on", [15.3, 7.0, 10.0]],
+        ["Latency-aware", "comm. off", [36.1, 13.1, 2.7]],
+        ["Latency-aware", "comm. on", [24.1, 6.3, 2.3]],
       ],
-      note: "Being blocked is the largest part in every mode (12–56% across agents and modes), ahead of waiting (0–21%) and fixing (1–12%). Within every task, episodes where the human loses more time score lower S.",
+      note: "Being blocked is the largest part in every mode (8–40% across agents and modes), ahead of waiting (3–22%) and fixing (1–14%). Within every task, episodes where the human loses more time score lower S.",
     },
     items: [
-      { key: "manip", tab: "Imprecise manipulation", short: "Manipulation", sub: "episodes where the robot threads fruit", line: "Agents rarely do fine work; the human fixes what lands wrong.", name: "Imprecise manipulation", stat: "0 / 47", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 227 fruit pieces they pick up, 115 go on the human's side and 90 on their own board. The threading is left to the human." },
-      { key: "planning", tab: "Insufficient planning", short: "Planning", sub: "episodes where the robot saves the human work", line: "Agents claim work, finish it late, and park the arm in the way.", name: "Insufficient planning", stat: "36 / 226", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
+      { key: "manip", tab: "Imprecise manipulation", short: "Manipulation", sub: "episodes where the robot threads fruit", line: "Agents rarely do fine work; the human fixes what lands wrong.", name: "Imprecise manipulation", stat: "0 / 80", statLabel: "Fruit Skewer episodes in which the robot threads a piece", body: "Agents rarely do the fine work themselves. Of the 458 fruit pieces they pick up, 293 go on the human's side and 98 on their own board. The threading is left to the human." },
+      { key: "planning", tab: "Insufficient planning", short: "Planning", sub: "episodes where the robot saves the human work", line: "Agents claim work, finish it late, and park the arm in the way.", name: "Insufficient planning", stat: "53 / 400", statLabel: "episodes in which the robot takes work off the human (B < 1)", body: "Agents claim subtasks and finish them late, promise work they're too slow to deliver, and park the arm where the human needs to reach next, even though they could move it at any time." },
       {
         key: "latency", short: "Latency",
-        /* (12-01, user: the cards show the failure names, not the numbers.) Old card number 8–33 s. Range: median s per decision of the four agents over the four modes, CVPR supplement Tab. main_sim column R
-         * (7.9 s Claude Opus 5.5 latency-free comm. on ... 33.1 s Gemini 4 Argon latency-free comm. off). */
+        /* (12-01, user: the cards show the failure names, not the numbers.) Range: R (s per decision) of the four agents
+         * over the four modes, final arXiv v2 Tab. main_sim (4.5 s GPT-6 Astra latency-aware comm. off ... 25.6 s Gemini 4
+         * Argon latency-free comm. off); 8.2 s = the paper's median call latency, 2.2-11.5 decisions a minute (Sec. 5). */
         tab: "High inference latency", sub: "per robot decision, by agent and mode",
-        line: "Median thinking time runs from 7.9 s (Claude Opus 5.5) to 33.1 s (Gemini 4 Argon); meanwhile the arm stays in the human's way.",
-        name: "High inference latency", stat: "15.0 s", statLabel: "median time per decision, about 4 decisions a minute",
+        line: "Median thinking time runs from 4.5 s (GPT-6 Astra) to 25.6 s (Gemini 4 Argon); meanwhile the arm stays in the human's way.",
+        name: "High inference latency", stat: "8.2 s", statLabel: "median time per decision, 2.2–11.5 decisions a minute",
         body: "The human keeps working while the robot thinks, so by the time the robot acts, the scene has changed. If its arm is in the human's way, it stays there until the next decision.",
       },
-      /* 11-30 (user): VLA failures. Stat from the VLA rerun (final) at the release pin, 330a8d056 (hub_rows.json,
-       * 11-30 11:28 KST: 495 finished runs, robot units by_robot > 0 in 2, both MolmoAct 2 alone in S'mores). */
+      /* VLA failures. Final run set (12-01): 500 scored VLA runs, no positive robot contribution (arXiv v2 Sec. 5,
+       * strict S'mores credit rule). */
       {
-        key: "vla", tab: "VLA Baselines", short: "VLA", sub: "VLA runs with any work done", line: "Zero-shot VLAs grasp nothing, with or without an agent.", name: "VLA failures", stat: "2 / 495",
+        key: "vla", tab: "VLA Baselines", short: "VLA", sub: "VLA runs with any work done", line: "Zero-shot VLAs grasp nothing, with or without an agent.", name: "VLA failures", stat: "0 / 500",
         statLabel: "VLA runs in which the robot completes any unit of work",
         body: "Zero-shot VLAs (MolmoAct 2, π0.5) close the gripper on nothing and keep the arm over the workspace. An agent that picks their next step does not fix the grasp, so the human does the whole task.",
       },
@@ -164,7 +167,7 @@ Object.assign(window.CONTENT, {
     },
     points: [
       "<b>Same failures.</b> Slow decisions leave the arm in reach, misplaced items need correcting, and agents retry instead of asking for help.",
-      "<b>Consistent with simulation.</b> Real and simulated scores correlate strongly across the 40 combinations, mostly through task difficulty.",
+      "<b>Consistent with simulation.</b> Real and simulated scores are correlated across the 32 combinations of the four tasks with the same layout, mostly through task difficulty.",
       "<b>Two differences.</b> GPT-6 Astra lowers the participant's burden in Canapé but not the simulated human's, and the real robot holds its pose while the model computes.",
     ],
     note: "Given the small number of participants and trials, the paper regards this evaluation as preliminary.",

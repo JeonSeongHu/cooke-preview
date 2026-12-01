@@ -6,7 +6,7 @@
  * (a tick per decision, or thinking then a short move) and a human lane, where the red "blocked" span is the point
  * of the picture. With communication on, a dot marks the human's request and a second dot the robot's answer, with
  * the wait between them; under the strips, the share of requests the robot ignores. All timings are an illustration
- * built from the paper's numbers (a decision every 2 s; 15.0 s median thinking time); the data is `anim` on the
+ * built from the paper's numbers (a decision every 2 s; 8.2 s median thinking time); the data is `anim` on the
  * modes row in content.js.
  *
  *   MODES.markup(A)  -> HTML for the panel        MODES.wire(el, A) -> starts the animation and the switch

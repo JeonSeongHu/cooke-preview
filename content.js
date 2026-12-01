@@ -114,7 +114,7 @@ window.CONTENT = {
     stats: [
       { value: "4 / 4", label: "agents slower than one person alone (simulation, median)" },
       { value: "40 / 40", label: "real-robot trials slower than one person alone" },
-      { value: "15.0 s", label: "median time the robot thinks before each move" },
+      { value: "8.2 s", label: "median time the robot thinks before each move" }, // final run set (12-01): paper Sec. 5, median call latency
     ],
     more: "Read the full abstract",
   },
@@ -347,14 +347,15 @@ window.CONTENT = {
           ["Latency on", "the human keeps working meanwhile", ["real time · talk", "real time · watch"]],
         ],
         /* The animated panel (modes.js). Seconds of world time; an illustration built on the paper's numbers: a decision
-         * every 2 s, 15.0 s median thinking time, 2.6–6.1 decisions a minute with latency, and requests ignored. */
+         * every 2 s, 8.2 s median thinking time, 2.2–11.5 decisions a minute with latency, and requests ignored (final run
+         * set, 12-01: arXiv v2 paper Sec. 5). */
         anim: {
           span: 60,
           clock: "World time",
           illustration: "illustration",
           comm: { label: "Comm.", options: [["on", "On"], ["off", "Off"]] },
           lanes: { robot: "Robot", human: "Human" },
-          labels: { thinking: "thinking ≈ 15 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
+          labels: { thinking: "think ≈ 8 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
           strips: [
             {
               id: "free", name: "Latency off", note: "the world waits while the robot thinks", rate: "≈ 30 decisions / min",
@@ -367,17 +368,17 @@ window.CONTENT = {
               notes: { on: [24, "asked to move, it moves at its next decision"], off: [24, "with no message, it moves once it sees the problem"] },
             },
             {
-              id: "aware", name: "Latency on", note: "the world keeps moving while the robot thinks", rate: "2.6–6.1 decisions / min",
-              robot: { think: 15, act: 2 },
+              id: "aware", name: "Latency on", note: "the world keeps moving while the robot thinks", rate: "2.2–11.5 decisions / min",
+              robot: { think: 8, act: 2 },
               human: {
-                on: [["work", 0, 20], ["blocked", 20, 32], ["work", 32, 60]],
-                off: [["work", 0, 20], ["blocked", 20, 32], ["work", 32, 60]],
+                on: [["work", 0, 20], ["blocked", 20, 28], ["work", 28, 60]],
+                off: [["work", 0, 20], ["blocked", 20, 28], ["work", 28, 60]],
               },
-              ask: [[21, 32]],
+              ask: [[21, 28]],
               notes: { on: [20, "the arm stops in the way; the answer waits for the next decision"], off: [20, "the arm stops in the way until the next decision"] },
             },
           ],
-          ignored: { title: "Requests to move that the robot ignores", rows: [["latency off", "0–8%"], ["latency on", "36–63%"]] },
+          ignored: { title: "Requests to move that the robot ignores", rows: [["latency off", "0–16%"], ["latency on", "13–41%"]] },
           silent: "No messages: the robot can only watch what the human does.",
         },
       },
