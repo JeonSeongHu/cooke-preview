@@ -1486,3 +1486,6 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 @media (max-width: 560px) { .rf-grid { grid-template-columns: minmax(0, 1fr); } }
 .rr .tasks-panel { margin-top: 0; }
 @media (min-width: 1200px) { .rf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 12-01 (user): the Abstract heading as a subtitle heading (same as the 01 card titles), not the small mono label. */
+.abs .kr-title { font: var(--display-w) var(--t-sub)/1.15 var(--display); letter-spacing: -.01em; text-transform: none; color: var(--fg); }
+.pt-fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-m); }

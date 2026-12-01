@@ -321,6 +321,8 @@ window.CONTENT = {
          * the human reports "I'm done on plate three" at 124 s. Rule: supplement B (pause 1 s, ask, give up after 15 s). */
         anim: {
           image: "media/figure1/task-canape-sim.webp", alt: "The simulated human at the Canapé table across from the robot",
+          /* 12-01 (user: the human is not moving): the same run from the table camera, Isaac 4x, 20-32 s (sim 80-128 s). */
+          video: "media/partner_canape_human.mp4", poster: "media/partner_canape_human.jpg",
           source: "Example from a Canapé episode", every: 1.9,
           steps: [["Observation", "human"], ["Decision", "human"], ["Validation", "cool"], ["Execution", "avatar"]],
           who: { human: "VLM", cool: "state engine", avatar: "avatar" },

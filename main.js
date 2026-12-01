@@ -656,7 +656,7 @@
   })();
 
   // 04: the extra real-world failure clips play while on screen.
-  $$(".rf-card video").forEach((v) => videoObserver.observe(v));
+  $$(".rf-card video, .pt-fig video").forEach((v) => videoObserver.observe(v)); // 12-01: also the partner clip in 01
 
   /* ---------- Task players ---------- */
 

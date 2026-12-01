@@ -18,7 +18,7 @@
 
   window.PARTNER = {
     markup: (A) => `<div class="pt" data-step="0" data-scene="0">
-      <figure class="pt-fig"><img src="${A.image}" alt="${esc(A.alt)}" loading="lazy"><span class="pt-say" aria-live="polite"></span><span class="pt-src">${esc(A.source)}</span></figure>
+      <figure class="pt-fig">${A.video ? `<video src="${A.video}" poster="${A.poster || A.image}" muted loop playsinline autoplay preload="auto" aria-label="${esc(A.alt)}"></video>` : `<img src="${A.image}" alt="${esc(A.alt)}" loading="lazy">`}<span class="pt-say" hidden></span></figure>
       <ol class="pt-steps">${A.steps.map(([name, who], i) => `<li class="pt-step t-${who}" data-i="${i}">
         <span class="pt-no">${String(i + 1).padStart(2, "0")}</span>
         <div><b>${name}</b><span class="pt-who">${esc(A.who[who])}</span><p class="pt-txt"></p></div>
@@ -40,7 +40,7 @@
           li.classList.toggle("is-good", i === 2 && i <= step && S.ok);
         });
         say.textContent = step === 3 && S.say ? S.say : "";
-        say.classList.toggle("is-on", step === 3 && !!S.say);
+        say.classList.toggle("is-on", false); // 12-01 (user): bubble off
         count.textContent = `Decision ${scene + 1} of ${A.scenes.length}: ${S.ok ? "accepted" : "rejected"}`;
       };
       const tick = () => { step += 1; if (step > 3) { step = 0; scene = (scene + 1) % A.scenes.length; } paint(); };
@@ -57,7 +57,7 @@
         <figure><img src="${it.real}" alt="${esc(it.name)} in the real world" loading="lazy"><span class="rr-tag is-real">${esc(R.realLabel)}</span>${it.note ? `<span class="rr-note">${esc(it.note)}</span>` : ""}</figure>
       </div>`).join("")}</div>
       <div class="rr-nav" role="group" aria-label="Task">${R.items.map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}"><i></i>${esc(it.name)}</button>`).join("")}</div>
-      <ul class="rr-same">${R.same.map(([k, v]) => `<li class="${k === "diff" ? "is-diff" : ""}">${esc(v)}</li>`).join("")}</ul>
+      ${"" /* 12-01 (user): the same/different chips are gone. */}
     </div>`,
     wire(el, R) {
       const slides = [...el.querySelectorAll(".rr-slide")], btns = [...el.querySelectorAll(".rr-nav button")];
