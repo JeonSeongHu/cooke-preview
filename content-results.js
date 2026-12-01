@@ -14,7 +14,7 @@ Object.assign(window.CONTENT, {
      * that blends into the same task in simulation, under the only caption "Are current robots ready to collaborate with
      * real humans?"; the sim shot plays on inside the cut's first montage panel, so the montage starts as before; the motivation slides are held longer (build/demo_open/README.md).
      * See projectpage/build/demo_open/README.md and build_opening.sh. */
-    src: "media/v11240300-zc.mp4", // 12-01 (5th): question fades out at ~0:05; the sim shot runs to ~0:07 and cross-fades into the montage after its burned-in caption; ring fill 2x (2:23). Earlier 12-01: real ~2.8 s, 1 s dissolve, sim ~2.8 s, then the montage; intro slides +2 bars; COOK·E slide +1 bar with "through five long-horizon collaborative kitchen tasks"
+    src: "media/v11240300-zf.mp4", // 12-01 (6th): question fades out at ~0:05; the sim shot shrinks into the montage grid (~0:07); music repeats the 2-bar phrase 33-41 instead of single bars; ring fill 2x (2:23).
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },
