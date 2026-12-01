@@ -106,16 +106,13 @@ window.CONTENT = {
    */
   tldr: {
     kicker: "TL;DR",
+    /* 12-01 (user): new wording; the three number tiles (4 / 4, 40 / 40, 8.2 s) removed. */
     rows: [
-      ["Problem", "Robots are mostly tested alone or with scripted partners, and the time they take to think is ignored. We don't know if they can really work <b>with a person</b>."],
-      ["COOK·E", "Five kitchen tasks where a robot and a person <b>work together at the same time</b>, in simulation and in the real world."],
-      ["Finding", "Today's best robot agents make the team <em>slower than one person alone</em>. They are clumsy, plan poorly and think slowly."],
+      ["Motivation", "Existing robot benchmarks <b>cannot reliably assess</b> how well robots collaborate with people."],
+      ["COOK·E", "Five collaborative kitchen tasks that <b>jointly evaluate</b> a robot's manipulation, planning, communication and latency, for reliable human–robot collaboration (HRC)."],
+      ["Finding", "Today's embodied policies make the human–robot team <em>slower than a person working alone</em>. They are clumsy, plan poorly and think slowly."],
     ],
-    stats: [
-      { value: "4 / 4", label: "agents slower than one person alone (simulation, median)" },
-      { value: "40 / 40", label: "real-robot trials slower than one person alone" },
-      { value: "8.2 s", label: "median time the robot thinks before each move" }, // final run set (12-01): paper Sec. 5, median call latency
-    ],
+    stats: [],
     more: "Read the full abstract",
   },
 

@@ -195,7 +195,7 @@
   const tldr = `<section class="pad tldr" id="tldr"><div class="wrap">
     <h2 class="kr-title">${T.kicker}</h2>
     <dl class="tldr-rows">${T.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-    <ul class="kr-stats">${T.stats.map((x) => `<li data-r><b>${x.value}</b><span>${x.label}</span></li>`).join("")}</ul>
+    ${T.stats.length ? `<ul class="kr-stats">${T.stats.map((x) => `<li data-r><b>${x.value}</b><span>${x.label}</span></li>`).join("")}</ul>` : ""}
     <details class="ev-more tldr-abs" id="abstract">
       <summary>${T.more}</summary>
       <p class="abs-lead">${C.abstract.lead}</p>
