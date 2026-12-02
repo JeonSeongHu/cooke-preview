@@ -1587,7 +1587,5 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .fx-tag-r:empty { display: none; }
 
 /* 06 Hazardous failures (12-02, user): six real-world clips in the 04 / 05 card style; three across on wide screens. */
-.hz-speed { margin-top: 1.5rem; }
-.hz-speed-l { font: 400 var(--t-label)/1.3 var(--mono); color: var(--muted); }
-.hz-grid { margin-top: 1rem; }
+.hz-grid { margin-top: 1.5rem; }
 @media (min-width: 1200px) { .rf-grid.hz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
