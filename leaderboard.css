@@ -352,7 +352,6 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 /* 12-02 (user): one table instead of the S and C tables, ranked by the partner score P by default; a click on a metric
  * head re-ranks it. The two references sit among the models where their value puts them, drawn apart and unranked. */
 .lb-split.lb-merged { grid-template-columns: minmax(0, 1fr); }
-.lb-merged:not(.has-tasks) .lb-half { max-width: 68rem; }
 .lb-refnote { margin-top: .25rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
 .lb-table .c-p { width: 5.5rem; }
 .lb-split:not(.has-tasks) .lb-table .c-p { width: auto; }
