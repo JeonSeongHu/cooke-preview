@@ -80,7 +80,9 @@
     const cmp = better(key);
     has.sort(cmp); // Array.prototype.sort is stable: equal rows keep the board's order
     has.forEach((r, i) => { r.rank = i + 1; });
-    const refs = ["h", "hh"].map((ref) => ({ kind: "ref", ref, v: refValues(ref, opts.hhB, opts.task) }));
+    // 12-02 (user): only the two-human reference is listed; a "Human alone" row read as if the agents beat the
+    // human-alone baseline under P, while the paper's finding is that they do not (S < 0 for every agent).
+    const refs = ["hh"].map((ref) => ({ kind: "ref", ref, v: refValues(ref, opts.hhB, opts.task) }));
     const placed = [], tail = [];
     refs.forEach((r) => (r.v[key] == null ? tail : placed).push(r));
     const out = [];
