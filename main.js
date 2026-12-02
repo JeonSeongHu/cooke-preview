@@ -549,7 +549,7 @@
   const hazardSec = HZ?.items?.length ? `<section class="pad" id="hazards"><div class="wrap">
     ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
     <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
-      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)} · ${/off/i.test(it.mode) ? "comm. off" : "comm. on"} · ${HZ_X}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)} · ${HZ_X}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
       <figcaption><b>${it.title}</b>${it.cap}</figcaption>
     </figure>`).join("")}</div>
   </div></section>` : "";
