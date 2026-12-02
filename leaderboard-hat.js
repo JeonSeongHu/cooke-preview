@@ -30,17 +30,61 @@ window.HAT = (() => {
     return { ticks: [...ticks, 0.5, 1], y, lo };
   };
 
+  // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
+  // illustration's bottom rows are stretched down (apron orange in the middle, shirt cream at the sides) under a light
+  // paper grain, and the fade moves to the new bottom edge. The height animates with the badges (0.7 s).
+  const ART = "media/leaderboard_chef_v3.webp?v=20261202b", FADE = 72;
+  const EXT_TOP = 918, SEAM = 40; // the illustration fades to white from about y 940: the strip starts above and fades in over SEAM
   const scene = () => `
       <defs>
         <filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter>
+        <filter id="ck-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .31  0 0 0 0 .19  0 0 0 0 .15  0 0 0 .7 -.27"/></filter>
+        <filter id="ck-hblur" x="-2%" y="0" width="104%" height="1"><feGaussianBlur stdDeviation="7 0"/></filter>
+        <linearGradient id="ck-seam" gradientUnits="userSpaceOnUse" x1="0" y1="${EXT_TOP}" x2="0" y2="${EXT_TOP + SEAM}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <mask id="ck-ms" maskUnits="userSpaceOnUse" x="0" y="${EXT_TOP}" width="${W}" height="6000"><rect y="${EXT_TOP}" width="${W}" height="6000" fill="url(#ck-seam)"/></mask>
         <linearGradient id="ck-fh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="ck-fv" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <mask id="ck-mh" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fh)"/></mask>
-        <mask id="ck-mv" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fv)"/></mask>
+        <linearGradient id="ck-fv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop class="fv-a" offset="${FADE / H}" stop-color="#fff"/><stop class="fv-b" offset="${1 - FADE / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="ck-mh" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fh)"/></mask>
+        <mask id="ck-mv" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fv)"/></mask>
       </defs>
-      <g mask="url(#ck-mv)"><image mask="url(#ck-mh)" href="media/leaderboard_chef_v3.webp?v=20261202b" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/></g>
+      <g mask="url(#ck-mv)"><g mask="url(#ck-mh)">
+        <image href="${ART}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+        <g mask="url(#ck-ms)">
+          <g filter="url(#ck-hblur)"><svg class="hat-ext" x="0" y="${EXT_TOP}" width="${W}" height="0" viewBox="0 ${EXT_TOP - 6} ${W} 6" preserveAspectRatio="none"><image href="${ART}" width="${W}" height="${H}"/></svg></g>
+          <rect class="hat-grain" x="0" y="${EXT_TOP}" width="${W}" height="0" fill="#000" filter="url(#ck-grain)" style="mix-blend-mode:multiply"/>
+        </g>
+      </g></g>
       <g class="hat-axis"></g>
       <g class="hat-ms"></g>`;
+
+  // Sets the figure to a given height (viewBox units): the stretched strip, the grain, the masks and the fade follow.
+  const setHeight = (host, vb) => {
+    const svg = host.querySelector(".hat-svg");
+    if (!svg) return;
+    host._vb = vb;
+    const ext = vb > H + 0.5 ? vb - EXT_TOP : 0;
+    svg.setAttribute("viewBox", `0 0 ${W} ${vb.toFixed(1)}`);
+    svg.querySelector(".hat-ext").setAttribute("height", ext.toFixed(1));
+    svg.querySelector(".hat-grain").setAttribute("height", ext.toFixed(1));
+    svg.querySelectorAll(".hat-mask").forEach((m) => { m.setAttribute("height", vb.toFixed(1)); m.firstElementChild.setAttribute("height", vb.toFixed(1)); });
+    svg.querySelector("#ck-fv").setAttribute("y2", vb.toFixed(1));
+    svg.querySelector(".fv-a").setAttribute("offset", (FADE / vb).toFixed(4));
+    svg.querySelector(".fv-b").setAttribute("offset", (1 - FADE / vb).toFixed(4));
+  };
+  const ease = (x) => 1 - Math.pow(1 - x, 4); // close to the badges' cubic-bezier(.2, .8, .2, 1)
+  const growTo = (host, target) => {
+    if (host._vbTarget === target) return;
+    host._vbTarget = target;
+    cancelAnimationFrame(host._raf);
+    const from = host._vb || H, t0 = performance.now(), dur = 700;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(from - target) < 1) { setHeight(host, target); return; }
+    const step = (now) => {
+      const x = Math.min(1, (now - t0) / dur);
+      setHeight(host, from + (target - from) * ease(x));
+      if (x < 1) host._raf = requestAnimationFrame(step);
+    };
+    host._raf = requestAnimationFrame(step);
+  };
 
   const draw = (host, items, opts = {}) => {
     host._hat = [items, opts];
@@ -49,16 +93,23 @@ window.HAT = (() => {
     if (host.dataset.key !== key) {
       host.innerHTML = `<svg class="hat-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">${scene()}</svg>`;
       host.dataset.key = key;
+      const keep = host._vbTarget;
+      host._vb = H; host._vbTarget = null;
+      if (keep) setHeight(host, keep);
       if (!host._ro) {
-        let t = 0;
-        host._ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => draw(host, ...host._hat), 120); });
+        let t = 0, lastW = host.clientWidth;
+        host._ro = new ResizeObserver(() => {
+          if (host.clientWidth === lastW) return; // the figure's own height changes do not redraw it
+          lastW = host.clientWidth;
+          clearTimeout(t); t = setTimeout(() => draw(host, ...host._hat), 120);
+        });
         host._ro.observe(host);
       }
     }
     const r = Math.max(22 / k, 28), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k;
     const { ticks, y, lo } = scaleFor(items);
     const yLow = y(lo);
-    host.querySelector(".hat-svg").setAttribute("viewBox", `0 0 ${W} ${Math.max(H, Math.ceil(yLow + r + 24 / k))}`);
+    growTo(host, Math.max(H, Math.ceil(yLow + r + 24 / k)));
 
     // The axis with its ticks on the left, and the two human baselines across the figure.
     host.querySelector(".hat-axis").innerHTML = `
