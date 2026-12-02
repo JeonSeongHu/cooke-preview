@@ -414,7 +414,7 @@
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
         <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
-        <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}<span>${c.sub}</span></figcaption>
+        <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
     <p class="fx-foot">${FL.foot || ""}</p>
@@ -535,7 +535,7 @@
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
         <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? [CB.sim, `${it.speed}×`, latOf(it.mode)].filter(Boolean).join(" · ") : `${CB.real} · 16× · latency-aware`}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
-        <figcaption><b>${it.subtask}</b>${it.cap}<span>${MODEL(it.robot)} · ${it.mode}</span></figcaption>
+        <figcaption><b>${it.subtask}</b>${it.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
   </div></section>` : "";
