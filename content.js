@@ -352,7 +352,7 @@ window.CONTENT = {
           span: 60,
           clock: "World time",
           illustration: "illustration",
-          comm: { label: "Comm.", options: [["on", "On"], ["off", "Off"]] },
+          comm: { label: "Communication", options: [["on", "On"], ["off", "Off"]] },
           lanes: { robot: "Robot", human: "Human" },
           labels: { thinking: "think ≈ 8 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
           strips: [
@@ -425,7 +425,7 @@ window.CONTENT = {
     speeds: [[0.5, "0.5×"], [1, "1×"], [2, "2×"]],
     switches: {
       lat: { label: "Latency", options: [["free", "Latency-free"], ["aware", "Latency-aware"]] }, // 12-02 (user): was Off / On
-      comm: { label: "Comm.", options: [["on", "On"], ["off", "Off"]] },
+      comm: { label: "Communication", options: [["on", "On"], ["off", "Off"]] },
     },
     modeNames: { free: "latency-free", aware: "latency-aware", on: "comm. on", off: "comm. off" },
     /* The robot model of each rollout (its `robot`), shown on the video. */
