@@ -148,7 +148,7 @@
         <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks}, ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
-          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `<span class="lb-hname">${H[k][2]}</span>${H[k][0]} <small>${H[k][1]}</small>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
+          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `<span class="lb-hname">${H[k][2]}</span>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
           ${TASKS.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t", metric)).join("")}
         </tr>
       </thead>

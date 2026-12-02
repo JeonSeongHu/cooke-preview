@@ -490,3 +490,9 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .lb-table .lb-refs { border-color: #efa877; }
 .lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th, .lb-table .lb-refs .is-rank { background: #fde9da; }
 .lb-refgap td { color: #8a4317; }
+/* 12-02 (user): a cleaner table head: one line per column (the symbol and arrow are in the table title), the same small
+   grey type in every cell, bottom-aligned, and only the ranked column in dark, heavier type. */
+.lb-table thead tr:last-child th { padding-top: .75rem; padding-bottom: .75rem; vertical-align: bottom; font: 500 .8125rem/1.25 var(--body); color: var(--muted); }
+.lb-table thead .lb-hname { display: inline; margin: 0; font: inherit; color: inherit; }
+.lb-table thead th.is-rank .lb-hname { color: var(--fg); font-weight: 600; }
+.lb-table thead .lb-groups th { padding: 0; }
