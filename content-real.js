@@ -358,133 +358,43 @@ window.CONTENT_REAL = {
    },
    {
     "task": "Cleanup",
-    "robot": "fable",
+    "robot": "astra",
     "clips": {
      "on": {
       "speed": 8,
-      "src": "media/realworld/rollout_5-cleanup.mp4",
-      "poster": "media/realworld/rollout_5-cleanup.jpg",
+      "src": "media/realworld/rollout_5-cleanup-v13.mp4",
+      "poster": "media/realworld/rollout_5-cleanup-v13.jpg",
       "dialogue": [
        [
-        2.81,
+        2.42,
         "robot",
-        33.5,
-        "I'll start with the napkin and trash on the right side. Could you handle the items at the far edge near you?"
+        35.5,
+        "I’ll use the grey towel to wipe the left side. Could you collect the remaining yellow pieces and handle any dishes or rubbish still off to your side?"
        ],
        [
-        14.14,
+        10.88,
         "robot",
-        124.3,
-        "Napkin is in the bin. I'll put the red sauce bottle on the tray next."
+        103.2,
+        "I’m finishing the left spills and will set the towel back in the middle. Could you use it for the right-hand spill, then put it back?"
        ],
        [
-        14.81,
+        10.89,
         "human",
-        129.7,
-        "Could you back off your right arm?"
+        103.3,
+        "Release the dish cloth and get back to your initial pose."
        ],
        [
-        16.65,
+        12.52,
         "robot",
-        144.5,
-        "Sure, moving my right arm back out of your way."
-       ],
-       [
-        30.18,
-        "robot",
-        252.8,
-        "Red bottle is on the tray. The yellow bottle by the bin is just outside my reach; could you put it on the tray?"
-       ],
-       [
-        33.83,
-        "robot",
-        282.1,
-        "Thanks for taking the yellow bottle. I'll grab the grey towel and wipe the coffee spills."
-       ],
-       [
-        36.15,
-        "human",
-        300.7,
-        "Okay."
-       ],
-       [
-        40.0,
-        "robot",
-        331.6,
-        "I have the towel and am wiping the coffee spills now."
-       ],
-       [
-        47.62,
-        "human",
-        392.6,
-        "Wi your side and please give the this towel"
-       ],
-       [
-        51.86,
-        "human",
-        426.6,
-        "You should put it back where you will"
-       ],
-       [
-        51.91,
-        "robot",
-        427.0,
-        "My side is wiped. I'm bringing the towel to your edge of the table now so you can take it."
-       ],
-       [
-        54.44,
-        "human",
-        447.2,
-        "Yes, please give it to me."
-       ],
-       [
-        54.83,
-        "robot",
-        450.4,
-        "Okay, I'll keep the towel, finish the last two spills on my side, and then put it back beside the bin."
-       ],
-       [
-        57.64,
-        "robot",
-        472.9,
-        "Okay, bringing the towel to your edge of the table now and letting go of it there for you."
-       ],
-       [
-        60.24,
-        "human",
-        493.8,
-        "Don't come too much to my side."
-       ],
-       [
-        61.36,
-        "robot",
-        502.7,
-        "The towel is released at the far end of my reach; I'm pulling my arm back so you can take it."
-       ],
-       [
-        63.73,
-        "robot",
-        521.7,
-        "Sorry about that, I'm pulling back to my side now. The towel is there for you."
-       ],
-       [
-        64.09,
-        "human",
-        524.6,
-        "Go to your initial polls."
-       ],
-       [
-        65.55,
-        "robot",
-        536.3,
-        "Okay, going back to my initial pose now."
+        116.4,
+        "Okay, I’ll release the towel and move back."
        ]
       ]
      },
      "off": {
       "speed": 8,
-      "src": "media/realworld/rollout_5-cleanup_off.mp4",
-      "poster": "media/realworld/rollout_5-cleanup_off.jpg",
+      "src": "media/realworld/rollout_5-cleanup-v13_off.mp4",
+      "poster": "media/realworld/rollout_5-cleanup-v13_off.jpg",
       "dialogue": []
      }
     }
