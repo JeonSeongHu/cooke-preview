@@ -28,10 +28,10 @@ window.BOARD_COPY = {
   rankLabel: "Rank by",
   ranks: [["S", "Ranked by S · team efficiency"], ["C", "Ranked by C · robot contribution"]],
   showLabel: "Show",
-  hat: { // 12-02 (user): a chef's hat in place of RoboDojo's mountain
-    title: "The chef's hat",
-    sub: (n, mode) => `${n} models · team efficiency S · ${mode}. Higher is better: the flag is two humans (H-H, 100%), the dashed line human alone (H, 0%). The top of the hat is still open.`,
-    alt: "Each model sits on a chef's hat at the height of its team efficiency S; the flag on top is two humans (H-H, S = 100%) and a dashed line marks human alone (H, S = 0%). No model reaches the dashed line.",
+  hat: { // 12-02 (user): a chef after an illustration the user shared, in the COOK·E style (replaces the chef's hat)
+    title: "The kitchen brigade",
+    sub: (n, mode) => `${n} models on the chef's apron in rank order by team efficiency S (${mode}), best first. Hover a badge for its score.`,
+    alt: "A chef drawn in the COOK·E style, a robot mouse on its hat; the models sit on the apron in rank order by team efficiency S.",
   },
   showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
