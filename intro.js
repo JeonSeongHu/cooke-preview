@@ -1,12 +1,11 @@
-/* Door intro for the COOK·E page (from cjh/updates, fitted to this page). A closed shopfront is drawn over the
- * page: the sign on the door flips from CLOSED to OPEN, the lights come on, the door swings in and the view walks
- * through the doorway into the page. The doorway is a real hole in the wall (see intro.css), so the hero image shows
- * through the glass and the open door, and fills the screen as the visitor walks in.
+/* Door intro for the COOK·E page, drawn in the look of the leaderboard's chef (media/leaderboard_chef_v3.webp).
+ * A sliding door covers the page: the chef comes up behind the counter, the menu card comes in, the mouse on the
+ * hat hops, the sign turns from Closed to Open, and the door slides aside with the chef to show the page.
  *
  * It plays on every load. A click, tap, key or scroll plays the rest at 4× speed, and so does "Skip intro".
  * It does not run with prefers-reduced-motion, without GSAP, or while window.COOKE_INTRO_OFF is set (index.html).
- * Hand-off to main.js: window.COOKE_INTRO.entering resolves as the walk through the doorway starts (the hero image
- * settles), and .entered when it ends (the awning drops and the title comes in). The menu board lists the tasks
+ * Hand-off to main.js: window.COOKE_INTRO.entering resolves as the door starts to slide (the hero image settles),
+ * and .entered when the door is gone (the awning drops and the title comes in). The menu card lists the tasks
  * from content.js (tasks.items). */
 (() => {
   const root = document.documentElement;
@@ -32,63 +31,32 @@
 
   /* ---------- Markup ---------- */
 
-  const lamp = (side) => `<div class="intro-lamp is-${side}"><i class="intro-halo"></i><svg viewBox="0 0 40 64">
-    <rect x="15" y="0" width="10" height="16" rx="2" fill="#5b4031"/>
-    <path d="M20 16v6" stroke="#a07022" stroke-width="3"/>
-    <path d="M7 22h26l-5 7H12z" fill="#a07022"/>
-    <rect class="lamp-glass" x="12" y="29" width="16" height="22" rx="2"/>
-    <path d="M12 40h16M20 29v22" stroke="#a07022" stroke-width="1.2" opacity=".6"/>
-    <path d="M10 51h20l-3 5H13z" fill="#a07022"/>
-  </svg></div>`;
-
   // The dishes go on the menu. Cleanup is the house's own chore, so it sits under a rule as a to-do.
   const chore = (t) => /clean/i.test(t.name);
   const dishes = tasks.filter((t) => !chore(t));
   const chores = tasks.filter(chore);
   const list = (ts) => `<ul>${ts.map((t) => `<li>${t.name}</li>`).join("")}</ul>`;
-  const menu = tasks.length ? `<div class="intro-menu">
-    <div class="intro-board"><b>Today's menu</b>${list(dishes)}
+  const menu = tasks.length ? `<div class="intro-menu"><div class="intro-list">
+      <b>Today's menu</b>${list(dishes)}
       ${chores.length ? `<hr><b>To do</b>${list(chores)}` : ""}
-</div>
-    <div class="intro-legs"><i></i><i></i></div>
-  </div>` : "";
+    </div></div>` : "";
 
   const el = document.createElement("div");
   el.className = "intro";
   el.innerHTML = `
-    <div class="intro-scene" aria-hidden="true">
-      <div class="intro-way">
-        <div class="intro-dim"></div>
-        <div class="intro-glow"></div>
-        <div class="intro-door">
-          <div class="intro-glass">
-            <div class="intro-hang">
-              <i class="intro-hook"></i>
-              <svg class="intro-cord" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M7 20L50 1L93 20"/></svg>
-              <div class="intro-card">
-                <div class="intro-face is-closed"><small>Sorry, we're</small><b>CLOSED</b></div>
-                <div class="intro-face is-open"><small>Come in, we're</small><b>OPEN</b></div>
-              </div>
-            </div>
-          </div>
-          <i class="intro-panel"></i>
-          <div class="intro-handle"><i class="intro-lever"></i></div>
-          <i class="intro-kick"></i>
-          <i class="intro-shade"></i>
+    <div class="intro-door" aria-hidden="true"><div class="intro-wall">
+      <div class="intro-chef"><i></i><i class="is-patch"></i><i class="is-mouse"></i></div>
+      <div class="intro-counter"></div>
+      <div class="intro-sign">
+        <i class="intro-peg"></i>
+        <svg class="intro-cord" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M8 20L50 2L92 20"/></svg>
+        <div class="intro-card">
+          <div class="intro-face is-closed">Closed</div>
+          <div class="intro-face is-open">Open</div>
         </div>
-        <svg class="intro-bell" viewBox="0 0 40 56">
-          <path d="M20 0v9" stroke="#a07022" stroke-width="3"/>
-          <path d="M20 8c-7.5 0-11.5 6.5-11.5 15v10L4 40h32l-4.5-7V23c0-8.5-4-15-11.5-15z" fill="#d9a441"/>
-          <path d="M13.5 24c0-5 1.8-8.2 4.8-9.4" fill="none" stroke="#f4d58e" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="20" cy="45" r="4.2" fill="#a07022"/>
-        </svg>
       </div>
-      <div class="intro-floor"></div>
-      <div class="intro-spill"></div>
-      <div class="intro-step"></div>
-      ${lamp("l")}${lamp("r")}
-      <div class="intro-plant"><i class="leaf is-a"></i><i class="leaf is-b"></i><i class="leaf is-c"></i><i class="pot"></i><i class="rim"></i></div>
       ${menu}
+      </div><i class="intro-edge"></i>
     </div>
     <button class="intro-skip" type="button">Skip intro</button>`;
   document.body.append(el);
@@ -97,16 +65,16 @@
 
   const $ = (s) => el.querySelector(s);
   const $$ = (s) => [...el.querySelectorAll(s)];
-  const scene = $(".intro-scene");
-  const way = $(".intro-way");
   const door = $(".intro-door");
-  const hang = $(".intro-hang");
-  const lever = $(".intro-lever");
+  const chef = $(".intro-chef");
+  const mouse = $(".is-mouse");
+  const patch = $(".is-patch");
+  const sign = $(".intro-sign");
 
   // The browser bar takes the wall colour while the intro runs.
   const meta = document.querySelector('meta[name="theme-color"]');
   const themeColor = meta?.content;
-  if (meta) meta.content = "#2b231f";
+  if (meta) meta.content = "#faf6f5";
 
   /* ---------- Ending and skipping ---------- */
 
@@ -139,49 +107,31 @@
 
   /* ---------- Timeline ---------- */
 
-  gsap.set(door, { transformOrigin: "0% 50%" });
-  gsap.set(hang, { transformOrigin: "50% 0%" });
-
-  // Walking in: zoom about the open part of the doorway (the door keeps about 18% on the hinge side) until it fills the screen.
-  const walk = { x: 0, y: 0, s: 1 };
-  const measure = () => {
-    const r = way.getBoundingClientRect();
-    const kept = 0.18;
-    const cx = r.left + r.width * (kept + (1 - kept) / 2);
-    const cy = r.top + r.height / 2;
-    walk.s = Math.max(innerWidth / (r.width * (1 - kept)), innerHeight / r.height) * 1.12;
-    walk.x = innerWidth / 2 - cx;
-    walk.y = innerHeight / 2 - cy;
-    gsap.set(scene, { transformOrigin: `${cx}px ${cy}px` });
-  };
+  gsap.set(chef, { yPercent: 100 });
+  gsap.set(sign, { transformOrigin: "50% 0%" });
+  gsap.set($$(".intro-list, .intro-list b, .intro-list li, .intro-list hr"), { autoAlpha: 0 });
 
   const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" }, onComplete: finish });
-  // 1. The sign: a nudge, the flip from CLOSED to OPEN, then it swings to rest on its cord.
-  tl.to(hang, { rotation: -8, duration: 0.2, ease: "sine.out" }, 0.4)
-    .to($(".intro-card"), { rotationY: 180, duration: 0.6, ease: "back.out(1.7)" }, 0.53)
-    .to(hang, { rotation: 0, duration: 1.2, ease: "elastic.out(1, 0.3)" }, 0.6)
-    // The lights come on inside and beside the door.
-    .to($(".intro-dim"), { autoAlpha: 0, duration: 0.45 }, 0.8)
-    .to($(".intro-glow"), { autoAlpha: 1, duration: 0.45 }, 0.8)
-    .to($$(".lamp-glass"), { opacity: 1, duration: 0.25, stagger: 0.08 }, 0.8)
-    .to($$(".intro-halo"), { opacity: 1, duration: 0.35, stagger: 0.08 }, 0.8)
-    // 2. The door: the lever goes down, the door swings in and rings the bell.
-    .to(lever, { rotation: -30, duration: 0.16, ease: "power2.in" }, 1.4)
-    .addLabel("open", 1.57)
-    .to(door, { rotationY: 82, duration: 0.95, ease: "power2.inOut" }, "open")
-    .to($(".intro-shade"), { opacity: 0.6, duration: 0.95, ease: "power2.inOut" }, "open")
-    .to(lever, { rotation: 0, duration: 0.3 }, "open+=0.3")
-    .to($(".intro-spill"), { opacity: 1, duration: 0.6 }, "open+=0.15")
-    .to($(".intro-bell"), {
-      transformOrigin: "50% 0%",
-      keyframes: [{ rotation: 18, duration: 0.12 }, { rotation: -13, duration: 0.16 }, { rotation: 8, duration: 0.16 }, { rotation: -4, duration: 0.16 }, { rotation: 0, duration: 0.2 }],
-    }, "open+=0.08")
-    // 3. Walk in through the doorway (the hero image settles behind it, main.js), then let go of the overlay.
-    .call(() => entering(), null, "open+=0.6")
-    .call(measure, null, "open+=0.6")
-    .to(scene, { x: () => walk.x, y: () => walk.y, scale: () => walk.s, duration: 1, ease: "power3.in" }, "open+=0.6")
-    .to($(".intro-glow"), { autoAlpha: 0, duration: 0.5 }, "open+=1.05")
-    .to(el, { autoAlpha: 0, duration: 0.3, ease: "power1.in" }, "open+=1.3");
+  // 1. The chef comes up behind the counter, and the menu card is pinned up line by line.
+  tl.to(chef, { yPercent: 0, duration: 0.9, ease: "power3.out" }, 0.1)
+    .to($$(".intro-list"), { autoAlpha: 1, duration: 0.35 }, 0.5)
+    .fromTo($$(".intro-list"), { y: 10 }, { y: 0, duration: 0.5 }, 0.5)
+    .to($$(".intro-list b, .intro-list li, .intro-list hr"), { autoAlpha: 1, duration: 0.3, stagger: 0.045 }, 0.62)
+    // 2. The mouse hops on the hat, and the sign turns from Closed to Open and swings to rest on its cord.
+    .set(patch, { opacity: 1 }, 1.0)
+    .to(mouse, { yPercent: -2.6, duration: 0.17, ease: "power2.out" }, 1.0)
+    .to(mouse, { yPercent: 0, duration: 0.36, ease: "bounce.out" }, 1.17)
+    .set(patch, { opacity: 0 }, 1.54)
+    .to(sign, { rotation: -7, duration: 0.18, ease: "sine.out" }, 1.08)
+    .to($(".intro-card"), { rotationY: 180, duration: 0.55, ease: "back.out(1.6)" }, 1.18)
+    .to(sign, { rotation: 0, duration: 1.1, ease: "elastic.out(1, 0.32)" }, 1.26)
+    // 3. The door: a short pull the other way, then it slides aside with the chef (the hero image settles
+    //    behind it, main.js). The overlay goes once the door has left the screen.
+    .to(door, { xPercent: 1.1, duration: 0.26, ease: "sine.inOut" }, 1.78)
+    .addLabel("open", 2.04)
+    .call(() => entering(), null, "open")
+    .to($(".intro-skip"), { autoAlpha: 0, duration: 0.2 }, "open")
+    .to(door, { xPercent: 0, x: () => -(innerWidth + 40), duration: 0.95, ease: "power3.inOut" }, "open");
 
   const start = () => { if (!started) { started = true; tl.play(); } };
   function hurry() {
@@ -196,8 +146,13 @@
   $(".intro-skip").addEventListener("click", hurry);
   safety = setTimeout(finish, 12000);
 
-  // Start once the sign's font is in, or after 0.8 s, whichever comes first.
+  // Start once the chef's picture and the font are in, or after 1.2 s, whichever comes first.
+  const picture = new Promise((resolve) => {
+    const img = new Image();
+    img.onload = img.onerror = resolve;
+    img.src = "media/leaderboard_chef_v3.webp";
+  });
   let fonts = Promise.resolve();
-  try { fonts = Promise.all([document.fonts.load('800 1em "Inter"'), document.fonts.load('500 1em "Inter"')]); } catch { /* no font loading API */ }
-  Promise.race([fonts.catch(() => {}), new Promise((r) => setTimeout(r, 800))]).then(() => setTimeout(start, 150));
+  try { fonts = Promise.all([document.fonts.load('600 1em "Google Sans Flex"'), document.fonts.load('450 1em "Google Sans Flex"')]); } catch { /* no font loading API */ }
+  Promise.race([Promise.all([picture, fonts.catch(() => {})]), new Promise((r) => setTimeout(r, 1200))]).then(() => setTimeout(start, 120));
 })();

@@ -1,142 +1,91 @@
-/* COOK·E door intro (intro.js). A shopfront drawn over the page: the door sign flips from CLOSED to OPEN, the lights
- * come on, the door swings in and the view walks through the doorway into the page.
- * The doorway is a hole in the wall (the wall is the doorway's box-shadow), so the real page shows through the glass
- * and the open door. Fixed illustration colours, the same in both themes.
- * Sizes follow the door: --dh is its height, --dw its width, and every part is a fraction of one of them. */
+/* COOK·E door intro (intro.js). A sliding door drawn over the page, in the look of the leaderboard's chef
+ * illustration: the chef comes up behind the counter, the sign on the wall turns from Closed to Open, and the
+ * whole door slides aside to show the page.
+ * Flat colours taken from the illustration, the same in both themes. The wall has the illustration's own
+ * background colour, so the picture needs no frame or fade.
+ * Sizes follow the chef: --ch is the picture's height, --cw its width, and every part is a fraction of them. */
 
-/* Until intro.js draws the shopfront, the page hides behind the wall colour (class set by the inline script in index.html). */
-html.intro-pending body::before { content: ""; position: fixed; inset: 0; z-index: 1001; background: #2b231f; }
+/* Until intro.js draws the door, the page hides behind the wall colour (class set by the inline script in index.html). */
+html.intro-pending body::before { content: ""; position: fixed; inset: 0; z-index: 1001; background: #faf6f5; }
 
 .intro {
-  --wall: #2b231f; --trim: #5b4031; --trim-hi: #74563f; --door: #b8432c; --door-dk: #8f321f;
-  --brass: #d9a441; --brass-dk: #a07022; --cream: #fbf6ef; --chalk: #efe8dc; --chalk-hi: #f2cf7d; --slate: #34413a;
-  --wood: #8a6a4f; --leaf: #788b69; --leaf-dk: #5d6f50; --leaf-hi: #8a9c79; --clay: #a5523a;
-  --dh: min(58vh, 110vw);
-  --dw: calc(var(--dh) * .5);
-  --t: calc(var(--dh) * .026);
-  --floor: 84%;
+  --wall: #faf6f5; --paper: #fffdfa; --ink: #4f3127; --text: #2a1d18; --apron: #f79250; --brass: #c9973f; --counter: #f3e7d6;
+  --vh: 1vh;
+  --ch: min(calc(84 * var(--vh)), 64vw);
+  --cw: calc(var(--ch) * 1.5);
+  --ct: calc(var(--ch) * .1);                                    /* counter height */
+  --top: calc(100% - var(--ct) - var(--ch) * .925);              /* top edge of the picture */
   position: fixed; inset: 0; z-index: 1000; overflow: hidden;
-  color: var(--cream); font-family: "Inter", system-ui, sans-serif;
+  color: var(--text); font-family: "Google Sans Flex", system-ui, sans-serif;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
-@supports (height: 1dvh) { .intro { --dh: min(58dvh, 110vw); } }
-.intro-scene { position: absolute; inset: 0; will-change: transform; }
-.intro-scene > * { position: absolute; }
+@supports (height: 1svh) { .intro { --vh: 1svh; } }
 
-/* ---------- Wall, doorway and pavement ---------- */
-.intro-way {
-  left: calc(50% - var(--dw) / 2); top: calc(var(--floor) - var(--dh)); width: var(--dw); height: var(--dh);
-  box-shadow: 0 0 0 var(--t) var(--trim), 0 0 0 calc(var(--t) + 2px) var(--trim-hi), 0 0 0 200vmax var(--wall);
-  perspective: calc(var(--dh) * 2.4);
-}
-.intro-dim, .intro-glow { position: absolute; inset: 0; }
-.intro-dim { background: rgba(24, 19, 16, .74); }
-.intro-glow { opacity: 0; background: radial-gradient(130% 75% at 50% 18%, rgba(255, 214, 150, .5), rgba(255, 176, 96, .22) 75%); }
-
-.intro-floor { left: 0; right: 0; top: var(--floor); bottom: 0; background: linear-gradient(#3d322b, #241d19); border-top: 3px solid #4d3e33; }
-.intro-step {
-  left: calc(50% - var(--dw) * .65); top: var(--floor); width: calc(var(--dw) * 1.3); height: calc(var(--dh) * .028);
-  background: #6e5a4a; border-radius: 0 0 3px 3px; box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
-}
-.intro-spill {
-  left: calc(50% - var(--dw) * 1.5); top: calc(var(--floor) + var(--dh) * .028); bottom: 0; width: calc(var(--dw) * 3); opacity: 0;
-  clip-path: polygon(33.3% 0, 66.7% 0, 100% 100%, 0 100%);
-  background: linear-gradient(rgba(255, 206, 136, .42), rgba(255, 206, 136, 0) 80%);
+/* ---------- The door: one flat sheet that slides off to the left ---------- */
+.intro-door { position: absolute; inset: 0; will-change: transform; }
+.intro-wall { position: absolute; inset: 0; overflow: hidden; background: var(--wall); }
+.intro-wall > * { position: absolute; }
+/* Its leading edge, seen only while it slides: an ink line and a soft shade on the page behind. */
+.intro-edge {
+  position: absolute; left: 100%; top: 0; bottom: 0; width: 1.75rem; border-left: 2px solid var(--ink);
+  background: linear-gradient(90deg, rgba(79, 49, 39, .13), rgba(79, 49, 39, 0));
 }
 
-/* ---------- The door (hinge on the left, opens inward) ---------- */
-.intro-door {
-  /* 1px over the opening on every side, so no lit seam shows round the closed door. */
-  position: absolute; inset: -1px; transform-origin: 0 50%; border-radius: 2px;
-  /* Four painted rails around a see-through window. */
-  background:
-    linear-gradient(var(--door) 0 0) top / 100% 7% no-repeat,
-    linear-gradient(var(--door) 0 0) bottom / 100% 43% no-repeat,
-    linear-gradient(var(--door) 0 0) left / 12% 100% no-repeat,
-    linear-gradient(var(--door) 0 0) right / 12% 100% no-repeat;
+/* ---------- The chef (media/leaderboard_chef_v3.webp, used as is) ---------- */
+.intro-chef { left: calc(50% - var(--cw) / 2); bottom: calc(var(--ct) - var(--ch) * .075); width: var(--cw); height: var(--ch); will-change: transform; }
+.intro-chef i { position: absolute; inset: 0; background: url("media/leaderboard_chef_v3.webp") center / 100% 100% no-repeat; }
+/* The mouse is a second copy of the picture cut to the mouse (down to its feet), so it can hop. The patch covers
+ * the mouse in the first copy only while the second one is in the air. */
+.intro-chef .is-patch, .intro-chef .is-mouse {
+  clip-path: polygon(42.32% 0, 57.42% 0, 57.42% 10.84%, 53.78% 10.84%, 53.78% 11.33%, 52.8% 11.33%, 52.8% 10.99%, 48.31% 10.99%, 48.31% 11.33%, 46.74% 11.33%, 46.74% 10.84%, 42.32% 10.84%);
 }
-.intro-door > * { position: absolute; display: block; }
-.intro-glass {
-  top: 7%; left: 12%; right: 12%; height: 50%;
-  box-shadow: inset 0 0 0 calc(var(--dw) * .022) var(--door-dk), inset 0 calc(var(--dw) * .03) calc(var(--dw) * .05) rgba(0, 0, 0, .25);
-  background: linear-gradient(118deg, rgba(255, 255, 255, .16) 0 14%, transparent 14% 26%, rgba(255, 255, 255, .08) 26% 31%, transparent 31%);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-}
-.intro-panel {
-  left: 18%; right: 18%; top: 63%; height: 24%; border-radius: 2px;
-  box-shadow: inset 0 0 0 calc(var(--dw) * .02) var(--door-dk), inset calc(var(--dw) * .03) calc(var(--dw) * .03) 0 rgba(255, 255, 255, .06);
-}
-.intro-handle { right: 3.2%; top: 58.5%; width: calc(var(--dw) * .055); height: calc(var(--dh) * .075); border-radius: 99px; background: linear-gradient(90deg, var(--brass), var(--brass-dk)); }
-.intro-lever {
-  position: absolute; right: 20%; top: 20%; width: calc(var(--dw) * .17); height: calc(var(--dw) * .032);
-  border-radius: 99px; background: linear-gradient(var(--brass), var(--brass-dk)); transform-origin: calc(100% - var(--dw) * .016) 50%;
-}
-.intro-kick { left: 5%; right: 5%; bottom: 2.2%; height: 4.5%; border-radius: 2px; background: linear-gradient(var(--brass), var(--brass-dk)); opacity: .9; }
-.intro-shade { inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .55)); }
-.intro-bell { position: absolute; right: 7%; top: 0; width: calc(var(--dw) * .1); height: auto; overflow: visible; }
+.intro-chef .is-patch { background: var(--wall); opacity: 0; }
+.intro-chef .is-mouse { will-change: transform; }
 
-/* The sign hangs on a cord from a hook on the glass and turns about the cord. */
-.intro-hang { left: 9%; right: 9%; top: 4%; transform-origin: 50% 0; perspective: calc(var(--dw) * 2.5); }
-.intro-hook { display: block; width: calc(var(--dw) * .045); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--brass); box-shadow: inset 0 -2px 0 var(--brass-dk); }
-.intro-cord { display: block; width: 100%; height: calc(var(--dw) * .13); margin-top: calc(var(--dw) * -.02); overflow: visible; }
-.intro-cord path { fill: none; stroke: #e9dcc8; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.intro-card { position: relative; aspect-ratio: 2 / 1.08; transform-style: preserve-3d; }
+.intro-counter { left: 0; right: 0; bottom: 0; height: var(--ct); background: var(--counter); border-top: 2px solid var(--ink); }
+
+/* ---------- The sign: hangs on a cord from a brass peg and turns about the cord ---------- */
+.intro-sign {
+  --sw: calc(var(--ch) * .25);
+  left: calc(50% - var(--cw) * .25 - var(--sw) / 2); top: calc(var(--top) + var(--ch) * .12); width: var(--sw);
+  transform-origin: 50% 0; perspective: calc(var(--sw) * 5);
+}
+.intro-peg { display: block; width: calc(var(--sw) * .07); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--brass); }
+.intro-cord { display: block; width: 100%; height: calc(var(--sw) * .2); margin-top: calc(var(--sw) * -.035); overflow: visible; }
+.intro-cord path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.intro-card { position: relative; aspect-ratio: 2 / 1; transform-style: preserve-3d; }
 .intro-face {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--dw) * .014);
-  border-radius: calc(var(--dw) * .03); backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 calc(var(--dw) * .02) calc(var(--dw) * .05) rgba(0, 0, 0, .35);
+  position: absolute; inset: 0; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); border-radius: .375rem; background: var(--paper); color: var(--ink);
+  font-size: calc(var(--sw) * .19); font-weight: 600; line-height: 1; letter-spacing: -.01em;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.intro-face::before { content: ""; position: absolute; inset: calc(var(--dw) * .022); border: 1.5px solid currentColor; border-radius: calc(var(--dw) * .018); opacity: .45; }
-.intro-face small { font: 500 calc(var(--dw) * .05)/1 "Inter", system-ui, sans-serif; letter-spacing: .02em; }
-.intro-face b { font: 800 calc(var(--dw) * .1)/1 "Inter", system-ui, sans-serif; letter-spacing: .08em; padding-left: .08em; }
-.intro-face.is-closed { background: var(--wall); color: var(--cream); }
-.intro-face.is-open { background: var(--cream); color: var(--door); transform: rotateY(180deg); }
+.intro-face.is-open { background: var(--apron); transform: rotateY(180deg); }
 
-/* ---------- Lamps (no awning or name on the shopfront itself) ---------- */
-.intro-lamp { top: calc(var(--floor) - var(--dh) * .86); width: calc(var(--dw) * .15); }
-.intro-lamp.is-l { left: calc(50% - var(--dw) * .76 - var(--t)); }
-.intro-lamp.is-r { left: calc(50% + var(--dw) * .61 + var(--t)); }
-.intro-lamp svg { position: relative; display: block; width: 100%; height: auto; }
-.intro-halo {
-  position: absolute; left: 50%; top: 60%; width: calc(var(--dw) * .9); aspect-ratio: 1; transform: translate(-50%, -50%);
-  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 206, 130, .38), rgba(255, 206, 130, 0)); opacity: 0;
+/* ---------- The menu: a card pinned to the wall on the other side of the hat ---------- */
+.intro-menu { left: calc(50% + var(--cw) * .25); top: calc(var(--top) + var(--ch) * .085); width: 0; display: flex; justify-content: center; font-size: max(.6875rem, calc(var(--ch) * .0235)); }
+.intro-list {
+  position: relative; flex: none; width: 12.5em; padding: 1.25em 1.3em 1.15em;
+  border: 1.5px solid var(--ink); border-radius: .375rem; background: var(--paper); line-height: 1.5;
 }
-.intro-lamp .lamp-glass { fill: #f6d9a6; opacity: .3; }
+.intro-list::before { content: ""; position: absolute; left: calc(50% - .32em); top: -.36em; width: .64em; aspect-ratio: 1; border-radius: 50%; background: var(--brass); }
+.intro-list b { display: block; font-weight: 600; color: var(--ink); }
+.intro-list ul { margin: .25em 0 0; padding: 0; list-style: none; }
+.intro-list li { font-weight: 450; }
+.intro-list hr { margin: .8em 0 .7em; border: 0; border-top: 1px solid rgba(79, 49, 39, .28); }
 
-/* ---------- Pavement props (wide screens only): a menu board and a potted bush ---------- */
-.intro-menu { left: calc(50% + var(--dw) * .92 + var(--t)); bottom: calc(100% - var(--floor) - var(--dh) * .05); width: calc(var(--dw) * .7); }
-.intro-board {
-  padding: calc(var(--dw) * .06) calc(var(--dw) * .07); background: var(--slate); color: var(--chalk);
-  border: calc(var(--dw) * .028) solid var(--wood); border-radius: 3px; box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
-}
-.intro-board b { display: block; font: 700 calc(var(--dw) * .052)/1.2 "Inter", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--chalk-hi); }
-.intro-board ul { margin: calc(var(--dw) * .03) 0 0; padding: 0; list-style: none; display: grid; gap: calc(var(--dw) * .01); }
-.intro-board li { font: 500 calc(var(--dw) * .05)/1.25 "Inter", system-ui, sans-serif; }
-.intro-board hr { margin: calc(var(--dw) * .04) 0 calc(var(--dw) * .035); border: 0; border-top: 1.5px dashed rgba(239, 232, 220, .5); }
-.intro-board small { display: block; margin-top: calc(var(--dw) * .035); font: 500 calc(var(--dw) * .04)/1.2 "Inter", system-ui, sans-serif; letter-spacing: .04em; color: var(--chalk-hi); opacity: .85; }
-.intro-legs { display: flex; justify-content: space-between; padding-inline: 12%; height: calc(var(--dh) * .11); }
-.intro-legs i { display: block; width: calc(var(--dw) * .03); background: var(--wood); border-radius: 0 0 2px 2px; transform-origin: top; }
-.intro-legs i:first-child { transform: rotate(6deg); }
-.intro-legs i:last-child { transform: rotate(-6deg); }
-
-.intro-plant { left: calc(50% - var(--dw) * 1.38 - var(--t)); bottom: calc(100% - var(--floor) - var(--dh) * .05); width: calc(var(--dw) * .46); aspect-ratio: 1 / 1.25; }
-.intro-plant i { position: absolute; display: block; }
-.intro-plant .leaf { aspect-ratio: 1; border-radius: 50%; background: var(--leaf); }
-.intro-plant .is-a { left: 6%; top: 22%; width: 52%; background: var(--leaf-dk); }
-.intro-plant .is-b { right: 4%; top: 16%; width: 56%; }
-.intro-plant .is-c { left: 24%; top: 0; width: 52%; background: var(--leaf-hi); }
-.intro-plant .pot { left: 15%; right: 15%; bottom: 0; height: 40%; background: linear-gradient(90deg, var(--clay), #8b4430); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
-.intro-plant .rim { left: 11%; right: 11%; bottom: 34%; height: 9%; border-radius: 3px; background: #b65e43; }
-
+/* Tall and narrow screens: the chef a little smaller, the sign alone above the hat. */
 @media (max-width: 760px), (max-aspect-ratio: 5 / 4) {
-  .intro-menu, .intro-plant { display: none; }
+  .intro { --ch: min(calc(60 * var(--vh)), 126vw); }
+  .intro-menu { display: none; }
+  .intro-sign { --sw: calc(var(--ch) * .3); left: calc(50% - var(--sw) / 2); top: calc(var(--top) - var(--ch) * .36); }
 }
 
 /* ---------- Skip ---------- */
 .intro-skip {
   position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  padding: .55rem .9rem; border: 1px solid rgba(251, 246, 239, .35); border-radius: 999px; background: rgba(43, 35, 31, .55);
-  color: var(--cream); font: 600 .75rem/1 "Inter", system-ui, sans-serif; letter-spacing: .04em; cursor: pointer;
+  padding: .55rem .85rem; border: 1px solid rgba(79, 49, 39, .45); border-radius: .5rem; background: var(--paper);
+  color: var(--ink); font: 500 .8125rem/1 "Google Sans Flex", system-ui, sans-serif; cursor: pointer;
 }
-.intro-skip:hover { background: rgba(251, 246, 239, .12); }
-.intro-skip:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.intro-skip:hover { border-color: var(--ink); }
+.intro-skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
