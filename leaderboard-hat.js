@@ -24,7 +24,7 @@ window.HAT = (() => {
   // into it painted out; terracotta -> tomato, peach -> cream).
   const scene = () => `
       <defs><filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter></defs>
-      <image href="media/leaderboard_chef_v3.webp" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+      <image href="media/leaderboard_chef_v3.webp?v=20261202b" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
       <g class="hat-ms"></g>`;
 
   // The models sit on the apron and shirt in rank order (best first), left to right, in as many rows as needed.

@@ -38,7 +38,7 @@ window.BOARD_COPY = {
   heads: { S: ["S", "↑", "Team efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
   showBW: "+ B, W", hideBW: "− B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
-  refs: { title: "References", h: "Human alone (H)", hh: "Two humans (H-H)" },
+  refs: { title: "Human baselines", h: "Human only", hh: "Human - Human", none: "No model was helpful." },
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
@@ -66,7 +66,7 @@ window.BOARD_COPY = {
     {
       id: "metrics", title: "How we evaluate",
       items: [
-        ["S · Team efficiency ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches H, S = 100% matches H-H, and S below 0% indicates less progress over time than the human-alone baseline."],
+        ["S · Team efficiency ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches Human only (H), S = 100% matches Human - Human (H-H), and S below 0% indicates less progress over time than the human-alone baseline."],
         ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only), in percent: B = 100% for H, below 100% when the robot takes work off the human, and about 50% for H-H on average across the tasks."],
         ["C · Robot contribution ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
         ["W · Human delayed time ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],

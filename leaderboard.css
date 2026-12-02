@@ -162,9 +162,6 @@
 .is-top1 .lb-medal { background: #d4a32a; }
 .is-top2 .lb-medal { background: #9aa1a8; }
 .is-top3 .lb-medal { background: #b8733e; }
-.lb-table tbody tr.is-top1 { background: color-mix(in srgb, #d4a32a 9%, transparent); }
-.lb-table tbody tr.is-top2 { background: color-mix(in srgb, #9aa1a8 9%, transparent); }
-.lb-table tbody tr.is-top3 { background: color-mix(in srgb, #b8733e 8%, transparent); }
 
 /* 11-30 (user: no sideways scrolling): the board section is wider (up to 96rem) and every column is tight enough
  * that the whole row fits from about 1200px up; the model column takes what is left (at least 10rem). */
@@ -348,3 +345,13 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .ep-medtag { position: absolute; left: .375rem; bottom: .375rem; padding: .125rem .375rem; border-radius: .25rem; background: #d4a32a; font: 600 .625rem/1.2 var(--mono); color: #1b1817; }
 .ep-card.is-med .ep-vid { box-shadow: 0 0 0 2px #d4a32a; }
 @media (max-width: 760px) { .ep-five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 12-02 (user): flat colours on the tables; yellow only inside the human-baseline box (Human - Human, Human only). */
+.lb-table .lb-refs { border: 1px solid #bc974e; }
+.lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th { border-top: 0; border-bottom: 0; background: #ffe49a; }
+.lb-table .lb-refs .is-rank { background: #ffe49a; }
+.lb-ref .lb-model b, .lb-ref td { color: var(--fg); font-weight: 600; }
+.lb-refgap td { padding: .875rem 1rem; color: #503b1d; font-size: .875rem; font-weight: 700; font-style: italic; text-align: center !important; }
+.lb-refgap[aria-hidden="true"] td { padding-block: .125rem; }
+.lb-refs + tbody tr:first-child td, .lb-refs + tbody tr:first-child th { border-top: 0; }
+.lb-table .lb-refs :is(td, th) { border-left: 0 !important; border-right: 0 !important; }

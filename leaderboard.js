@@ -129,6 +129,7 @@
     }).join("");
     const muted = rest.map((m) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
+    const noneHelped = !has.some((m) => (m.modes[mode].all?.[IDX.S] ?? 0) > 0);
     const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
       ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${k === metric ? " is-rank" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${fmt("S", vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
       ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${per(t.id)}</td>`).join("")}</tr>`;
@@ -143,10 +144,10 @@
           ${TASKS.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t", metric)).join("")}
         </tr>
       </thead>
-      <tbody class="lb-refs">
-        <tr class="lb-refhead"><th colspan="${3 + np + tcount}" scope="rowgroup">${L.refs.title}</th></tr>
-        ${ref(L.refs.h, { S: 0, B: 1, W: 0 }, () => fmt(metric, { S: 0, B: 1, W: 0 }[metric] ?? null))}
+      <tbody class="lb-refs" aria-label="${L.refs.title}">
         ${ref(L.refs.hh, { S: 1, B: hhB.all, W: 0 }, (k) => fmt(metric, { S: 1, B: hhB[k], W: 0 }[metric] ?? null))}
+        <tr class="lb-refgap"${noneHelped ? "" : ' aria-hidden="true"'}><td colspan="${3 + np + tcount}">${noneHelped ? L.refs.none : ""}</td></tr>
+        ${ref(L.refs.h, { S: 0, B: 1, W: 0 }, () => fmt(metric, { S: 0, B: 1, W: 0 }[metric] ?? null))}
       </tbody>
       <tbody>${body}${muted}</tbody>`;
   };
