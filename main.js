@@ -546,8 +546,9 @@
   const HZ = window.CONTENT_HAZARD || null;
   const hazardSec = HZ?.items?.length ? `<section class="pad" id="hazards"><div class="wrap">
     ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
+    <div class="cbx-row hz-speed"><span class="hz-speed-l" id="hz-speed-l">Playback speed</span><div class="seg cbx-tabs" id="hz-speed" role="group" aria-labelledby="hz-speed-l">${[["0", "As edited"], ["0.5", "0.5×"], ["1", "1×"], ["2", "2×"], ["4", "4×"]].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div></div>
     <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
-      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)} · ${/off/i.test(it.mode) ? "comm. off" : "comm. on"} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-speed="${it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r" data-pre="${latOf(it.mode)} · ${/off/i.test(it.mode) ? "comm. off" : "comm. on"} · ">${latOf(it.mode)} · ${/off/i.test(it.mode) ? "comm. off" : "comm. on"} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
       <figcaption><b>${it.title}</b>${it.cap}</figcaption>
     </figure>`).join("")}</div>
   </div></section>` : "";
@@ -708,6 +709,20 @@
     if (v.dataset.rate) { v.defaultPlaybackRate = Number(v.dataset.rate); v.playbackRate = Number(v.dataset.rate); } // 12-01 (user): real clips in 04 at 16x
     videoObserver.observe(v);
   }); // 12-01: also the partner clip in 01
+
+  // 12-02 (user): in 06 the viewer picks the playback speed in multiples of real time. A clip encoded at `speed`
+  // plays at rate target / speed, and "As edited" plays each clip as encoded. The tag shows the multiple of real
+  // time, and a clip opened magnified keeps that speed (the zoom reads data-rate).
+  const hzSpeed = $("#hz-speed");
+  if (hzSpeed) segment(hzSpeed, (v) => {
+    $$("#hazards .hz-card video").forEach((vid) => {
+      const enc = Number(vid.dataset.speed) || 1, want = Number(v) || enc, r = want / enc;
+      vid.dataset.rate = String(r);
+      vid.defaultPlaybackRate = r; vid.playbackRate = r;
+      const tag = $(".fx-tag-r", vid.closest(".fx-vid"));
+      tag.textContent = `${tag.dataset.pre}${want}×`;
+    });
+  });
 
   // 12-01 (user): a click on a clip card (04 extra real-world failures, 05 contributions) opens it magnified, with its
   // tags and caption; Esc, the close button or a click outside the clip closes it.
