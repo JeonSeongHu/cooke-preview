@@ -283,7 +283,9 @@
             <button class="ro-play is-playing" type="button" aria-label="Pause">${playIcons}</button>
             ${track("", "Playback position")}
           </div>
-          <div class="tp-ctl">${seg("rr-comm", C.tasks.switches.comm.label, C.tasks.switches.comm.options)}<span class="rr-lat">${RR.rollouts.latency}</span></div>
+          <div class="tp-ctl"><div class="seg is-sm rr-latseg" role="group" aria-label="${C.tasks.switches.lat.label}"><span class="seg-label" aria-hidden="true">${C.tasks.switches.lat.label}</span>${C.tasks.switches.lat.options.map(([v, l]) => v === "free" ? `<button type="button" disabled aria-pressed="false" title="${RR.rollouts.latFree || ""}">${l}</button>` : `<button type="button" aria-pressed="true" tabindex="-1">${l}</button>`).join("")}</div>
+            ${seg("rr-comm", C.tasks.switches.comm.label, C.tasks.switches.comm.options)}
+            <span class="rr-lat">${RR.rollouts.latency}</span></div>
           <p class="tp-line"><b>${it.task}</b>${RR.rollouts.line}</p>
         </div>
         <div class="tp-side"><div class="tp-side-in">

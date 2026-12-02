@@ -339,11 +339,11 @@ window.CONTENT = {
         kind: "modes", role: "Protocol", title: "Four evaluation modes",
         body: "We run every agent on the same episodes four ways: with and without inference latency, and with and without text chat.",
         /* 12-01 (user): short facts under the text (arXiv paper Sec. 5 setup: 5 rollouts x 4 modes, 400 agent + 500 VLA episodes). */
-        facts: [["Latency off", "The world pauses while the robot thinks"], ["Latency on", "The world keeps moving, as in real life"], ["Comm. on", "Robot and human send text messages"], ["Comm. off", "No messages: each only sees what the other does"], ["Rollouts", "5 per agent, task and mode; median reported"]],
+        facts: [["Latency-free", "The world pauses while the robot thinks"], ["Latency-aware", "The world keeps moving, as in real life"], ["Comm. on", "Robot and human send text messages"], ["Comm. off", "No messages: each only sees what the other does"], ["Rollouts", "5 per agent, task and mode; median reported"]],
         cols: ["Comm. on", "Comm. off"],
         rows: [
-          ["Latency off", "the world pauses while the robot thinks", ["pause · talk", "pause · watch"]],
-          ["Latency on", "the human keeps working meanwhile", ["real time · talk", "real time · watch"]],
+          ["Latency-free", "the world pauses while the robot thinks", ["pause · talk", "pause · watch"]],
+          ["Latency-aware", "the human keeps working meanwhile", ["real time · talk", "real time · watch"]],
         ],
         /* The animated panel (modes.js). Seconds of world time; an illustration built on the paper's numbers: a decision
          * every 2 s, 8.2 s median thinking time, 2.2–11.5 decisions a minute with latency, and requests ignored (final run
@@ -357,7 +357,7 @@ window.CONTENT = {
           labels: { thinking: "think ≈ 8 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
           strips: [
             {
-              id: "free", name: "Latency off", note: "the world waits while the robot thinks", rate: "≈ 30 decisions / min",
+              id: "free", name: "Latency-free", note: "the world waits while the robot thinks", rate: "≈ 30 decisions / min",
               robot: { every: 2 },
               human: {
                 on: [["work", 0, 24], ["blocked", 24, 26], ["work", 26, 60]],
@@ -367,7 +367,7 @@ window.CONTENT = {
               notes: { on: [24, "asked to move, it moves at its next decision"], off: [24, "with no message, it moves once it sees the problem"] },
             },
             {
-              id: "aware", name: "Latency on", note: "the world keeps moving while the robot thinks", rate: "2.2–11.5 decisions / min",
+              id: "aware", name: "Latency-aware", note: "the world keeps moving while the robot thinks", rate: "2.2–11.5 decisions / min",
               robot: { think: 8, act: 2 },
               human: {
                 on: [["work", 0, 20], ["blocked", 20, 28], ["work", 28, 60]],
@@ -377,7 +377,7 @@ window.CONTENT = {
               notes: { on: [20, "the arm stops in the way; the answer waits for the next decision"], off: [20, "the arm stops in the way until the next decision"] },
             },
           ],
-          ignored: { title: "Requests to move that the robot ignores", rows: [["latency off", "0–16%"], ["latency on", "13–41%"]] },
+          ignored: { title: "Requests to move that the robot ignores", rows: [["latency-free", "0–16%"], ["latency-aware", "13–41%"]] },
           silent: "No messages: the robot can only watch what the human does.",
         },
       },
@@ -385,7 +385,7 @@ window.CONTENT = {
         kind: "real", role: "Real world", title: "Real participants, same setup",
         body: "We also run every task with the real robot and a real person in place of the simulated human. The robot, prompt and scoring are unchanged, so the two sets of scores can be compared.",
         /* 12-01 (user): short facts like the Partner and Protocol cards (arXiv paper Sec. 5.4: 40 trials, S < 0 in all 40, B > 1 in 35). */
-        facts: [["Robot", "Bimanual YAM, same prompt and scoring"], ["Partner", "A real participant replaces the simulated human"], ["Mode", "Latency on only: a person cannot be paused"], ["Trials", "40 across the five tasks"], ["Result", "<b>40 / 40</b> slower than the participant alone"]],
+        facts: [["Robot", "Bimanual YAM, same prompt and scoring"], ["Partner", "A real participant replaces the simulated human"], ["Mode", "Latency-aware only: a person cannot be paused, so latency-free is not possible"], ["Trials", "40 across the five tasks"], ["Result", "<b>40 / 40</b> slower than the participant alone"]],
         pair: [["media/figure1/task-canape-sim.webp", "Simulation"], ["media/figure1/task-canape-real.webp", "Real world"]],
         alt: "The Canapé table in simulation and in the real world",
         /* The five tasks one after another, simulation beside the real kitchen (partner.js REALROW). Cleanup's real
@@ -424,10 +424,10 @@ window.CONTENT = {
     /* Playback speeds for a clip that sets none. */
     speeds: [[0.5, "0.5×"], [1, "1×"], [2, "2×"]],
     switches: {
-      lat: { label: "Latency", options: [["free", "Off"], ["aware", "On"]] },
+      lat: { label: "Latency", options: [["free", "Latency-free"], ["aware", "Latency-aware"]] }, // 12-02 (user): was Off / On
       comm: { label: "Comm.", options: [["on", "On"], ["off", "Off"]] },
     },
-    modeNames: { free: "latency off", aware: "latency on", on: "comm. on", off: "comm. off" },
+    modeNames: { free: "latency-free", aware: "latency-aware", on: "comm. on", off: "comm. off" },
     /* The robot model of each rollout (its `robot`), shown on the video. */
     models: { Argon: "Gemini 4 Argon", Astra: "GPT-6 Astra", Fable: "Claude Fable 5.2", Opus: "Claude Opus 5.5" },
     pending: "Human–robot rollout coming soon",
