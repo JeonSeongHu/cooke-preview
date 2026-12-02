@@ -135,8 +135,8 @@
     const offRow = ({ m }) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`;
     // 12-02 (user): the references sit among the models where their value puts them, drawn apart and without a rank.
     const refRow = ({ ref, v }) => `<tr class="lb-ref lb-inplace"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${ref === "h" ? L.refs.h : L.refs.hh}</b></th><td class="lb-type"><span class="lb-reftag">${L.refs.tag}</span></td>
-      ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}">${v[k] == null ? "–" : k === "S" || k === "P" ? `<span>${fmt(k, v[k])}</span>` : fmt(k, v[k])}</td>`).join("")}
-      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${fmt(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
+      ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}"${k === "C" ? ` title="${L.refs.byDef}"` : ""}>${v[k] == null ? "–" : k === "S" || k === "P" ? `<span>${fmt(k, v[k])}</span>` : fmt(k, v[k])}</td>`).join("")}
+      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}"${key === "C" ? ` title="${L.refs.byDef}"` : ""}>${fmt(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
     const body = rows.map((r) => (r.kind === "model" ? modelRow(r) : r.kind === "ref" ? refRow(r) : offRow(r))).join("");
     // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-p"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;

@@ -41,11 +41,11 @@
     return key in IDX ? cell[IDX[key]] : null;
   };
 
-  // Reference rows: P and S by definition (H: P = 0, S = 0; H-H: P = 100, S = 1); B and W as the page has shown them
-  // (H: B = 100%, W = 0; H-H: B = the measured median, W = 0). C is not shown for them, so a C order puts them last.
+  // Reference rows: P, S and C by definition (H: P = 0, S = 0, C = 0%; H-H: P = 100, S = 1, C = 50%, the share P assumes),
+  // B and W as the page has shown them (H: B = 100%, W = 0; H-H: B = the measured median, W = 0). Same values per task.
   const refValues = (which, hhB, task) => (which === "h"
-    ? { P: 0, S: 0, B: 1, W: 0 }
-    : { P: 100, S: 1, B: hhB ? hhB[task || "all"] : null, W: 0 });
+    ? { P: 0, S: 0, B: 1, W: 0, C: 0 }
+    : { P: 100, S: 1, B: hhB ? hhB[task || "all"] : null, W: 0, C: 0.5 });
 
   // Better-first comparison of two rows ({ v: { P, S, B, W, C } }): the metric in its good direction, then S (higher
   // first); a missing value goes last.
