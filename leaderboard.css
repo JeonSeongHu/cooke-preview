@@ -471,3 +471,11 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .lb-pt[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 .lb-pt:hover { color: var(--fg); }
 @media (max-width: 640px) { .lb-bar2 .seg button, .lb-pt { padding: .625rem .875rem; font-size: .9375rem; } .lb-comm > span { font-size: .9375rem; } }
+/* 12-02 (user): the controls form one group on the left, so they read as settings for both tables. */
+.lb-bar.lb-bar2 { justify-content: flex-start; gap: .75rem 1.25rem; }
+/* 12-02 (user): rows not evaluated in the chosen mode are grey like the C = 0 rows. */
+.lb-table tbody tr.lb-off { background: #f2f3f5; }
+.lb-table tbody tr.lb-off td, .lb-table tbody tr.lb-off .lb-model b, .lb-table tbody tr.lb-off .lb-model-meta { color: rgb(59 65 73 / 76%); }
+/* 12-02 (user): less space between the date and the chef figure (the illustration has its own white margin on top). */
+.lb-hero { padding-bottom: .25rem; }
+.lb-board .lb-hatcard { margin-top: -1.25rem; }
