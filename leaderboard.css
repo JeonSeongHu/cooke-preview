@@ -413,3 +413,22 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
   mask-composite: intersect;
 }
+/* 12-02 (user): the S axis under the chef. Only the illustration fades (an SVG mask), not the axis and the models. */
+.lb-hatcard #lb-hat { -webkit-mask-image: none; mask-image: none; }
+.hat-tick, .hat-axisname, .hat-base, .hat-score, .hat-name { text-anchor: middle; }
+.hat-tick { fill: #4f3127; fill-opacity: .7; font-weight: 500; }
+.hat-axisname { fill: #4f3127; font-weight: 700; text-anchor: end; }
+.hat-base { font-weight: 600; }
+.hat-score { fill: #2a1d18; font-weight: 600; paint-order: stroke; stroke: #fbf8f4; stroke-width: 3px; stroke-linejoin: round; }
+/* 12-02 (user): vertical S axis: tick labels right-aligned left of the axis, baseline names at the right end, scores left-aligned. */
+.hat-tick { text-anchor: end; }
+.hat-axisname { text-anchor: start; }
+.hat-base { text-anchor: end; }
+.hat-score { text-anchor: start; }
+/* 12-02 (user): scores, like names, only on hover or keyboard focus. */
+.hat-score { opacity: 0; transition: opacity .15s; }
+.hat-m:hover .hat-score, .hat-m:focus-visible .hat-score { opacity: 1; }
+/* 12-02: the score sits in the hover label after the name. */
+.hat-name .hat-score { opacity: 1; fill: #2a1d18; font-weight: 700; stroke: none; }
+.hat-axisname { text-anchor: start !important; }
+.hat-axisname { text-anchor: middle !important; }

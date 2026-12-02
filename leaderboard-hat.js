@@ -4,58 +4,43 @@
  * ("use this outline, only change its colours to COOK·E style"), that illustration itself, recoloured by
  * projectpage/build/chef_recolor.py into media/leaderboard_chef.webp; 12-02 later: a new tall-toque chef the user supplied,
  * used as is (media/leaderboard_chef_v3.webp).
- * HAT.draw(host, items, opts): items = [{ id, name, type, S }]; the models sit along the bottom in rank order (S, best
- * first). Badges and text are sized in screen pixels (k = px per unit), so more models fit as small badges.
+ * 12-02 (user: "the models cannot be told apart", then "the axis goes up"): a vertical S axis on the chef, -150% at the
+ * bottom edge, 0% at the brim of the toque and 100% at its top. Human only (0%) and Human - Human (100%) are orange dashed lines across the
+ * figure, and each model sits at its S; its name and score (a bare number) show on hover or focus.
+ * HAT.draw(host, items, opts): items = [{ id, name, track, marks, S }]. Sizes are in screen pixels (k = px per unit).
  */
 window.HAT = (() => {
-  const W = 1536, H = 1024; // 12-02 (user): the chef illustration the user supplied (projectpage/leadeboard_chef_img.png), used as is
-  const BROWN = "#4f3127";
+  const W = 1536, H = 1024; // the chef illustration
+  const Y_ZERO = 466, Y_BOT = H - 40, Y_HH = 116; // 12-02 (user): 0% at the bottom of the toque, 100% at its top, -150% at the bottom edge
+  const AXIS_X = 196, LINE_X1 = W - 150;
+  const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const short = (name) => {
-    const base = /^π/.test(name) ? "π" : /^MolmoAct/.test(name) ? "M" : name.split(" ").filter((w) => /^[A-Za-z]/.test(w)).pop().slice(0, 2);
-    return base + (/ \+ Planner/.test(name) ? "+P" : / \+ GPT-6 Astra/.test(name) ? "+A" : "");
+  const pct = (v) => `${(v * 100).toFixed(1).replace("-", "−")}%`;
+  const tickText = (v) => `${Math.round(v * 100)}%`.replace("-", "−");
+  const short = (name) => name;
+
+  // 12-02 (user: "0% at the bottom of the hat, -150% at the very bottom"): the toque runs from 0% (its brim) to 100%
+  // (its top), and the body below from 0% down to -150% (the bottom edge); lower scores stay at the bottom edge.
+  const scaleFor = () => {
+    const y = (v) => (v >= 0 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, v) : Y_ZERO + (Y_BOT - Y_ZERO) * Math.min(1, -v / 1.5));
+    return { ticks: [-1.5, -1, -0.5, 0, 0.5, 1], y };
   };
-  const TONE = { "Agent": ["#fbe1da", "#9f2f1c"], "VLA": ["#dcebf7", "#24577e"], "VLA + planner": ["#d9efe3", "#1d6b49"] };
-  const RING = ["#d4a32a", "#9aa1a8", "#b8733e"];
 
-
-  // 12-02 (user: "the kitchen brigade is not pretty; use this outline, only change its colours to COOK·E style"):
-  // the user's illustration itself, recoloured (projectpage/build/chef_recolor.py: the button and the logo badges baked
-  // into it painted out; terracotta -> tomato, peach -> cream).
   const scene = () => `
-      <defs><filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter></defs>
-      <image href="media/leaderboard_chef_v3.webp?v=20261202b" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+      <defs>
+        <filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter>
+        <linearGradient id="ck-fh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="ck-fv" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="ck-mh" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fh)"/></mask>
+        <mask id="ck-mv" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fv)"/></mask>
+      </defs>
+      <g mask="url(#ck-mv)"><image mask="url(#ck-mh)" href="media/leaderboard_chef_v3.webp?v=20261202b" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/></g>
+      <g class="hat-axis"></g>
       <g class="hat-ms"></g>`;
-
-  // The models sit on the apron and shirt in rank order (best first), left to right, in as many rows as needed.
-  const layout = (items, z) => {
-    // 12-02 (user: "smaller and compact, like the RoboDojo mountain"): small circles, small names, tight gaps and rows.
-    const left = 372, right = W - 372, top = 872, rowH = 2 * z.r + 6 / z.k; // on the flat part of the apron (x 352-1170 at y 880)
-    // 12-02 (user): names show only on hover, so a row holds circles alone.
-    const gap = 6 / z.k, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r);
-    const rows = [[]]; let x = 0;
-    items.forEach((m, i) => {
-      const w = wOf(m, i);
-      if (rows[rows.length - 1].length && x + w > right - left) { rows.push([]); x = 0; }
-      rows[rows.length - 1].push([m, i, w]); x += w + gap;
-    });
-    const out = [], y0 = Math.min(top, H - z.r - 8 / z.k - (rows.length - 1) * rowH);
-    rows.forEach((row, ri) => {
-      const total = row.reduce((s, [, , w]) => s + w, 0) + gap * (row.length - 1);
-      let cx = W / 2 - total / 2;
-      row.forEach(([m, i, w]) => {
-        const r = i === 0 ? z.r0 : z.r;
-        out.push({ ...m, short: m.short || short(m.name), x: cx + r, y: y0 + ri * rowH, r, rank: i, fs: i === 0 ? z.fs0 : z.fs });
-        cx += w + gap;
-      });
-    });
-    return out;
-  };
 
   const draw = (host, items, opts = {}) => {
     host._hat = [items, opts];
     const wpx = host.clientWidth || 1200, k = wpx / W;
-    const z = { k, r: Math.max(24 / k, 30), r0: Math.max(24 / k, 30), fs: 12 / k, fs0: 12 / k, code: 6.5 / k, names: true };
     const key = k.toFixed(2), first = !host.dataset.key;
     if (host.dataset.key !== key) {
       host.innerHTML = `<svg class="hat-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">${scene()}</svg>`;
@@ -66,40 +51,66 @@ window.HAT = (() => {
         host._ro.observe(host);
       }
     }
+    const r = Math.max(22 / k, 28), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k;
+    const { ticks, y } = scaleFor();
+
+    // The axis with its ticks on the left, and the two human baselines across the figure.
+    host.querySelector(".hat-axis").innerHTML = `
+      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${Y_BOT}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      ${ticks.map((t) => `<line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+        <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(t) + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">${tickText(t)}</text>`).join("")}
+      <text class="hat-axisname" x="${AXIS_X}" y="${(Y_HH - 14 / k).toFixed(1)}" style="font-size:${(tfs * 1.15).toFixed(1)}px">S</text>
+      ${[[0, "Human only"], [1, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
+        <text class="hat-base" x="${LINE_X1}" y="${(y(v) - 7 / k).toFixed(1)}" fill="${ORANGE_TEXT}" style="font-size:${fs.toFixed(1)}px">${name}</text>`).join("")}`;
+
+    // Models: a logo circle at its S; its name and score appear on hover or focus (12-02, user). A model that would
+    // overlap a higher-scoring one moves one column to the right.
+    const colW = 2 * r + gap * 3;
+    const x0 = W / 2;
+    const done = [];
+    const placed = [...items].sort((a, b) => b.S - a.S).map((m) => {
+      const cy = y(m.S);
+      let col = 0;
+      while (done.some((o) => o.col === col && Math.abs(o.cy - cy) < 2 * r + gap)) col += 1;
+      const p = { ...m, cx: x0 + col * colW, cy, col };
+      done.push(p);
+      return p;
+    });
+
     const g = host.querySelector(".hat-ms");
-    const placed = layout([...items].sort((a, b) => b.S - a.S), z);
     const seen = new Set();
-    placed.forEach((m) => {
+    placed.forEach((m, rank) => {
       seen.add(m.id);
       let el = g.querySelector(`[data-id="${m.id}"]`);
-      const [bg, fg] = TONE[m.type] || ["#eee", BROWN];
       const ring = m.id === "fable-5.2" ? "#cca3bc" : m.track === "agents" ? "#adbed9" : "#bdaddc";
       const [main, partner] = m.marks || ["policy"];
       const logo = (name, cx, cy, s) => `<image href="media/leaderboard-marks/${name}.svg" x="${(cx - s / 2).toFixed(1)}" y="${(cy - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}"/>`;
-      const pr = m.r * 0.46, pc = m.r * 0.68;
-      const tw = m.name.length * m.fs * 0.56 + 8 / k;
-      const inner = `<title>${m.rank + 1}. ${esc(m.name)}: team efficiency S = ${(m.S * 100).toFixed(1).replace("-", "−")}%</title>
-        <g class="hat-tip"><rect x="${(-tw / 2 - 3 / k).toFixed(1)}" y="${(-m.r - 8 / k - m.fs * 1.6).toFixed(1)}" width="${(tw + 6 / k).toFixed(1)}" height="${(m.fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
-          <text class="hat-name" x="0" y="${(-m.r - 8 / k - m.fs * 0.44).toFixed(1)}" style="font-size:${m.fs.toFixed(1)}px">${esc(m.name)}</text></g>
-        <circle r="${m.r.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(2 / k).toFixed(1)}" filter="url(#ck-sh)"/>
-        ${partner ? logo(main, -m.r * 0.12, -m.r * 0.12, m.r * 1.15) : logo(main, 0, 0, m.r * 1.3)}
-        ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}`;
-      const at = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
+      const pr = r * 0.46, pc = r * 0.68;
+      const tw = (m.name.length + pct(m.S).length + 1) * fs * 0.56 + 14 / k;
+      const label = `${m.name}, S ${pct(m.S)}: watch its episodes`;
+      const inner = `<title>${rank + 1}. ${esc(m.name)}: S = ${pct(m.S)}</title>
+        <circle r="${r.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(2 / k).toFixed(1)}" filter="url(#ck-sh)"/>
+        ${partner ? logo(main, -r * 0.12, -r * 0.12, r * 1.15) : logo(main, 0, 0, r * 1.3)}
+        ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}
+        <g class="hat-tip"><rect x="${(-tw / 2).toFixed(1)}" y="${(-r - gap - fs * 1.6).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
+          <text class="hat-name" x="0" y="${(-r - gap - fs * 0.45).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(m.name)} <tspan class="hat-score">${pct(m.S)}</tspan></text></g>`;
+      const at = `translate(${m.cx.toFixed(1)}px, ${m.cy.toFixed(1)}px)`;
       if (!el) {
         el = document.createElementNS("http://www.w3.org/2000/svg", "g");
         el.setAttribute("class", "hat-m"); el.dataset.id = m.id;
-        el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-label", `${m.name}: watch its episodes`);
+        el.setAttribute("tabindex", "0"); el.setAttribute("role", "button");
         g.appendChild(el);
         el.addEventListener("pointerenter", () => g.appendChild(el)); // the hovered badge and its name go on top
         el.addEventListener("focus", () => g.appendChild(el));
         if (first) {
-          el.style.transform = `translate(${m.x.toFixed(1)}px, ${H + 60}px)`; el.style.opacity = "0";
+          el.style.transform = `translate(${m.cx.toFixed(1)}px, ${H + 60}px)`; el.style.opacity = "0";
           requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = at; el.style.opacity = "1"; }));
         } else { el.style.transform = at; }
       } else { el.style.transform = at; el.style.opacity = "1"; }
+      el.setAttribute("aria-label", label);
       el.innerHTML = inner;
     });
-    g.querySelectorAll(".hat-m").forEach((el) => { if (!seen.has(el.dataset.id)) el.style.opacity = "0"; });
+    g.querySelectorAll(".hat-m").forEach((el) => { const on = seen.has(el.dataset.id); el.style.pointerEvents = on ? "" : "none"; if (!on) el.style.opacity = "0"; });
   };
   return { draw, short };
 })();
