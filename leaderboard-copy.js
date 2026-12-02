@@ -44,7 +44,7 @@ window.BOARD_COPY = {
   pendingTask: "pending",
   notes: [
     "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0% and B < 100%), as in the paper's Fig. 5.",
-    "One table ranks by S, the other by C (ties in C are ordered by S); “+ Per task” adds a column per task with that table's metric. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
+    "One table ranks by S, the other by C (ties in C are ordered by S); “Per task” adds a column per task with that table's metric. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
     "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public.",
   ],
 

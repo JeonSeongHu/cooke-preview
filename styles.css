@@ -1594,3 +1594,5 @@ body { font-variant-numeric: tabular-nums; }
 /* 12-02 (user): no small red numbers (section numbers, sidebar numbers, step numbers) and no red kicker labels above titles. */
 .sec-no, .nav ul a b, .pt-no, .cb-role { display: none !important; }
 .pt-step { grid-template-columns: 1fr; }
+/* 12-02 (user): segmented controls as rounded rectangles, like the rest. */
+.seg { border-radius: .625rem; }

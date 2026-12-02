@@ -65,12 +65,10 @@
 
       <section class="lb-board" id="board"><div class="lb-wrap">
         <figure class="lb-hatcard"><div id="lb-hat"></div></figure>
-        <div class="lb-bar">
-          <div class="lb-tabs" role="tablist">${L.tracks.map(([k, l], i) => `<button type="button" role="tab" data-v="${k}" aria-selected="${i === 0}">${l}<span>${counts[k]}</span></button>`).join("")}</div>
-          <div class="lb-ctl">
-            <label><span>${L.modeLabel}</span>${seg("lb-mode", L.modeLabel, Object.entries(L.modeNames), L.defaultMode)}</label>
-            <label><span>${L.showLabel}</span><span class="lb-toggles"><button type="button" class="lb-bw" id="lb-tasks" aria-pressed="false">${L.showTasks}</button><button type="button" class="lb-bw" id="lb-bwbtn" aria-pressed="false">${L.showBW}</button></span></label>
-          </div>
+        <div class="lb-bar lb-bar2">
+          ${seg("lb-lat", "Latency", [["avg", "Average"], ["free", "Latency-free"], ["aware", "Latency-aware"]], "avg")}
+          <div class="lb-comm"><span id="lb-comm-label">Communication</span><div class="seg" id="lb-comm" role="group" aria-labelledby="lb-comm-label"><button type="button" data-v="off" aria-pressed="true" disabled>Off</button><button type="button" data-v="on" aria-pressed="false" disabled>On</button></div></div>
+          <button type="button" class="lb-pt" id="lb-tasks" aria-pressed="false">Per task</button>
         </div>
         <div class="lb-split" id="lb-split">${L.ranks.map(([k, l]) => `<div class="lb-half"><h3 class="lb-rankhead">${l} <small>${L.heads[k][1]}</small></h3>
           <div class="lb-card"><div class="lb-scroll"><table class="lb-table" data-rank="${k}"></table></div></div></div>`).join("")}</div>
@@ -185,22 +183,21 @@
   const toggle = (id, get, set, on, off) => $(id).addEventListener("click", (e) => {
     set(!get()); e.currentTarget.setAttribute("aria-pressed", String(get())); e.currentTarget.textContent = get() ? on : off; draw();
   });
-  toggle("#lb-tasks", () => showTasks, (v) => { showTasks = v; }, L.hideTasks, L.showTasks);
-  toggle("#lb-bwbtn", () => showBW, (v) => { showBW = v; }, L.hideBW, L.showBW);
+  toggle("#lb-tasks", () => showTasks, (v) => { showTasks = v; }, "Per task", "Per task");
   const segment = (el, onChange) => el.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     $$("button", el).forEach((x) => x.setAttribute("aria-pressed", x === b));
     onChange(b.dataset.v);
   });
-  segment($("#lb-mode"), (v) => { mode = v; draw(); });
-  // 11-30 (user): no "Task columns" switch; the per-task columns always show S.
-  $(".lb-tabs").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    $$(".lb-tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-    track = b.dataset.v;
+  // The mode is the latency choice plus the communication switch; "Average" is the mean of the four modes.
+  let lat = "avg", comm = "off";
+  const setMode = () => {
+    mode = lat === "avg" ? "avg" : `${lat}-${comm}`;
+    $$("#lb-comm button").forEach((b) => { b.disabled = lat === "avg"; });
     draw();
-  });
+  };
+  segment($("#lb-lat"), (v) => { lat = v; setMode(); });
+  segment($("#lb-comm"), (v) => { comm = v; setMode(); });
   draw();
 })();

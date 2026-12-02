@@ -460,3 +460,14 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 /* 12-02 (user): a lighter yellow inside the human-baseline box. */
 .lb-table .lb-refs { border-color: #d8bd7e; }
 .lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th, .lb-table .lb-refs .is-rank { background: #fff1c7; }
+
+/* 12-02 (user): one row of large, few controls right above the tables. */
+.lb-bar.lb-bar2 { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .875rem 1.75rem; margin-top: 1.5rem; padding: 0; border: 0; }
+.lb-bar2 .seg { padding: .25rem; border-radius: .625rem; }
+.lb-bar2 .seg button { flex: none; padding: .75rem 1.25rem; border-radius: .4375rem; font: 500 1.0625rem/1 var(--body); }
+.lb-comm { display: inline-flex; align-items: center; gap: .75rem; }
+.lb-comm > span { font: 500 1.0625rem/1 var(--body); color: var(--muted); }
+.lb-pt { padding: .8125rem 1.25rem; border: 1px solid var(--line); border-radius: .625rem; font: 500 1.0625rem/1 var(--body); color: var(--muted); transition: background .2s, color .2s; }
+.lb-pt[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.lb-pt:hover { color: var(--fg); }
+@media (max-width: 640px) { .lb-bar2 .seg button, .lb-pt { padding: .625rem .875rem; font-size: .9375rem; } .lb-comm > span { font-size: .9375rem; } }
