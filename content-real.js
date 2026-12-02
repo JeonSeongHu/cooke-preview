@@ -427,15 +427,6 @@ window.CONTENT_REAL = {
     "cap": "Told to pull one skewer from the glass holder, the VLA grabs the holder itself and tips it over, spilling the skewers across the plates; the robot then switches to the other skewer type."
    },
    {
-    "task": "Cleanup",
-    "type": "manip",
-    "robot": "opus",
-    "speed": 8,
-    "src": "media/realworld/fail_cleanup-manip-1.mp4",
-    "poster": "media/realworld/fail_cleanup-manip-1.jpg",
-    "cap": "The bread slice drops beside the bin instead of into it; reaching for it again, the arm knocks the bin over, and the participant has to stand it back up."
-   },
-   {
     "task": "Sandwich",
     "type": "planning",
     "robot": "astra",
@@ -474,11 +465,11 @@ window.CONTENT_REAL = {
    {
     "task": "Cleanup",
     "type": "latency",
-    "robot": "argon",
+    "robot": "astra",
     "speed": 8,
-    "src": "media/realworld/fail_cleanup-latency-1.mp4",
-    "poster": "media/realworld/fail_cleanup-latency-1.jpg",
-    "cap": "The participant asks twice for the right hand to back off, but the arm stays parked over the bin with a napkin for more than a minute before the robot drops the napkin and says it is pulling back."
+    "src": "media/realworld/fail_cleanup-v13-latency-1.mp4",
+    "poster": "media/realworld/fail_cleanup-v13-latency-1.jpg",
+    "cap": "The robot's first decision comes 17 s into the task; by the time it asks the participant to collect the crumbs, the participant is already sweeping them."
    }
   ]
  }
