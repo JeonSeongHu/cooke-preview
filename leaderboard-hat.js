@@ -28,15 +28,16 @@ window.HAT = (() => {
 
   // The models sit on the apron and shirt in rank order (best first), left to right, in as many rows as needed.
   const layout = (items, z) => {
-    const left = 260, right = W - 260, top = 1040, rowH = Math.max(2 * z.r + 16, 58);
-    const gap = z.r * 0.9, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r) + (z.names ? m.name.length * z.fs * 0.56 + 8 / z.k + 14 : 0);
+    // 12-02 (user: "smaller and compact, like the RoboDojo mountain"): small circles, small names, tight gaps and rows.
+    const left = 240, right = W - 240, top = 1075, rowH = 2 * z.r + 6 / z.k;
+    const gap = 6 / z.k, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r) + (z.names ? m.name.length * (i === 0 ? z.fs0 : z.fs) * 0.56 + 12 / z.k : 0);
     const rows = [[]]; let x = 0;
     items.forEach((m, i) => {
       const w = wOf(m, i);
       if (rows[rows.length - 1].length && x + w > right - left) { rows.push([]); x = 0; }
       rows[rows.length - 1].push([m, i, w]); x += w + gap;
     });
-    const out = [], y0 = Math.min(top, H - z.r - 14 - (rows.length - 1) * rowH);
+    const out = [], y0 = Math.min(top, H - z.r - 8 / z.k - (rows.length - 1) * rowH);
     rows.forEach((row, ri) => {
       const total = row.reduce((s, [, , w]) => s + w, 0) + gap * (row.length - 1);
       let cx = W / 2 - total / 2;
@@ -52,7 +53,7 @@ window.HAT = (() => {
   const draw = (host, items, opts = {}) => {
     host._hat = [items, opts];
     const wpx = host.clientWidth || 1200, k = wpx / W;
-    const z = { k, r: Math.max(12 / k, 20), r0: Math.max(15 / k, 26), fs: 12 / k, fs0: 13 / k, code: 9 / k, names: k >= 0.45 };
+    const z = { k, r: Math.max(8.5 / k, 14), r0: Math.max(10.5 / k, 18), fs: 10 / k, fs0: 11 / k, code: 6.5 / k, names: k >= 0.45 };
     const key = k.toFixed(2), first = !host.dataset.key;
     if (host.dataset.key !== key) {
       host.innerHTML = `<svg class="hat-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">${scene()}</svg>`;
@@ -73,8 +74,8 @@ window.HAT = (() => {
       const ring = RING[m.rank];
       const tw = m.name.length * m.fs * 0.56 + 8 / k;
       const inner = `<title>${m.rank + 1}. ${esc(m.name)}: team efficiency S = ${(m.S * 100).toFixed(1).replace("-", "−")}%</title>
-        ${z.names ? `<rect x="${(m.r - 2).toFixed(1)}" y="${(-m.fs * 0.85).toFixed(1)}" width="${(tw + 16 / k).toFixed(1)}" height="${(m.fs * 1.7).toFixed(1)}" rx="${(5 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}" filter="url(#ck-sh)"/>
-          <text class="hat-name${m.rank === 0 ? " is-top" : ""}" x="${(m.r + 8 / k).toFixed(1)}" y="${(m.fs * 0.36).toFixed(1)}" style="font-size:${m.fs.toFixed(1)}px">${esc(m.name)}</text>` : ""}
+        ${z.names ? `<rect x="${(m.r - 2 / k).toFixed(1)}" y="${(-m.fs * 0.8).toFixed(1)}" width="${(tw + 6 / k).toFixed(1)}" height="${(m.fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}" filter="url(#ck-sh)"/>
+          <text class="hat-name${m.rank === 0 ? " is-top" : ""}" x="${(m.r + 4 / k).toFixed(1)}" y="${(m.fs * 0.36).toFixed(1)}" style="font-size:${m.fs.toFixed(1)}px">${esc(m.name)}</text>` : ""}
         <circle r="${m.r.toFixed(1)}" fill="${bg}" stroke="${ring || "#fff"}" stroke-width="${((ring ? 2.6 : 2) / k).toFixed(1)}" filter="url(#ck-sh)"/>
         <text class="hat-code" y="${(z.code * 0.36).toFixed(1)}" fill="${fg}" style="font-size:${(m.short.length > 2 ? z.code * 0.85 : z.code).toFixed(1)}px">${esc(m.short)}</text>`;
       const at = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
