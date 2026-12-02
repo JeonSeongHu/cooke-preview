@@ -348,3 +348,23 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .ep-medtag { position: absolute; left: .375rem; bottom: .375rem; padding: .125rem .375rem; border-radius: .25rem; background: #d4a32a; font: 600 .625rem/1.2 var(--mono); color: #1b1817; }
 .ep-card.is-med .ep-vid { box-shadow: 0 0 0 2px #d4a32a; }
 @media (max-width: 760px) { .ep-five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 12-02 (user): one table instead of the S and C tables, ranked by the partner score P by default; a click on a metric
+ * head re-ranks it. The two references sit among the models where their value puts them, drawn apart and unranked. */
+.lb-split.lb-merged { grid-template-columns: minmax(0, 1fr); }
+.lb-merged:not(.has-tasks) .lb-half { max-width: 68rem; }
+.lb-refnote { margin-top: .25rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+.lb-table .c-p { width: 5.5rem; }
+.lb-split:not(.has-tasks) .lb-table .c-p { width: auto; }
+.lb-table thead .lb-sortbtn { display: inline-block; padding: .1875rem .3125rem; border-radius: .375rem; text-align: center; cursor: pointer; }
+.lb-table thead .lb-sortbtn:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.lb-table thead .lb-sortbtn:focus-visible { outline: 2px solid var(--tomato); outline-offset: 1px; }
+.lb-table thead th.is-rank .lb-sortbtn { box-shadow: inset 0 -2px 0 var(--tomato); border-radius: .375rem .375rem 0 0; }
+.lb-table td.lb-num.lb-p0 { white-space: normal; color: var(--muted); font-weight: 400; }
+.lb-table td.lb-p0 span { font: 400 .6875rem/1.2 var(--mono); }
+.lb-table tbody tr.lb-inplace { background: color-mix(in srgb, var(--f-cool) 7%, transparent); }
+.lb-table tbody tr.lb-inplace > * { border-top: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent); border-bottom: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent); }
+.lb-inplace .lb-model b { font-style: italic; }
+.lb-reftag { display: inline-block; padding: .1875rem .375rem; border: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); border-radius: .375rem; font: 500 .625rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* Narrow screens: the table keeps its columns and scrolls sideways inside its card. */
+@media (max-width: 860px) { .lb-merged .lb-table { min-width: 42rem; } }
