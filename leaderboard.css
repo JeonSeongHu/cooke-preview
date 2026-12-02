@@ -479,3 +479,14 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 /* 12-02 (user): less space between the date and the chef figure (the illustration has its own white margin on top). */
 .lb-hero { padding-bottom: .25rem; }
 .lb-board .lb-hatcard { margin-top: -1.25rem; }
+/* 12-02 (user): a calmer table. No column lines and no tinted ranked column; one hairline weight for the rows and
+   under the head (the black 1.5px rule is gone). */
+.lb-table :is(th, td).lb-g, .lb-table tbody td:nth-child(7), .lb-gap-l { border-left: 0 !important; }
+.lb-table thead tr:last-child th { border-bottom: 1px solid var(--line); }
+.lb-table thead th.is-rank { background: transparent; }
+.lb-table thead th.is-rank .lb-h { color: var(--fg); }
+.lb-refs tr:last-child td, .lb-refs tr:last-child th { border-bottom: 0; }
+/* 12-02 (user): the human-baseline box in a soft orange, from the chef's apron, instead of yellow. */
+.lb-table .lb-refs { border-color: #efa877; }
+.lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th, .lb-table .lb-refs .is-rank { background: #fde9da; }
+.lb-refgap td { color: #8a4317; }
