@@ -384,3 +384,5 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
   padding: .125rem .375rem; border: 1px solid #dfe2e8; border-radius: .3rem; background: #fff; color: #475063;
   font: 600 .75rem/1.25 var(--body); letter-spacing: 0; white-space: nowrap;
 }
+.lb-table .lb-model .lb-brand { display: inline-grid; place-items: center; margin: 0; }
+.lb-table .lb-model .lb-brand img { display: block; }
