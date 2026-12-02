@@ -69,7 +69,7 @@ window.MODES = (() => {
 
   const markup = (A) => `<div class="md" data-comm="on" style="--p:100%;--f:1">
     <div class="md-top">
-      <p class="md-clock">${A.clock} <b>1:00</b><span>/ 1:00 · ${A.illustration}</span></p>
+      <p class="md-clock">${A.clock} <b>1:00</b><span>/ 1:00, ${A.illustration}</span></p>
       <div class="seg is-sm md-comm" role="group" aria-label="${A.comm.label}"><span class="seg-label" aria-hidden="true">${A.comm.label}</span>${A.comm.options.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
     </div>
     ${A.strips.map((S) => strip(S, A)).join("")}

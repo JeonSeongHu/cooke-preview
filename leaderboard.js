@@ -59,16 +59,10 @@
     </div></header>
     <main>
       <section class="lb-hero"><div class="lb-wrap">
-        <p class="lb-kicker">COOK·E</p>
         <h1>Leaderboard</h1>
         <p class="lb-sub">${L.sub}</p>
-        <dl class="lb-stats">
-          <div><dt>${L.stats.tasks}</dt><dd>${D.tasks.length}</dd></div>
-          <div><dt>${L.stats.models}</dt><dd>${ready.length}</dd></div>
-          <div><dt>${L.stats.modes}</dt><dd>${D.modes.filter((k) => k !== "avg").length}</dd></div>
-          <div><dt>${L.stats.runs}</dt><dd>${D.runs}</dd></div>
-        </dl>
-        <div class="lb-actions">${L.buttons.map((b) => `<a class="lb-btn${b.primary ? " is-primary" : ""}" href="${b.href}">${b.label}</a>`).join("")}<span class="lb-updated">${L.updated} ${D.updated}</span></div>
+        <p class="lb-meta">${ready.length} models, ${D.tasks.length} tasks, ${D.modes.filter((k) => k !== "avg").length} evaluation modes, ${D.runs} scored runs. ${L.updated} ${D.updated}.</p>
+        <div class="lb-actions">${L.buttons.filter((b) => b.primary).map((b) => `<a class="lb-btn is-primary" href="${b.href}">${b.label}</a>`).join("")}</div>
       </div></section>
 
       <section class="lb-board" id="board"><div class="lb-wrap">
@@ -79,7 +73,7 @@
             <label><span>${L.showLabel}</span><span class="lb-toggles"><button type="button" class="lb-bw" id="lb-tasks" aria-pressed="false">${L.showTasks}</button><button type="button" class="lb-bw" id="lb-bwbtn" aria-pressed="false">${L.showBW}</button></span></label>
           </div>
         </div>
-        <figure class="lb-hatcard"><figcaption class="lb-hathead"><div><h2>${L.hat.title}</h2><p id="lb-hatsub"></p></div><span class="lb-hatdate">${D.updated}</span></figcaption><div id="lb-hat"></div></figure>
+        <figure class="lb-hatcard"><div id="lb-hat"></div></figure>
         <div class="lb-split" id="lb-split">${L.ranks.map(([k, l]) => `<div class="lb-half"><h3 class="lb-rankhead">${l} <small>${L.heads[k][1]}</small></h3>
           <div class="lb-card"><div class="lb-scroll"><table class="lb-table" data-rank="${k}"></table></div></div></div>`).join("")}</div>
         <ul class="lb-notes">${L.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
@@ -131,13 +125,16 @@
     });
     const H = L.heads;
     const tcount = TASKS.length;
-    const model = (m, i) => `<td class="lb-rank">${i == null ? "" : i + 1}</td>
-      <th scope="row" class="lb-model"><div class="lb-model-in">${brand(m)}<div class="lb-model-copy"><b>${m.name}</b><span class="lb-model-meta">${m.org.replace(/\s*\u00b7\s*/g, " / ")}${m.open ? " · Open weights" : ""}</span></div></div></th>
+    const model = (m, i) => `<td class="lb-rank">${i == null ? "–" : i + 1}</td>
+      <th scope="row" class="lb-model"><div class="lb-model-in">${brand(m)}<div class="lb-model-copy"><b>${m.name}</b><span class="lb-model-meta">${m.org.replace(/\s*\u00b7\s*/g, " / ")}${m.open ? ", Open weights" : ""}</span></div></div></th>
       <td class="lb-type"><span class="lb-badge ${typeClass(m.type)}">${m.type}</span></td>`;
-    const body = has.map((m, i) => {
+    // 12-02 (user): a model with robot contribution C = 0.0% is not ranked: it moves to the bottom, grey and without a rank.
+    const ranked = has.filter((m) => !zeroC(m)), zero = has.filter(zeroC);
+    const body = [...ranked, ...zero].map((m, n) => {
+      const i = n < ranked.length ? n : null;
       const c = m.modes[mode];
       const all = c.all;
-      return `<tr data-id="${m.id}" title="Watch ${m.name}'s episodes"${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
+      return `<tr data-id="${m.id}" title="Watch ${m.name}'s episodes"${i == null ? ' class="lb-zero"' : i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
         ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === metric ? " lb-s is-rank" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${fmt("S", v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
         ${TASKS.map((t) => { const v = c.tasks[t.id]; const g = t === TASKS[0] ? " lb-g" : ""; return v ? `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`; }).join("")}
       </tr>`;
@@ -152,7 +149,7 @@
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks}, ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
           ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `<span class="lb-hname">${H[k][2]}</span>${H[k][0]} <small>${H[k][1]}</small>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
@@ -167,11 +164,11 @@
       <tbody>${body}${muted}</tbody>`;
   };
   // 12-02 (user): the chef's hat (leaderboard-hat.js) follows the track tabs and the mode switch.
+  const zeroC = (m) => Math.round((m.modes[mode]?.all?.[IDX.C] ?? 0) * 1000) === 0;
   const drawHat = () => {
     if (!window.HAT) return;
-    const items = D.models.filter((m) => (track === "all" || m.track === track) && !m.pending && m.modes[mode]?.all)
-      .map((m) => ({ id: m.id, name: m.name, type: m.type, S: m.modes[mode].all[IDX.S] }));
-    $("#lb-hatsub").textContent = L.hat.sub(items.length, L.modeNames[mode]);
+    const items = D.models.filter((m) => (track === "all" || m.track === track) && !m.pending && m.modes[mode]?.all && !zeroC(m))
+      .map((m) => ({ id: m.id, name: m.name, type: m.type, track: m.track, marks: MARKS[m.id] || ["policy"], S: m.modes[mode].all[IDX.S] }));
     HAT.draw($("#lb-hat"), items, { label: L.hat.alt });
   };
   // 12-02 (user, after RoboDojo): a click on a model (a table row or a badge on the chef) opens its episodes.

@@ -58,7 +58,7 @@ window.TEASER = (() => {
     } else {
       s += rect("md-act is-human", 0, 1.0, yH - 8, 16);
     }
-    think.forEach(([a, b]) => { s += rect("md-think", a, b, yR - 8, 16) + `<text class="md-dots" x="${(X(a) + X(b)) / 2 - 1}" y="${yR + 4}" text-anchor="middle">···</text>`; });
+    think.forEach(([a, b]) => { s += rect("md-think", a, b, yR - 8, 16) + `<text class="md-dots" x="${(X(a) + X(b)) / 2 - 1}" y="${yR + 4}" text-anchor="middle">…</text>`; });
     s += rect("md-act is-robot", 0.22, 0.5, yR - 8, 16) + rect("md-act is-robot", 0.72, 1.0, yR - 8, 16);
     if (comm === "on") {
       [[0.22, "r"], [0.32, "h"], [0.72, "r"], [0.82, "h"]].forEach(([t, who]) => {
@@ -233,8 +233,8 @@ window.TEASER = (() => {
         press(tiles, tiles[i]);
         realBtn.setAttribute("aria-pressed", real);
         grid.classList.toggle("is-real", real);
-        note.innerHTML = `<p><b>${t.name}</b> · ${t.challenge}</p>
-          <p class="f1-meta">${t.subtasks} subtasks · ${F.a.solo} ${t.solo}${real ? ` · ${F.a.realNote}` : ""}</p><p>${t.line}</p>`;
+        note.innerHTML = `<p><b>${t.name}</b>, ${t.challenge}</p>
+          <p class="f1-meta">${t.subtasks} subtasks, ${F.a.solo} ${t.solo}${real ? `, ${F.a.realNote}` : ""}</p><p>${t.line}</p>`;
       };
       tiles.forEach((b, k) => b.addEventListener("click", () => { i = k; show(); }));
       realBtn.addEventListener("click", () => setReal(!state.real));
@@ -297,7 +297,7 @@ window.TEASER = (() => {
         const c = M.cols.find((x) => x.id === b.dataset.lat);
         const r = M.rows.find((x) => x.id === b.dataset.comm);
         press(cells, b);
-        note.innerHTML = `<b>${c.name} · ${r.name.toLowerCase()}.</b> ${c.body} ${r.body}`;
+        note.innerHTML = `<b>${c.name}, ${r.name.toLowerCase()}.</b> ${c.body} ${r.body}`;
       };
       // One playhead sweep (6 s, styles.css) per mode.
       const pin = auto(P, 6000, () => { k = (k + 1) % cells.length; show(); });
@@ -350,7 +350,7 @@ window.TEASER = (() => {
           ["off", "on"].forEach((c) => {
             const el = $(`[data-c="${c}"]`, g);
             const [S, B] = pts[c];
-            const label = `${a.name} · ${latName} · ${R.labels[c]}: S = ${num(S)}, B = ${num(B)}`;
+            const label = `${a.name}, ${latName}, ${R.labels[c]}: S = ${num(S)}, B = ${num(B)}`;
             el.setAttribute("aria-label", label);
             el.dataset.tip = label;
             if (go) gsap.to(el, { x: X(B), y: Y(S), duration: 0.6, ease: "power2.inOut" });
@@ -359,7 +359,7 @@ window.TEASER = (() => {
           });
         });
         claim.innerHTML = E.claim[lat];
-        sub.textContent = `${E.sub} · ${latName.toLowerCase()}`;
+        sub.textContent = `${E.sub}, ${latName.toLowerCase()}`;
         svg.setAttribute("aria-label", `${E.title}: task efficiency S against human burden B per agent, ${E.sub}, ${latName.toLowerCase()}.`);
       };
 
@@ -459,7 +459,7 @@ window.TEASER = (() => {
       const c = M.cols.find((x) => x.id === b.dataset.lat);
       const r = M.rows.find((x) => x.id === b.dataset.comm);
       cells.forEach((x) => x.setAttribute("aria-pressed", x === b));
-      note.innerHTML = `<b>${c.name} · ${r.name.toLowerCase()}.</b> ${c.body} ${r.body}`;
+      note.innerHTML = `<b>${c.name}, ${r.name.toLowerCase()}.</b> ${c.body} ${r.body}`;
     };
     const sync = () => {
       clearInterval(t);

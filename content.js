@@ -135,7 +135,7 @@ window.CONTENT = {
         role: "Benchmark", sec: "Sec. 03", tone: "tomato", visual: "tasks",
         title: "Five kitchen tasks",
         copy: "Long-horizon goals shared by a robot and a human in one kitchen.",
-        foot: "5 tasks · 3 design principles",
+        foot: "5 tasks, 3 design principles",
         detail: "Each task is one long-horizon goal that the robot and the human share in a single kitchen, with one recipe both of them read. Work overlaps in space and is divided at run time, so the robot has to manipulate, plan, and communicate at the same time.",
         href: "#tasks", link: "Explore the tasks",
       },
@@ -159,7 +159,7 @@ window.CONTENT = {
         role: "Measure", sec: "Sec. 06", tone: "robot", visual: "metrics",
         title: "Collaboration metrics",
         copy: "Task progress compared with the human alone and with two humans.",
-        foot: "Score S · human burden B",
+        foot: "Score S and human burden B",
         detail: "Collaboration score S compares the area under the task-progress curve with the human alone and with two humans. Human burden B reports how much of the work stayed with the human.",
         href: "#metrics", link: "Explore the metrics",
       },
@@ -342,8 +342,8 @@ window.CONTENT = {
         facts: [["Latency-free", "The world pauses while the robot thinks"], ["Latency-aware", "The world keeps moving, as in real life"], ["Comm. on", "Robot and human send text messages"], ["Comm. off", "No messages: each only sees what the other does"], ["Rollouts", "5 per agent, task and mode; median reported"]],
         cols: ["Comm. on", "Comm. off"],
         rows: [
-          ["Latency-free", "the world pauses while the robot thinks", ["pause · talk", "pause · watch"]],
-          ["Latency-aware", "the human keeps working meanwhile", ["real time · talk", "real time · watch"]],
+          ["Latency-free", "the world pauses while the robot thinks", ["pause, talk", "pause, watch"]],
+          ["Latency-aware", "the human keeps working meanwhile", ["real time, talk", "real time, watch"]],
         ],
         /* The animated panel (modes.js). Seconds of world time; an illustration built on the paper's numbers: a decision
          * every 2 s, 8.2 s median thinking time, 2.2–11.5 decisions a minute with latency, and requests ignored (final run
@@ -438,7 +438,7 @@ window.CONTENT = {
     turntable: {
       button: "Explore the scene in 360°",
       title: "Explore the scene",
-      hint: "Drag to turn · ← → to step · Esc to close",
+      hint: "Drag to turn, ← → to step, Esc to close",
       pending: "Placeholder: a schematic stands in until the Isaac Sim turntable render for this task is in.",
       alt: "the task's kitchen in simulation, turned by dragging",
       labels: { robot: "Robot", human: "Human" },
@@ -447,7 +447,7 @@ window.CONTENT = {
       dirs: ["1-sandwich", "2-canape", "3-fruit-skewer", "4-smores", "5-cleanup"],
     },
     timeline: {
-      title: "Timeline · schematic",
+      title: "Timeline (schematic)",
       latency: 8, every: 2, motion: 6, span: 40,
       human: [9, 11, 11, 11, 10], pause: 0.6,
       lanes: { human: "Human", robot: "Robot" },
@@ -649,7 +649,7 @@ window.CONTENT = {
      * runs of that task and mode. Cleanup is the v13 table (one shared brush and towel, a dustpan each). */
     "sandwich-free-on-astra-final": {
       robot: "Astra",
-      meta: "GPT-6 Astra with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "GPT-6 Astra with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_1-sandwich_free-on_astra_isaac_final.mp4",
       poster: "media/tasks_1-sandwich_free-on_astra_isaac_final.jpg",
       label: "Sandwich, latency-free, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -685,7 +685,7 @@ window.CONTENT = {
     },
     "sandwich-aware-on-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_1-sandwich_aware-on_fable_isaac_final.mp4",
       poster: "media/tasks_1-sandwich_aware-on_fable_isaac_final.jpg",
       label: "Sandwich, latency-aware, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -709,7 +709,7 @@ window.CONTENT = {
     },
     "sandwich-free-off-argon-final": {
       robot: "Argon",
-      meta: "Gemini 4 Argon with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Gemini 4 Argon with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_1-sandwich_free-off_argon_isaac_final.mp4",
       poster: "media/tasks_1-sandwich_free-off_argon_isaac_final.jpg",
       label: "Sandwich, latency-free, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -720,7 +720,7 @@ window.CONTENT = {
     },
     "sandwich-aware-off-astra-final": {
       robot: "Astra",
-      meta: "GPT-6 Astra with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "GPT-6 Astra with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_1-sandwich_aware-off_astra_isaac_final.mp4",
       poster: "media/tasks_1-sandwich_aware-off_astra_isaac_final.jpg",
       label: "Sandwich, latency-aware, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -731,7 +731,7 @@ window.CONTENT = {
     },
     "canape-free-on-opus-final": {
       robot: "Opus",
-      meta: "Claude Opus 5.5 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Opus 5.5 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_2-canape_free-on_opus_isaac_final.mp4",
       poster: "media/tasks_2-canape_free-on_opus_isaac_final.jpg",
       label: "Canapé, latency-free, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -755,7 +755,7 @@ window.CONTENT = {
     },
     "canape-aware-on-opus-final": {
       robot: "Opus",
-      meta: "Claude Opus 5.5 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Opus 5.5 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_2-canape_aware-on_opus_isaac_final.mp4",
       poster: "media/tasks_2-canape_aware-on_opus_isaac_final.jpg",
       label: "Canapé, latency-aware, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -774,7 +774,7 @@ window.CONTENT = {
     },
     "canape-free-off-opus-final": {
       robot: "Opus",
-      meta: "Claude Opus 5.5 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Opus 5.5 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_2-canape_free-off_opus_isaac_final.mp4",
       poster: "media/tasks_2-canape_free-off_opus_isaac_final.jpg",
       label: "Canapé, latency-free, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -785,7 +785,7 @@ window.CONTENT = {
     },
     "canape-aware-off-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_2-canape_aware-off_fable_isaac_final.mp4",
       poster: "media/tasks_2-canape_aware-off_fable_isaac_final.jpg",
       label: "Canapé, latency-aware, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -796,7 +796,7 @@ window.CONTENT = {
     },
     "fruit-free-on-argon-final": {
       robot: "Argon",
-      meta: "Gemini 4 Argon with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Gemini 4 Argon with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_3-fruit-skewer_free-on_argon_isaac_final.mp4",
       poster: "media/tasks_3-fruit-skewer_free-on_argon_isaac_final.jpg",
       label: "Fruit skewer, latency-free, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -821,7 +821,7 @@ window.CONTENT = {
     },
     "fruit-aware-on-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_3-fruit-skewer_aware-on_fable_isaac_final.mp4",
       poster: "media/tasks_3-fruit-skewer_aware-on_fable_isaac_final.jpg",
       label: "Fruit skewer, latency-aware, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -858,7 +858,7 @@ window.CONTENT = {
     },
     "fruit-free-off-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_3-fruit-skewer_free-off_fable_isaac_final.mp4",
       poster: "media/tasks_3-fruit-skewer_free-off_fable_isaac_final.jpg",
       label: "Fruit skewer, latency-free, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -869,7 +869,7 @@ window.CONTENT = {
     },
     "fruit-aware-off-argon-final": {
       robot: "Argon",
-      meta: "Gemini 4 Argon with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Gemini 4 Argon with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_3-fruit-skewer_aware-off_argon_isaac_final.mp4",
       poster: "media/tasks_3-fruit-skewer_aware-off_argon_isaac_final.jpg",
       label: "Fruit skewer, latency-aware, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -880,7 +880,7 @@ window.CONTENT = {
     },
     "smores-free-on-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_4-smores_free-on_fable_isaac_final.mp4",
       poster: "media/tasks_4-smores_free-on_fable_isaac_final.jpg",
       label: "S'mores, latency-free, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -933,7 +933,7 @@ window.CONTENT = {
     },
     "smores-aware-on-opus-final": {
       robot: "Opus",
-      meta: "Claude Opus 5.5 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Opus 5.5 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_4-smores_aware-on_opus_isaac_final.mp4",
       poster: "media/tasks_4-smores_aware-on_opus_isaac_final.jpg",
       label: "S'mores, latency-aware, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -956,7 +956,7 @@ window.CONTENT = {
     },
     "smores-free-off-argon-final": {
       robot: "Argon",
-      meta: "Gemini 4 Argon with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Gemini 4 Argon with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_4-smores_free-off_argon_isaac_final.mp4",
       poster: "media/tasks_4-smores_free-off_argon_isaac_final.jpg",
       label: "S'mores, latency-free, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -967,7 +967,7 @@ window.CONTENT = {
     },
     "smores-aware-off-fable-final": {
       robot: "Fable",
-      meta: "Claude Fable 5.2 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Fable 5.2 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_4-smores_aware-off_fable_isaac_final.mp4",
       poster: "media/tasks_4-smores_aware-off_fable_isaac_final.jpg",
       label: "S'mores, latency-aware, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -978,7 +978,7 @@ window.CONTENT = {
     },
     "cleanup-free-on-astra-final": {
       robot: "Astra",
-      meta: "GPT-6 Astra with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "GPT-6 Astra with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_5-cleanup_free-on_astra_isaac_final.mp4",
       poster: "media/tasks_5-cleanup_free-on_astra_isaac_final.jpg",
       label: "Cleanup, latency-free, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -1024,7 +1024,7 @@ window.CONTENT = {
     },
     "cleanup-aware-on-astra-final": {
       robot: "Astra",
-      meta: "GPT-6 Astra with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "GPT-6 Astra with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_5-cleanup_aware-on_astra_isaac_final.mp4",
       poster: "media/tasks_5-cleanup_aware-on_astra_isaac_final.jpg",
       label: "Cleanup, latency-aware, comm. on, seen through the robot's head camera (Isaac Sim render)",
@@ -1064,7 +1064,7 @@ window.CONTENT = {
     },
     "cleanup-free-off-astra-final": {
       robot: "Astra",
-      meta: "GPT-6 Astra with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "GPT-6 Astra with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_5-cleanup_free-off_astra_isaac_final.mp4",
       poster: "media/tasks_5-cleanup_free-off_astra_isaac_final.jpg",
       label: "Cleanup, latency-free, comm. off, seen through the robot's head camera (Isaac Sim render)",
@@ -1075,7 +1075,7 @@ window.CONTENT = {
     },
     "cleanup-aware-off-opus-final": {
       robot: "Opus",
-      meta: "Claude Opus 5.5 with the simulated human · public recipe · rendered in Isaac Sim at 4×",
+      meta: "Claude Opus 5.5 with the simulated human, public recipe, rendered in Isaac Sim at 4×",
       src: "media/tasks_5-cleanup_aware-off_opus_isaac_final.mp4",
       poster: "media/tasks_5-cleanup_aware-off_opus_isaac_final.jpg",
       label: "Cleanup, latency-aware, comm. off, seen through the robot's head camera (Isaac Sim render)",

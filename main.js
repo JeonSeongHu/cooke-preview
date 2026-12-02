@@ -256,7 +256,7 @@
         <div class="rw-stage">
           ${C.real.items.map((v, i) => `<figure class="rw-slide"${i ? " hidden" : ""}>
             <video src="${v.src}" poster="${v.poster}" muted playsinline preload="metadata" aria-label="${v.name}, real-world run with ${v.robot}, overhead camera"></video>
-            <figcaption><b>${v.name}</b><span>${v.robot} · ${v.mode} · Comm. on · ${C.real.speed}</span></figcaption>
+            <figcaption><b>${v.name}</b><span>${v.robot}, ${v.mode}, Comm. on, ${C.real.speed}</span></figcaption>
           </figure>`).join("")}
           <button class="rw-nav is-prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="rw-nav is-next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -278,7 +278,7 @@
       </div>
       ${RR.rollouts.items.map((it, i) => `<article class="rr-task"${i ? " hidden" : ""}><div class="tp">
         <div class="tp-main">
-          <div class="tp-media">${media({ src: it.clips.on.src, poster: it.clips.on.poster, label: `${it.task}: real robot with ${MODEL(it.robot)} and a real participant` })}<span class="ro-tag rr-speed">${RR.rollouts.tag} · ${it.clips.on.speed}×</span><span class="ro-tag ro-model">${MODEL(it.robot)}</span></div>
+          <div class="tp-media">${media({ src: it.clips.on.src, poster: it.clips.on.poster, label: `${it.task}: real robot with ${MODEL(it.robot)} and a real participant` })}<span class="ro-tag rr-speed">${RR.rollouts.tag}, ${it.clips.on.speed}×</span><span class="ro-tag ro-model">${MODEL(it.robot)}</span></div>
           <div class="ro-bar">
             <button class="ro-play is-playing" type="button" aria-label="Pause">${playIcons}</button>
             ${track("", "Playback position")}
@@ -342,11 +342,11 @@
   // team, human and robot as in the paper.
   // 03 Results: tiny animated glyphs for the metric cards (proposal F, 11-30). Illustrations of what each metric measures.
   const MK_GLYPH = {
-    D: `<div class="mk-boxes">${Array.from({ length: 10 }, () => "<i></i>").join("")}</div><small>done · out of time</small>`,
-    S: `<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 58 L70 8 L200 3" class="is-two"/><path d="M0 58 L130 6 L200 3" class="is-one"/><path d="M0 58 L60 47 L120 37 L200 20" class="is-rob"/></svg><small><b class="c-two">two humans</b> · <b class="c-one">one human</b> · <b class="c-rob">with robot</b></small>`,
+    D: `<div class="mk-boxes">${Array.from({ length: 10 }, () => "<i></i>").join("")}</div><small>done, out of time</small>`,
+    S: `<svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 58 L70 8 L200 3" class="is-two"/><path d="M0 58 L130 6 L200 3" class="is-one"/><path d="M0 58 L60 47 L120 37 L200 20" class="is-rob"/></svg><small><b class="c-two">two humans</b>, <b class="c-one">one human</b>, <b class="c-rob">with robot</b></small>`,
     B: `<div class="mk-bars"><div>one human<i data-w="80"></i></div><div>two humans<i data-w="40"></i></div><div>with robot<i data-w="94" class="is-rob"></i></div></div>`,
-    W: `<div class="mk-stack"><i data-w="55" class="is-blk"></i><i data-w="25" class="is-wai"></i><i data-w="12" class="is-fix"></i></div><small>blocked · waiting · fixing</small>`,
-    C: `<div class="mk-stack"><i data-w="18" class="is-robot"></i><i data-w="82" class="is-human"></i></div><small>robot · human</small>`,
+    W: `<div class="mk-stack"><i data-w="55" class="is-blk"></i><i data-w="25" class="is-wai"></i><i data-w="12" class="is-fix"></i></div><small>blocked, waiting, fixing</small>`,
+    C: `<div class="mk-stack"><i data-w="18" class="is-robot"></i><i data-w="82" class="is-human"></i></div><small>robot, human</small>`,
     R: `<div class="mk-stack is-tall"><i data-w="72" class="is-think"></i><i data-w="10" class="is-move"></i></div><small>thinking, then a short move</small>`,
   };
   const RS2 = C.results;
@@ -384,7 +384,7 @@
   const FAIL_ORDER = ["Sandwich", "Canapé", "Fruit Skewer", "S'mores", "Cleanup"];
   // 12-01 (user): simulation cards say which latency setting the clip is from, so they compare with the real ones.
   const latOf = (mode) => (/aware/i.test(mode || "") ? "latency-aware" : /free/i.test(mode || "") ? "latency-free" : "");
-  const SETTINGS = [["all", "All settings"], ["sim-free", "Sim · latency-free"], ["sim-aware", "Sim · latency-aware"], ["real", "Real · latency-aware"]];
+  const SETTINGS = [["all", "All settings"], ["sim-free", "Sim, latency-free"], ["sim-aware", "Sim, latency-aware"], ["real", "Real, latency-aware"]];
   const settingOf = (sim, mode) => (!sim ? "real" : latOf(mode) === "latency-aware" ? "sim-aware" : "sim-free");
   const agentKey = (name) => (/molmo|π|pi0|vla/i.test(name) ? "vla" : ["astra", "argon", "opus", "fable"].find((k) => name.toLowerCase().includes(k)) || "other");
   const failCards = (() => {
@@ -396,11 +396,11 @@
       const real = k === "real" && !it.labels;
       const lab = it.labels?.[j] || (real ? "Real" : "Sim");
       out.push({ type: it.type, task: it.task, sim: !real, set: settingOf(!real, m.mode), robot: m.robot, rk: agentKey(m.robot), // 12-02 (user): latency-aware clips play at 16x, latency-free ones at 4x; "Sim"/"Real" top left, "latency · speed" top right
-        tag: lab, tagR: real || latOf(m.mode) === "latency-aware" ? "latency-aware · 16×" : `${latOf(m.mode)} · ${m.speed || "4×"}`,
-        rate: real ? 16 / (parseFloat(m.speed) || 16) : latOf(m.mode) === "latency-aware" ? 16 / (parseFloat(m.speed) || 4) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
+        tag: lab, tagR: real || latOf(m.mode) === "latency-aware" ? "latency-aware, 16×" : `${latOf(m.mode)}, ${m.speed || "4×"}`,
+        rate: real ? 16 / (parseFloat(m.speed) || 16) : latOf(m.mode) === "latency-aware" ? 16 / (parseFloat(m.speed) || 4) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot}, ${m.mode}`, n, j });
     }));
     (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, set: "real", robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
-      tag: "Real", tagR: "latency-aware · 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
+      tag: "Real", tagR: "latency-aware, 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)}, ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
     return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
   })();
   const fseg = (id, label, opts) => `<div class="seg cbx-tabs" id="${id}" role="group" aria-label="${label}">${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
@@ -414,7 +414,7 @@
       <p class="fxg-line" hidden></p>
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
-        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
+        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.task}, ${c.robot}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -535,7 +535,7 @@
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
-        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)} · ${it.speed}×` : "latency-aware · 16×"}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.task}, ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -653,7 +653,7 @@
         const [, w, tt, text, x] = lines[k.shown];
         const li = document.createElement("li");
         li.className = `ro-msg is-${w}`;
-        li.innerHTML = `<p class="ro-meta"><b>${who[w]}</b><span>${at(tt)}${x && x.ko ? ` · ${RR.rollouts.translated}` : ""}</span></p><p>${text}</p>`;
+        li.innerHTML = `<p class="ro-meta"><b>${who[w]}</b><span>${at(tt)}${x && x.ko ? `, ${RR.rollouts.translated}` : ""}</span></p><p>${text}</p>`;
         k.log.append(li);
         k.log.scrollTo({ top: k.log.scrollHeight, behavior: "smooth" });
       }
@@ -664,7 +664,7 @@
     const load = (k) => {
       k.clip = k.it.clips[k.comm] || k.it.clips.on;
       k.v.src = k.clip.src; k.v.poster = k.clip.poster;
-      $(".rr-speed", k.el).textContent = `${RR.rollouts.tag} · ${k.clip.speed}×`;
+      $(".rr-speed", k.el).textContent = `${RR.rollouts.tag}, ${k.clip.speed}×`;
       k.log.innerHTML = ""; k.shown = 0; k.v.currentTime = 0;
       if (!k.v.dataset.held && !k.el.hidden) playMuted(k.v);
       sync(k);
@@ -864,7 +864,7 @@
       };
 
       ctx.clearRect(0, 0, W, H);
-      ctx.font = `500 ${10 * s}px "Geist Mono", monospace`;
+      ctx.font = `500 ${10 * s}px "Google Sans Flex", sans-serif`;
       ctx.textBaseline = "middle";
       for (let t = 0; t <= TL.span; t += 10) {
         ctx.fillStyle = color("--line");
@@ -914,7 +914,7 @@
       ctx.stroke();
 
       const st = TL.states;
-      const text = `${TL.read.sim} ${clockText(sim)} · ${TL.read.wall} ${clockText(wall)} · ${k.lat === "aware" ? (moving ? st.thinkMove : st.think) : frozen ? st.paused : st.running}`;
+      const text = `${TL.read.sim} ${clockText(sim)}, ${TL.read.wall} ${clockText(wall)}, ${k.lat === "aware" ? (moving ? st.thinkMove : st.think) : frozen ? st.paused : st.running}`;
       if (text !== k.readText) {
         k.readText = text;
         k.read.textContent = text;
@@ -992,7 +992,7 @@
     const open = (k) => {
       const names = T.modeNames;
       // `clips` is keyed by latency and communication; a mode with no recorded run shows the placeholder.
-      const mode = `${names[k.lat]} · ${names[k.comm]}`;
+      const mode = `${names[k.lat]}, ${names[k.comm]}`;
       const id = k.t.clips?.[`${k.lat}-${k.comm}`];
       k.clip = id ? C.rollouts[id] : null;
       if (k.video) { videoObserver.unobserve(k.video); k.video.pause(); }

@@ -31,7 +31,8 @@ window.HAT = (() => {
   const layout = (items, z) => {
     // 12-02 (user: "smaller and compact, like the RoboDojo mountain"): small circles, small names, tight gaps and rows.
     const left = 372, right = W - 372, top = 872, rowH = 2 * z.r + 6 / z.k; // on the flat part of the apron (x 352-1170 at y 880)
-    const gap = 6 / z.k, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r) + (z.names ? m.name.length * (i === 0 ? z.fs0 : z.fs) * 0.56 + 12 / z.k : 0);
+    // 12-02 (user): names show only on hover, so a row holds circles alone.
+    const gap = 6 / z.k, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r);
     const rows = [[]]; let x = 0;
     items.forEach((m, i) => {
       const w = wOf(m, i);
@@ -54,7 +55,7 @@ window.HAT = (() => {
   const draw = (host, items, opts = {}) => {
     host._hat = [items, opts];
     const wpx = host.clientWidth || 1200, k = wpx / W;
-    const z = { k, r: Math.max(8.5 / k, 14), r0: Math.max(10.5 / k, 18), fs: 10 / k, fs0: 11 / k, code: 6.5 / k, names: k >= 0.45 };
+    const z = { k, r: Math.max(24 / k, 30), r0: Math.max(24 / k, 30), fs: 12 / k, fs0: 12 / k, code: 6.5 / k, names: true };
     const key = k.toFixed(2), first = !host.dataset.key;
     if (host.dataset.key !== key) {
       host.innerHTML = `<svg class="hat-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}">${scene()}</svg>`;
@@ -72,19 +73,25 @@ window.HAT = (() => {
       seen.add(m.id);
       let el = g.querySelector(`[data-id="${m.id}"]`);
       const [bg, fg] = TONE[m.type] || ["#eee", BROWN];
-      const ring = RING[m.rank];
+      const ring = m.id === "fable-5.2" ? "#cca3bc" : m.track === "agents" ? "#adbed9" : "#bdaddc";
+      const [main, partner] = m.marks || ["policy"];
+      const logo = (name, cx, cy, s) => `<image href="media/leaderboard-marks/${name}.svg" x="${(cx - s / 2).toFixed(1)}" y="${(cy - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}"/>`;
+      const pr = m.r * 0.46, pc = m.r * 0.68;
       const tw = m.name.length * m.fs * 0.56 + 8 / k;
       const inner = `<title>${m.rank + 1}. ${esc(m.name)}: team efficiency S = ${(m.S * 100).toFixed(1).replace("-", "−")}%</title>
-        ${z.names ? `<rect x="${(m.r - 2 / k).toFixed(1)}" y="${(-m.fs * 0.8).toFixed(1)}" width="${(tw + 6 / k).toFixed(1)}" height="${(m.fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}" filter="url(#ck-sh)"/>
-          <text class="hat-name${m.rank === 0 ? " is-top" : ""}" x="${(m.r + 4 / k).toFixed(1)}" y="${(m.fs * 0.36).toFixed(1)}" style="font-size:${m.fs.toFixed(1)}px">${esc(m.name)}</text>` : ""}
-        <circle r="${m.r.toFixed(1)}" fill="${bg}" stroke="${ring || "#fff"}" stroke-width="${((ring ? 2.6 : 2) / k).toFixed(1)}" filter="url(#ck-sh)"/>
-        <text class="hat-code" y="${(z.code * 0.36).toFixed(1)}" fill="${fg}" style="font-size:${(m.short.length > 2 ? z.code * 0.85 : z.code).toFixed(1)}px">${esc(m.short)}</text>`;
+        <g class="hat-tip"><rect x="${(-tw / 2 - 3 / k).toFixed(1)}" y="${(-m.r - 8 / k - m.fs * 1.6).toFixed(1)}" width="${(tw + 6 / k).toFixed(1)}" height="${(m.fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
+          <text class="hat-name" x="0" y="${(-m.r - 8 / k - m.fs * 0.44).toFixed(1)}" style="font-size:${m.fs.toFixed(1)}px">${esc(m.name)}</text></g>
+        <circle r="${m.r.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(2 / k).toFixed(1)}" filter="url(#ck-sh)"/>
+        ${partner ? logo(main, -m.r * 0.12, -m.r * 0.12, m.r * 1.15) : logo(main, 0, 0, m.r * 1.3)}
+        ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}`;
       const at = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
       if (!el) {
         el = document.createElementNS("http://www.w3.org/2000/svg", "g");
         el.setAttribute("class", "hat-m"); el.dataset.id = m.id;
         el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-label", `${m.name}: watch its episodes`);
         g.appendChild(el);
+        el.addEventListener("pointerenter", () => g.appendChild(el)); // the hovered badge and its name go on top
+        el.addEventListener("focus", () => g.appendChild(el));
         if (first) {
           el.style.transform = `translate(${m.x.toFixed(1)}px, ${H + 60}px)`; el.style.opacity = "0";
           requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = at; el.style.opacity = "1"; }));

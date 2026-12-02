@@ -386,3 +386,30 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 }
 .lb-table .lb-model .lb-brand { display: inline-grid; place-items: center; margin: 0; }
 .lb-table .lb-model .lb-brand img { display: block; }
+
+/* 12-02 (user): no mode caption above the tables (the mode switch shows it); kept for screen readers. */
+.lb-table caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* 12-02 (user): C = 0.0% rows are unranked, grey, below the ranked ones. */
+.lb-table tbody tr.lb-zero { background: #f2f3f5; }
+.lb-table tbody tr.lb-zero td, .lb-table tbody tr.lb-zero .lb-model b, .lb-table tbody tr.lb-zero .lb-model-meta { color: rgb(59 65 73 / 76%); }
+/* 12-02 (user): chef figure names only on hover or focus. */
+.hat-name { text-anchor: middle; }
+.hat-tip { opacity: 0; pointer-events: none; transition: opacity .15s; }
+.hat-m:hover .hat-tip, .hat-m:focus-visible .hat-tip { opacity: 1; }
+.hat-m:hover .hat-name, .hat-m:focus-visible .hat-name { text-decoration: none; }
+
+/* 12-02 (user): the counts as one quiet line under the subtitle. */
+.lb-meta { margin-top: .75rem; font-size: .875rem; color: var(--muted); }
+.lb-hero .lb-actions { margin-top: 1.25rem; }
+
+/* 12-02 (user): the figure as wide as the two tables together, with no heading. */
+.lb-hatcard { max-width: none; margin-inline: 0; }
+#lb-hat { margin-top: 0; }
+/* 12-02 (user): the figure blends into the page: no border or card colour, edges fading softly into the background. */
+.lb-hatcard { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.lb-hatcard #lb-hat {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-composite: intersect;
+}

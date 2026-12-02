@@ -22,7 +22,7 @@ window.EPISODES = (() => {
 
   // 12-02 (user): a switch shows the median rollout per task, or all five (rollout order; the median is marked).
   const card = (t, r, mode, title, med) => r
-    ? `<figure class="ep-card${med ? " is-med" : ""}"><button type="button" class="ep-vid" data-src="${esc(r.src)}" data-poster="${esc(r.poster)}" data-title="${esc(t.name)} · ${esc(modeName(mode))} · ${esc(title.toLowerCase())}" aria-label="Enlarge: ${esc(t.name)}, ${esc(title)}">
+    ? `<figure class="ep-card${med ? " is-med" : ""}"><button type="button" class="ep-vid" data-src="${esc(r.src)}" data-poster="${esc(r.poster)}" data-title="${esc(t.name)}, ${esc(modeName(mode))}, ${esc(title.toLowerCase())}" aria-label="Enlarge: ${esc(t.name)}, ${esc(title)}">
         <video src="${esc(r.src)}" poster="${esc(r.poster)}" muted loop playsinline preload="none"></video><span class="ep-zoomi" aria-hidden="true">⤢</span>${med ? '<span class="ep-medtag">median</span>' : ""}</button>
         <figcaption><span class="ep-task">${esc(t.name)}</span><b>${esc(title)}</b></figcaption></figure>`
     : `<figure class="ep-card is-none"><div class="ep-vid"></div><figcaption><span class="ep-task">${esc(t.name)}</span><b>Not run in this mode</b></figcaption></figure>`;
@@ -39,7 +39,7 @@ window.EPISODES = (() => {
     const avail = MODES.filter((k) => D.tasks.some((t) => RO[id]?.[t.id]?.[k]?.runs?.length));
     let mode = avail.includes(want) ? want : avail[0], all = false;
     dlg.innerHTML = `<div class="ep-in">
-      <header class="ep-head"><div><p class="ep-kicker">Rollouts</p><h2 id="ep-title">${esc(m.name)}</h2><p class="ep-sub">${esc(m.org)} · ${esc(m.type)}</p></div>
+      <header class="ep-head"><div><p class="ep-kicker">Rollouts</p><h2 id="ep-title">${esc(m.name)}</h2><p class="ep-sub">${esc(m.org.replace(/\s*\u00b7\s*/g, " / "))}, ${esc(m.type)}</p></div>
         <button type="button" class="ep-close" aria-label="Close">×</button></header>
       ${avail.length ? `<section class="ep-sec ep-roll">
         <p class="ep-note">Five rollouts per task and mode, seen through the robot's head camera in the simulator, at 4×. “Median” shows the median one by team efficiency S; “All five” shows every rollout. Click a video to enlarge it.${avail.length < 4 ? " A VLA alone has no message channel, so it runs with communication off only." : ""}</p>
@@ -87,7 +87,7 @@ window.EPISODES = (() => {
     if (!b) return;
     const small = b.querySelector("video");
     zoom.innerHTML = `<div class="ep-zin"><button type="button" class="ep-close" aria-label="Close">×</button>
-      <video src="${b.dataset.src}" poster="${b.dataset.poster}" controls autoplay muted loop playsinline></video><p class="ep-ztitle">${b.dataset.title} · median rollout of five</p></div>`;
+      <video src="${b.dataset.src}" poster="${b.dataset.poster}" controls autoplay muted loop playsinline></video><p class="ep-ztitle">${b.dataset.title}, median rollout of five</p></div>`;
     const big = $("video", zoom);
     big.addEventListener("loadedmetadata", () => { if (small && small.currentTime) big.currentTime = small.currentTime; }, { once: true });
     $(".ep-close", zoom).addEventListener("click", () => zoom.close());

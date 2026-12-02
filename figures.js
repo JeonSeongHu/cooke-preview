@@ -513,7 +513,7 @@ window.FIG = (() => {
       li.classList.toggle("is-now", i === step);
       li.classList.toggle("is-done", phase >= total || (step >= 0 && i < step));
     });
-    tf.querySelector(".tf-round").textContent = rounds(t) > 1 && phase >= 0 ? ` · ${phase >= total ? rounds(t) : round} / ${rounds(t)}` : "";
+    tf.querySelector(".tf-round").textContent = rounds(t) > 1 && phase >= 0 ? `, ${phase >= total ? rounds(t) : round} / ${rounds(t)}` : "";
     tf.querySelector(".tf-prog i").style.transform = `scaleX(${Math.max(0, Math.min(1, (phase + 1) / (total + 1)))})`;
   };
 

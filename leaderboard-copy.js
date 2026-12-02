@@ -17,16 +17,16 @@ window.BOARD_COPY = {
   modeLabel: "Mode",
   modeNames: {
     "avg": "Average of the four modes",
-    "free-off": "Latency-free · comm. off",
-    "free-on": "Latency-free · comm. on",
-    "aware-off": "Latency-aware · comm. off",
-    "aware-on": "Latency-aware · comm. on",
+    "free-off": "Latency-free, comm. off",
+    "free-on": "Latency-free, comm. on",
+    "aware-off": "Latency-aware, comm. off",
+    "aware-on": "Latency-aware, comm. on",
   },
   defaultMode: "avg", // 12-02 (user): the average of the four modes by default (was aware-off)
   taskLabel: "Task columns",
   metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
   rankLabel: "Rank by",
-  ranks: [["S", "Ranked by S · team efficiency"], ["C", "Ranked by C · robot contribution"]],
+  ranks: [["S", "Ranked by team efficiency S"], ["C", "Ranked by robot contribution C"]],
   showLabel: "Show",
   hat: { // 12-02 (user): a chef after an illustration the user shared, in the COOK·E style (replaces the chef's hat)
     title: "The kitchen brigade",
@@ -66,10 +66,10 @@ window.BOARD_COPY = {
     {
       id: "metrics", title: "How we evaluate",
       items: [
-        ["S · Team efficiency ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches Human only (H), S = 100% matches Human - Human (H-H), and S below 0% indicates less progress over time than the human-alone baseline."],
-        ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only), in percent: B = 100% for H, below 100% when the robot takes work off the human, and about 50% for H-H on average across the tasks."],
-        ["C · Robot contribution ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
-        ["W · Human delayed time ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],
+        ["Team efficiency S ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches Human only (H), S = 100% matches Human - Human (H-H), and S below 0% indicates less progress over time than the human-alone baseline."],
+        ["Human burden B ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only), in percent: B = 100% for H, below 100% when the robot takes work off the human, and about 50% for H-H on average across the tasks."],
+        ["Robot contribution C ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
+        ["Human delayed time W ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],
         ["Runs", "Five rollouts per task and mode for every policy. A run ends at twice the human-alone time and keeps its partial progress."],
       ],
     },
