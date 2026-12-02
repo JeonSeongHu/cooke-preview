@@ -135,9 +135,12 @@
     };
     const offRow = ({ m }) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`;
     // 12-02 (user): the references sit among the models where their value puts them, drawn apart and without a rank.
+    // 12-02 (user): the reference's C cell reads "–" (robot contribution has no meaning for two humans); its C
+    // value (50%) still places the row when the table is ranked by C.
+    const refShown = (k, x) => (k === "C" || x == null ? "–" : fmt(k, x));
     const refRow = ({ ref, v }) => `<tr class="lb-ref lb-inplace"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${ref === "h" ? L.refs.h : L.refs.hh}</b></th><td class="lb-type"><span class="lb-reftag">${L.refs.tag}</span></td>
-      ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}"${k === "C" ? ` title="${L.refs.byDef}"` : ""}>${v[k] == null ? "–" : k === "S" || k === "P" ? `<span>${fmt(k, v[k])}</span>` : fmt(k, v[k])}</td>`).join("")}
-      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}"${key === "C" ? ` title="${L.refs.byDef}"` : ""}>${fmt(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
+      ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}">${(k === "S" || k === "P") && v[k] != null ? `<span>${refShown(k, v[k])}</span>` : refShown(k, v[k])}</td>`).join("")}
+      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${refShown(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
     const body = rows.map((r) => (r.kind === "model" ? modelRow(r) : r.kind === "ref" ? refRow(r) : offRow(r))).join("");
     // Column widths: leaderboard.css ("column widths"); Model or the task columns take what is left.
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-p"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
