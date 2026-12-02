@@ -280,3 +280,43 @@
 .lb-split.has-bw:not(.has-tasks) .lb-table .c-type { width: 6.5rem; }
 .lb-split.has-bw .lb-table thead th.lb-num:not(.lb-t) { padding-left: .25rem !important; padding-right: .25rem !important; }
 .lb-split.has-bw .lb-table thead .lb-hname { font-size: .6875rem; }
+
+/* 12-02 (user, after RoboDojo): click a model to watch its episodes. */
+.lb-split tbody tr[data-id] { cursor: pointer; }
+.lb-split tbody tr[data-id]:hover .lb-model b { text-decoration: underline; text-underline-offset: 3px; }
+.hat-m { cursor: pointer; outline: none; }
+.hat-m:hover .hat-name, .hat-m:focus-visible .hat-name { text-decoration: underline; }
+.hat-m:focus-visible circle { stroke: var(--tomato); }
+.ep-dlg { width: min(76rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: var(--r-l); background: #fbfaf9; color: var(--fg); overflow: auto; }
+.ep-dlg::backdrop { background: rgb(27 24 23 / .55); }
+.ep-in { padding: 1.25rem 1.5rem 1.5rem; }
+.ep-head { position: sticky; top: -1.25rem; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.5rem 0; padding: 1.25rem 1.5rem .875rem; background: #fbfaf9; border-bottom: 1px solid var(--line); }
+.ep-kicker { font: 500 .6875rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--tomato); }
+.ep-head h2 { margin-top: .375rem; font: 600 1.5rem/1.15 var(--display); letter-spacing: -.01em; }
+.ep-sub { margin-top: .25rem; font-size: .8125rem; color: var(--muted); }
+.ep-close { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 50%; background: #fff; font: 400 1.375rem/1 var(--body); color: var(--fg); cursor: pointer; }
+.ep-close:hover { border-color: var(--fg); }
+.ep-sec { margin-top: 1.25rem; }
+.ep-sec h3 { font: 600 1rem/1.2 var(--display); }
+.ep-sec h3 span { margin-left: .375rem; padding: .0625rem .4375rem; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); font: 500 .6875rem/1.3 var(--mono); vertical-align: middle; }
+.ep-note { margin-top: .25rem; font-size: .75rem; color: var(--muted); }
+.ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .875rem; margin-top: .625rem; }
+.ep-card { margin: 0; }
+.ep-vid { position: relative; aspect-ratio: 4 / 3; border-radius: .625rem; overflow: hidden; background: #1b1817; }
+.ep-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-tag { position: absolute; left: .375rem; top: .375rem; padding: .1875rem .4375rem; border-radius: .3125rem; background: rgb(27 24 23 / .72); font: 500 .625rem/1.2 var(--mono); letter-spacing: .04em; color: #fff; }
+.ep-card figcaption { margin-top: .5rem; font-size: .8125rem; line-height: 1.4; }
+.ep-task { display: block; font: 500 .6875rem/1.2 var(--mono); letter-spacing: .04em; color: var(--tomato); }
+.ep-card figcaption b { display: block; margin-top: .125rem; font-weight: 600; }
+.ep-cap { display: block; margin-top: .1875rem; color: var(--muted); }
+.ep-empty { margin-top: 1.25rem; font-size: .9375rem; color: var(--muted); }
+.ep-more { margin-top: 1.25rem; font-size: .8125rem; }
+.ep-more a { color: var(--tomato); }
+
+/* 12-02: the model's own rollouts (median of five per task) at the top of the dialog. */
+.ep-modes { margin-top: .625rem; }
+.ep-rgrid { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+.ep-card.is-none .ep-vid { background: repeating-linear-gradient(135deg, #efebe6 0 8px, #f6f3ef 8px 16px); }
+.ep-card.is-none b { color: var(--muted); font-weight: 500; }
+.ep-from { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font: 600 1.0625rem/1.2 var(--display); }
+.ep-from span { margin-left: .375rem; padding: .0625rem .4375rem; border-radius: 999px; background: color-mix(in srgb, var(--fg) 8%, transparent); font: 500 .6875rem/1.3 var(--mono); vertical-align: middle; }

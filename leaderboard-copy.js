@@ -30,7 +30,7 @@ window.BOARD_COPY = {
   showLabel: "Show",
   hat: { // 12-02 (user): a chef after an illustration the user shared, in the COOK·E style (replaces the chef's hat)
     title: "The kitchen brigade",
-    sub: (n, mode) => `${n} models on the chef's apron in rank order by team efficiency S (${mode}), best first. Hover a badge for its score.`,
+    sub: (n, mode) => `${n} models on the chef's apron in rank order by team efficiency S (${mode}), best first. Click a model to watch its episodes.`,
     alt: "A chef in COOK·E colours with a robot mouse on its hat; the models sit on the apron in rank order by team efficiency S.",
   },
   showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle

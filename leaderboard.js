@@ -122,12 +122,12 @@
     const body = has.map((m, i) => {
       const c = m.modes[mode];
       const all = c.all;
-      return `<tr${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
+      return `<tr data-id="${m.id}" title="Watch ${m.name}'s episodes"${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
         ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === metric ? " lb-s is-rank" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${fmt("S", v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
         ${TASKS.map((t) => { const v = c.tasks[t.id]; const g = t === TASKS[0] ? " lb-g" : ""; return v ? `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`; }).join("")}
       </tr>`;
     }).join("");
-    const muted = rest.map((m) => `<tr class="lb-off">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
+    const muted = rest.map((m) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
     const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
       ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${k === metric ? " is-rank" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${fmt("S", vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
@@ -158,6 +158,11 @@
     $("#lb-hatsub").textContent = L.hat.sub(items.length, L.modeNames[mode]);
     HAT.draw($("#lb-hat"), items, { label: L.hat.alt });
   };
+  // 12-02 (user, after RoboDojo): a click on a model (a table row or a badge on the chef) opens its episodes.
+  const openEp = (id) => window.EPISODES && id && EPISODES.open(id, mode === "avg" ? undefined : mode); // opens on the mode shown here
+  $("#lb-split").addEventListener("click", (e) => { const tr = e.target.closest("tbody tr[data-id]"); if (tr) openEp(tr.dataset.id); });
+  $("#lb-hat").addEventListener("click", (e) => { const g = e.target.closest(".hat-m"); if (g) openEp(g.dataset.id); });
+  $("#lb-hat").addEventListener("keydown", (e) => { const g = e.target.closest(".hat-m"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEp(g.dataset.id); } });
   const draw = () => {
     $("#lb-split").classList.toggle("has-tasks", showTasks);
     $("#lb-split").classList.toggle("has-bw", showBW);

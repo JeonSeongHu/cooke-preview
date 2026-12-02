@@ -82,6 +82,7 @@ window.HAT = (() => {
       if (!el) {
         el = document.createElementNS("http://www.w3.org/2000/svg", "g");
         el.setAttribute("class", "hat-m"); el.dataset.id = m.id;
+        el.setAttribute("tabindex", "0"); el.setAttribute("role", "button"); el.setAttribute("aria-label", `${m.name}: watch its episodes`);
         g.appendChild(el);
         if (first) {
           el.style.transform = `translate(${m.x.toFixed(1)}px, ${H + 60}px)`; el.style.opacity = "0";
