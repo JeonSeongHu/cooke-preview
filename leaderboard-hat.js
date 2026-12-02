@@ -96,10 +96,10 @@ window.HAT = (() => {
   // round paws, a thin tail and two-tone ears; then (user) no limbs or ears, only the snout and the tail. Units are the belly
   // radius r; the belly centre is the model's point.
   const M_INK = "#c98f55", M_FUR = "#f3cf98", M_FUR_D = "#e6b77a", M_BELLY = "#fffaf3";
-  const mouse = (r) => {
+  const mouse = (r, rot = 0) => {
     const n = (v) => (v * r).toFixed(1);
     const tail = `M${n(0.04)} ${n(1.32)} C${n(0.3)} ${n(1.8)} ${n(0.1)} ${n(2.12)} ${n(-0.3)} ${n(2.3)}`;
-    return `<g class="hat-mouse" filter="url(#ck-sh)">
+    return `<g class="hat-mouse" filter="url(#ck-sh)" transform="rotate(${rot.toFixed(1)})">
       <path d="${tail}" fill="none" stroke="${M_FUR_D}" stroke-width="${n(0.11)}" stroke-linecap="round"/>
       <path d="M${n(-0.6)} ${n(-0.9)} C${n(-0.46)} ${n(-1.55)} ${n(-0.2)} ${n(-2.08)} ${n(-0.06)} ${n(-2.26)} Q${n(0)} ${n(-2.34)} ${n(0.06)} ${n(-2.26)} C${n(0.2)} ${n(-2.08)} ${n(0.46)} ${n(-1.55)} ${n(0.6)} ${n(-0.9)} Z" fill="${M_FUR}"/>
       <circle cx="0" cy="${n(-2.27)}" r="${n(0.08)}" fill="${M_INK}"/>
@@ -144,20 +144,38 @@ window.HAT = (() => {
 
     // Models: a little mouse seen from above, its belly holding the logo, at its S; its name and score appear on hover
     // or focus (12-02, user). A mouse that would overlap a higher-scoring one moves one column to the right.
-    const colW = 3.6 * r + gap * 2;
-    const x0 = W / 2;
+    // 12-02 (user: "spread them left and right a little more"): the apron's width is split into one slot per model; the
+    // slots are dealt in a fixed shuffled order (from the ids), with a little play inside each slot, and a mouse still
+    // steps aside while it would overlap a higher-scoring one.
+    const jitter = (id, salt = 7) => { let h = salt; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 9973; return (h / 9973) * 2 - 1; };
+    const SPREAD = 300, stepX = 2.9 * r;
+    const dealt = [...items].sort((a, b) => jitter(a.id, 29) - jitter(b.id, 29)).map((m) => m.id);
+    const slotX = (m) => {
+      const n = Math.max(1, items.length), i = dealt.indexOf(m.id);
+      return W / 2 - SPREAD + (2 * SPREAD) * (i + 0.5 + jitter(m.id, 13) * 0.25) / n;
+    };
     const done = [];
     const placed = [...items].sort((a, b) => b.S - a.S).map((m) => {
       const cy = y(m.S);
-      let col = 0;
-      while (done.some((o) => o.col === col && Math.abs(o.cy - cy) < 4.7 * r)) col += 1; // snout to tail
-      const p = { ...m, cx: x0 + col * colW, cy, col };
+      let cx = items.length > 1 ? slotX(m) : W / 2;
+      const out = Math.sign(cx - W / 2) || 1;
+      for (let i = 0; i < 24 && done.some((o) => Math.abs(o.cx - cx) < stepX && Math.abs(o.cy - cy) < 4.7 * r); i += 1) {
+        cx += (i % 2 ? -out : out) * stepX * (i + 1); // try one side, then the other, further each time
+      }
+      const p = { ...m, cx, cy };
       done.push(p);
       return p;
     });
 
     const g = host.querySelector(".hat-ms");
     const seen = new Set();
+    // 12-02 (user): each mouse still faces up, leaning its snout towards the middle of the group (at most 30 degrees),
+    // plus a small fixed tilt of its own (from its id, so it does not change between redraws). The logo stays upright.
+    const mid = placed.length ? { x: placed.reduce((s, m) => s + m.cx, 0) / placed.length, y: placed.reduce((s, m) => s + m.cy, 0) / placed.length } : { x: 0, y: 0 };
+    const facing = (m) => {
+      const lean = Math.max(-30, Math.min(30, (mid.x - m.cx) / (4 * r) * 30)); // 0 deg = snout up
+      return lean + jitter(m.id) * 12;
+    };
     placed.forEach((m, rank) => {
       seen.add(m.id);
       let el = g.querySelector(`[data-id="${m.id}"]`);
@@ -168,7 +186,7 @@ window.HAT = (() => {
       const tw = (m.name.length + pct(m.S).length + 1) * fs * 0.56 + 14 / k;
       const label = `${m.name}, S ${pct(m.S)}: watch its episodes`;
       const inner = `<title>${rank + 1}. ${esc(m.name)}: S = ${pct(m.S)}</title>
-        ${mouse(r)}
+        ${mouse(r, facing(m))}
         ${partner ? logo(main, -r * 0.12, -r * 0.12, r * 1.15) : logo(main, 0, 0, r * 1.3)}
         ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${M_FUR_D}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}
         <g class="hat-tip"><rect x="${(-tw / 2).toFixed(1)}" y="${(-r * 2.55 - gap - fs * 1.6).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
