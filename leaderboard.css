@@ -224,3 +224,16 @@
 .lb-bw:focus-visible { outline: 2px solid var(--tomato); outline-offset: 2px; }
 .lb-table thead .lb-bw { font: 500 .6875rem/1.2 var(--mono); letter-spacing: .02em; text-transform: none; }
 .lb-table thead .lb-bw[aria-pressed="true"], .lb-table thead .lb-bw[aria-pressed="true"]:hover { color: #fff; }
+
+/* 12-02 (user): no "Rank by" switch; two tables side by side, ranked by S (left) and C (right). The per-task columns are
+ * behind "+ Per task"; with them on, or on a narrow screen, the two tables stack. */
+.lb-toggles { display: inline-flex; flex-wrap: wrap; gap: .5rem; }
+.lb-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin-top: 1.25rem; }
+.lb-split.has-tasks { grid-template-columns: minmax(0, 1fr); }
+.lb-half .lb-card { margin-top: .5rem; }
+.lb-rankhead { font: 600 1.0625rem/1.2 var(--display); letter-spacing: -.01em; }
+.lb-rankhead small { font-size: .875rem; color: var(--tomato); }
+.lb-split:not(.has-tasks) .lb-table .c-model { width: auto; }
+.lb-table thead th.is-rank .lb-h { color: var(--fg); font-weight: 600; }
+@media (max-width: 1100px) { .lb-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .lb-split.has-tasks .lb-table .lb-t { display: table-cell; } }

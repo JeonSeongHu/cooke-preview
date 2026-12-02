@@ -26,19 +26,21 @@ window.BOARD_COPY = {
   taskLabel: "Task columns",
   metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
   rankLabel: "Rank by",
-  ranks: [["S", "S · task efficiency"], ["C", "C · robot contribution"]],
+  ranks: [["S", "Ranked by S · task efficiency"], ["C", "Ranked by C · robot contribution"]],
+  showLabel: "Show",
+  showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
   heads: { S: ["S", "↑", "Task efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
-  showBW: "+ Show B, W", hideBW: "− Hide B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
+  showBW: "+ B, W", hideBW: "− B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
   refs: { title: "References", h: "Human-alone (H)", hh: "Two humans (H-H)" },
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
   notes: [
     "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 5.",
-    "Rows are sorted by S; switch “Rank by” to C, or click any column head. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
-    "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public. On a narrow screen the per-task columns are hidden.",
+    "One table ranks by S, the other by C (ties in C are ordered by S); “+ Per task” adds a column per task with that table's metric. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
+    "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public.",
   ],
 
   sections: [
