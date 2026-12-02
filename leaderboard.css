@@ -258,7 +258,7 @@
 .lb-hatdate { font: 400 var(--t-label)/1 var(--mono); color: var(--muted); white-space: nowrap; }
 #lb-hat { margin-top: .5rem; }
 /* 12-02 (user): the figure as compact as RoboDojo's mountain; on wide screens the hat stays this short. */
-.lb-hatcard { max-width: 66rem; margin-inline: auto; } /* about 640 px tall, like the RoboDojo mountain */
+.lb-hatcard { max-width: 62rem; margin-inline: auto; } /* about 640 px tall, like the RoboDojo mountain */
 .hat-svg { display: block; width: 100%; height: auto; }
 .hat-svg text { font-family: var(--body); }
 .hat-cap text { font-family: var(--mono); font-weight: 500; fill: #4f3127; }
@@ -334,3 +334,17 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .ep-ztitle { margin: 0; padding: .625rem .875rem; font: 500 .75rem/1.2 var(--mono); color: #fff; }
 .ep-zin video { max-height: calc(100vh - 5rem); }
 .ep-zin .ep-close { position: absolute; right: .75rem; top: .625rem; z-index: 1; }
+
+/* 12-02 (user): the median per task, or all five rollouts per task. */
+.ep-ctl { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: .625rem; }
+.ep-ctl .ep-modes { margin-top: 0; }
+.ep-body { margin-top: .625rem; }
+.ep-body > .ep-rgrid { margin-top: 0; }
+.ep-row + .ep-row { margin-top: 1rem; }
+.ep-rowhead { font: 600 .875rem/1.2 var(--display); }
+.ep-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin-top: .375rem; }
+.ep-five .ep-card figcaption .ep-task { display: none; }
+.ep-five .ep-card figcaption { margin-top: .25rem; font-size: .75rem; }
+.ep-medtag { position: absolute; left: .375rem; bottom: .375rem; padding: .125rem .375rem; border-radius: .25rem; background: #d4a32a; font: 600 .625rem/1.2 var(--mono); color: #1b1817; }
+.ep-card.is-med .ep-vid { box-shadow: 0 0 0 2px #d4a32a; }
+@media (max-width: 760px) { .ep-five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

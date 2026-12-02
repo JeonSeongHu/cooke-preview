@@ -395,11 +395,12 @@
       seen.add(m.src);
       const real = k === "real" && !it.labels;
       const lab = it.labels?.[j] || (real ? "Real" : "Sim");
-      out.push({ type: it.type, task: it.task, sim: !real, set: settingOf(!real, m.mode), robot: m.robot, rk: agentKey(m.robot), tag: real ? `${lab} · 16× · latency-aware` : [lab, m.speed, latOf(m.mode)].filter(Boolean).join(" · "),
-        rate: real ? 16 / (parseFloat(m.speed) || 16) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
+      out.push({ type: it.type, task: it.task, sim: !real, set: settingOf(!real, m.mode), robot: m.robot, rk: agentKey(m.robot), // 12-02 (user): latency-aware clips play at 16x, latency-free ones at 4x; "Sim"/"Real" top left, "latency · speed" top right
+        tag: lab, tagR: real || latOf(m.mode) === "latency-aware" ? "latency-aware · 16×" : `${latOf(m.mode)} · ${m.speed || "4×"}`,
+        rate: real ? 16 / (parseFloat(m.speed) || 16) : latOf(m.mode) === "latency-aware" ? 16 / (parseFloat(m.speed) || 4) : 1, src: m.src, poster: m.poster, cap: m.note || it.cap, sub: `${m.robot} · ${m.mode}`, n, j });
     }));
     (RR?.failures?.items || []).forEach((it, n) => out.push({ type: it.type, task: it.task, sim: false, set: "real", robot: MODEL(it.robot), rk: agentKey(MODEL(it.robot)),
-      tag: "Real · 16× · latency-aware", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
+      tag: "Real", tagR: "latency-aware · 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)} · ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
     return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
   })();
   const fseg = (id, label, opts) => `<div class="seg cbx-tabs" id="${id}" role="group" aria-label="${label}">${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
@@ -413,7 +414,7 @@
       <p class="fxg-line" hidden></p>
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
-        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
+        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.task} · ${c.robot}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -534,7 +535,7 @@
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
-        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? [CB.sim, `${it.speed}×`, latOf(it.mode)].filter(Boolean).join(" · ") : `${CB.real} · 16× · latency-aware`}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)} · ${it.speed}×` : "latency-aware · 16×"}</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -704,7 +705,7 @@
     if (!cards.length) return;
     const box = document.createElement("dialog");
     box.className = "zoom";
-    box.innerHTML = `<div class="zoom-in"><button type="button" class="zoom-x" aria-label="Close">×</button><div class="zoom-vid"><video muted loop playsinline controls></video><span class="fx-tag"></span><span class="fx-meta"></span></div><p class="zoom-cap"></p></div>`;
+    box.innerHTML = `<div class="zoom-in"><button type="button" class="zoom-x" aria-label="Close">×</button><div class="zoom-vid"><video muted loop playsinline controls></video><span class="fx-tag"></span><span class="fx-tag fx-tag-r"></span><span class="fx-meta"></span></div><p class="zoom-cap"></p></div>`;
     document.body.append(box);
     const zv = $("video", box);
     const close = () => { zv.pause(); box.close(); };
@@ -719,6 +720,7 @@
         const r = Number(v.dataset.rate) || 1;
         zv.defaultPlaybackRate = r; zv.playbackRate = r;
         $(".fx-tag", box).textContent = $(".fx-tag", c)?.textContent || "";
+        $(".fx-tag-r", box).textContent = $(".fx-tag-r", c)?.textContent || "";
         $(".fx-meta", box).textContent = $(".fx-meta", c)?.textContent || "";
         $(".zoom-cap", box).innerHTML = $("figcaption", c)?.innerHTML || "";
         box.showModal();

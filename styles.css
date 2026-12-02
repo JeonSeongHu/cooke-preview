@@ -1581,3 +1581,7 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .rr-latseg button:disabled { text-decoration: line-through; opacity: .45; cursor: not-allowed; }
 .rr-latseg button[aria-pressed="true"] { cursor: default; }
 .rr .tp-ctl .rr-lat { flex-basis: 100%; }
+
+/* 12-02 (user): the clip tag is split: "Sim"/"Real" top left, "latency-free · 4×" / "latency-aware · 16×" top right. */
+.fx-tag.fx-tag-r { left: auto; right: .625rem; background: rgba(20, 18, 16, .62) !important; text-transform: none; letter-spacing: .02em; }
+.fx-tag-r:empty { display: none; }

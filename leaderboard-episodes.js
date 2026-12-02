@@ -1,7 +1,7 @@
 /*
  * 12-02 (user, after the RoboDojo leaderboard): click a model (a badge on the chef or a row in a table) to watch its
- * rollouts. Per task, the median rollout of five by team efficiency S in the chosen mode, as the simulator's robot head
- * camera at 4x (leaderboard-rollouts.js; not Isaac renders). A click on a video opens it enlarged.
+ * rollouts: per task the median of five by team efficiency S, or all five (a switch), in the chosen mode, as the simulator's
+ * robot head camera at 4x (leaderboard-rollouts.js; not Isaac renders). A click on a video opens it enlarged.
  * 12-02 (user): the project page's clips of the model ("From the project page") are no longer shown here.
  * A link like leaderboard.html#model=astra(&mode=aware-on) opens the dialog. EPISODES.open(id, mode).
  */
@@ -20,44 +20,60 @@ window.EPISODES = (() => {
   zoom.setAttribute("aria-label", "Enlarged rollout");
   document.body.append(dlg, zoom);
 
-  const card = (t, r, mode) => r
-    ? `<figure class="ep-card"><button type="button" class="ep-vid" data-src="${esc(r.src)}" data-poster="${esc(r.poster)}" data-title="${esc(t.name)} · ${esc(modeName(mode))}" aria-label="Enlarge: ${esc(t.name)}">
-        <video src="${esc(r.src)}" poster="${esc(r.poster)}" muted loop playsinline preload="none"></video><span class="ep-zoomi" aria-hidden="true">⤢</span></button>
-        <figcaption><span class="ep-task">${esc(t.name)}</span><b>Median rollout of five</b></figcaption></figure>`
+  // 12-02 (user): a switch shows the median rollout per task, or all five (rollout order; the median is marked).
+  const card = (t, r, mode, title, med) => r
+    ? `<figure class="ep-card${med ? " is-med" : ""}"><button type="button" class="ep-vid" data-src="${esc(r.src)}" data-poster="${esc(r.poster)}" data-title="${esc(t.name)} · ${esc(modeName(mode))} · ${esc(title.toLowerCase())}" aria-label="Enlarge: ${esc(t.name)}, ${esc(title)}">
+        <video src="${esc(r.src)}" poster="${esc(r.poster)}" muted loop playsinline preload="none"></video><span class="ep-zoomi" aria-hidden="true">⤢</span>${med ? '<span class="ep-medtag">median</span>' : ""}</button>
+        <figcaption><span class="ep-task">${esc(t.name)}</span><b>${esc(title)}</b></figcaption></figure>`
     : `<figure class="ep-card is-none"><div class="ep-vid"></div><figcaption><span class="ep-task">${esc(t.name)}</span><b>Not run in this mode</b></figcaption></figure>`;
-  const cards = (id, mode) => D.tasks.map((t) => card(t, RO[id]?.[t.id]?.[mode], mode)).join("");
+  const cards = (id, mode, all) => all
+    ? D.tasks.map((t) => { const g = RO[id]?.[t.id]?.[mode];
+        return `<div class="ep-row"><p class="ep-rowhead">${esc(t.name)}</p><div class="ep-grid ep-five">${g ? g.runs.map((r, k) => card(t, r, mode, `Rollout ${k + 1}`, k === g.median)).join("") : card(t, null, mode)}</div></div>`; }).join("")
+    : `<div class="ep-grid ep-rgrid">${D.tasks.map((t) => { const g = RO[id]?.[t.id]?.[mode]; return card(t, g && g.runs[g.median], mode, "Median rollout of five", false); }).join("")}</div>`;
 
   let io = null;
   const observe = (root) => root.querySelectorAll("video").forEach((v) => io.observe(v));
   const open = (id, want) => {
     const m = D.models.find((x) => x.id === id);
     if (!m) return;
-    const avail = MODES.filter((k) => D.tasks.some((t) => RO[id]?.[t.id]?.[k]));
-    let mode = avail.includes(want) ? want : avail[0];
+    const avail = MODES.filter((k) => D.tasks.some((t) => RO[id]?.[t.id]?.[k]?.runs?.length));
+    let mode = avail.includes(want) ? want : avail[0], all = false;
     dlg.innerHTML = `<div class="ep-in">
       <header class="ep-head"><div><p class="ep-kicker">Rollouts</p><h2 id="ep-title">${esc(m.name)}</h2><p class="ep-sub">${esc(m.org)} · ${esc(m.type)}</p></div>
         <button type="button" class="ep-close" aria-label="Close">×</button></header>
       ${avail.length ? `<section class="ep-sec ep-roll">
-        <p class="ep-note">Per task, the median rollout of the five by team efficiency S, seen through the robot's head camera in the simulator, at 4×. Click a video to enlarge it.${avail.length < 4 ? " A VLA alone has no message channel, so it runs with communication off only." : ""}</p>
-        <div class="seg is-sm ep-modes" role="group" aria-label="Mode">${avail.map((k) => `<button type="button" data-v="${k}" aria-pressed="${k === mode}">${esc(modeName(k))}</button>`).join("")}</div>
-        <div class="ep-grid ep-rgrid">${cards(id, mode)}</div></section>`
+        <p class="ep-note">Five rollouts per task and mode, seen through the robot's head camera in the simulator, at 4×. “Median” shows the median one by team efficiency S; “All five” shows every rollout. Click a video to enlarge it.${avail.length < 4 ? " A VLA alone has no message channel, so it runs with communication off only." : ""}</p>
+        <div class="ep-ctl"><div class="seg is-sm ep-modes" role="group" aria-label="Mode">${avail.map((k) => `<button type="button" data-v="${k}" aria-pressed="${k === mode}">${esc(modeName(k))}</button>`).join("")}</div>
+        <div class="seg is-sm ep-all" role="group" aria-label="Rollouts"><button type="button" data-a="0" aria-pressed="true">Median</button><button type="button" data-a="1" aria-pressed="false">All five</button></div></div>
+        <div class="ep-body">${cards(id, mode, all)}</div></section>`
         : `<p class="ep-empty">No rollouts of ${esc(m.name)} yet.</p>`}
     </div>`;
     $(".ep-close", dlg).addEventListener("click", () => dlg.close());
     io?.disconnect();
     io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { root: dlg, threshold: 0.35 });
     observe(dlg);
+    const redraw = () => {
+      const body = $(".ep-body", dlg);
+      body.querySelectorAll("video").forEach((v) => { io.unobserve(v); v.pause(); });
+      body.innerHTML = cards(id, mode, all);
+      observe(body);
+      history.replaceState(null, "", `#model=${encodeURIComponent(id)}&mode=${mode}`);
+    };
     const seg = $(".ep-modes", dlg);
     seg?.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-v]");
       if (!b || b.dataset.v === mode) return;
       mode = b.dataset.v;
       seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      const grid = $(".ep-rgrid", dlg);
-      grid.querySelectorAll("video").forEach((v) => { io.unobserve(v); v.pause(); });
-      grid.innerHTML = cards(id, mode);
-      observe(grid);
-      history.replaceState(null, "", `#model=${encodeURIComponent(id)}&mode=${mode}`);
+      redraw();
+    });
+    const segA = $(".ep-all", dlg);
+    segA?.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-a]");
+      if (!b || (b.dataset.a === "1") === all) return;
+      all = b.dataset.a === "1";
+      segA.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      redraw();
     });
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;

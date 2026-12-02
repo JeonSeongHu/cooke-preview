@@ -14,7 +14,7 @@ Object.assign(window.CONTENT, {
      * that blends into the same task in simulation, under the only caption "Are current robots ready to collaborate with
      * real humans?"; the sim shot plays on inside the cut's first montage panel, so the montage starts as before; the motivation slides are held longer (build/demo_open/README.md).
      * See projectpage/build/demo_open/README.md and build_opening.sh. */
-    src: "media/v11240300-zh.mp4", // 12-02 (user: no repeated music): as v11240300-zg (approved opening and transition, identical frames to 0:20) but the music plays straight through (no 2-bar phrase repeat) and the two slide holds it paid for are gone (2:18).
+    src: "media/v11240300-zi.mp4", // 12-02 (user): the Cleanup task slide's real inset is now a v13-table trial (Astra, latency-aware, comm. on). Before: 12-02 (user: no repeated music): as v11240300-zg (approved opening and transition, identical frames to 0:20) but the music plays straight through (no 2-bar phrase repeat) and the two slide holds it paid for are gone (2:18).
     poster: "media/v11240300-d.jpg", // the final cut's title card
     label: "COOK·E demo video: the five kitchen tasks, the simulated human partner, the six metrics, the main findings and the real-world failures",
   },

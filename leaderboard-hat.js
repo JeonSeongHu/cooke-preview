@@ -2,12 +2,13 @@
  * 12-02 (user): the figure above the two tables. History: a chef's hat with the models at their team efficiency S
  * (commit 02e3956), then a flat redrawing of a chef illustration the user shared (e1208c5), then, at the user's request
  * ("use this outline, only change its colours to COOK·E style"), that illustration itself, recoloured by
- * projectpage/build/chef_recolor.py into media/leaderboard_chef.webp.
+ * projectpage/build/chef_recolor.py into media/leaderboard_chef.webp; 12-02 later: a new tall-toque chef the user supplied,
+ * used as is (media/leaderboard_chef_v3.webp).
  * HAT.draw(host, items, opts): items = [{ id, name, type, S }]; the models sit along the bottom in rank order (S, best
  * first). Badges and text are sized in screen pixels (k = px per unit), so more models fit as small badges.
  */
 window.HAT = (() => {
-  const W = 1992, H = 1205; // the recoloured illustration's size
+  const W = 1536, H = 1024; // 12-02 (user): the chef illustration the user supplied (projectpage/leadeboard_chef_img.png), used as is
   const BROWN = "#4f3127";
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const short = (name) => {
@@ -23,13 +24,13 @@ window.HAT = (() => {
   // into it painted out; terracotta -> tomato, peach -> cream).
   const scene = () => `
       <defs><filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter></defs>
-      <image href="media/leaderboard_chef.webp?v=2" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+      <image href="media/leaderboard_chef_v3.webp" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
       <g class="hat-ms"></g>`;
 
   // The models sit on the apron and shirt in rank order (best first), left to right, in as many rows as needed.
   const layout = (items, z) => {
     // 12-02 (user: "smaller and compact, like the RoboDojo mountain"): small circles, small names, tight gaps and rows.
-    const left = 240, right = W - 240, top = 1075, rowH = 2 * z.r + 6 / z.k;
+    const left = 372, right = W - 372, top = 872, rowH = 2 * z.r + 6 / z.k; // on the flat part of the apron (x 352-1170 at y 880)
     const gap = 6 / z.k, wOf = (m, i) => 2 * (i === 0 ? z.r0 : z.r) + (z.names ? m.name.length * (i === 0 ? z.fs0 : z.fs) * 0.56 + 12 / z.k : 0);
     const rows = [[]]; let x = 0;
     items.forEach((m, i) => {

@@ -31,7 +31,7 @@ window.BOARD_COPY = {
   hat: { // 12-02 (user): a chef after an illustration the user shared, in the COOK·E style (replaces the chef's hat)
     title: "The kitchen brigade",
     sub: (n, mode) => `${n} models on the chef's apron in rank order by team efficiency S (${mode}), best first. Click a model to watch its episodes.`,
-    alt: "A chef in COOK·E colours with a robot mouse on its hat; the models sit on the apron in rank order by team efficiency S.",
+    alt: "A chef in a tall toque with a small robot mouse on top; the models sit on the apron in rank order by team efficiency S.",
   },
   showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
