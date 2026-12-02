@@ -26,19 +26,24 @@ window.BOARD_COPY = {
   taskLabel: "Task columns",
   metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
   rankLabel: "Rank by",
-  ranks: [["S", "Ranked by S · task efficiency"], ["C", "Ranked by C · robot contribution"]],
+  ranks: [["S", "Ranked by S · team efficiency"], ["C", "Ranked by C · robot contribution"]],
   showLabel: "Show",
+  hat: { // 12-02 (user): a chef's hat in place of RoboDojo's mountain
+    title: "The chef's hat",
+    sub: (n, mode) => `${n} models · team efficiency S · ${mode}. Higher is better: the flag is two humans (H-H, 100%), the dashed line human alone (H, 0%). The top of the hat is still open.`,
+    alt: "Each model sits on a chef's hat at the height of its team efficiency S; the flag on top is two humans (H-H, S = 100%) and a dashed line marks human alone (H, S = 0%). No model reaches the dashed line.",
+  },
   showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
-  heads: { S: ["S", "↑", "Task efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
+  heads: { S: ["S", "↑", "Team efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
   showBW: "+ B, W", hideBW: "− B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
-  refs: { title: "References", h: "Human-alone (H)", hh: "Two humans (H-H)" },
+  refs: { title: "References", h: "Human alone (H)", hh: "Two humans (H-H)" },
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
   notes: [
-    "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0 and B < 1), as in the paper's Fig. 5.",
+    "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0% and B < 100%), as in the paper's Fig. 5.",
     "One table ranks by S, the other by C (ties in C are ordered by S); “+ Per task” adds a column per task with that table's metric. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
     "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public.",
   ],
@@ -61,8 +66,8 @@ window.BOARD_COPY = {
     {
       id: "metrics", title: "How we evaluate",
       items: [
-        ["S · Task efficiency ↑", "The area under the task-progress curve, placed between the two references: S = 0 matches H, S = 1 matches H-H, and S < 0 indicates less progress over time than the human-alone baseline."],
-        ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only): B = 1 for H, B < 1 when the robot takes work off the human, and B ≈ 0.5 for H-H on average across the tasks."],
+        ["S · Team efficiency ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches H, S = 100% matches H-H, and S below 0% indicates less progress over time than the human-alone baseline."],
+        ["B · Human burden ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only), in percent: B = 100% for H, below 100% when the robot takes work off the human, and about 50% for H-H on average across the tasks."],
         ["C · Robot contribution ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],
         ["W · Human delayed time ↓", "Time the human spends blocked by the robot's arm, waiting for an item only the robot can provide, and fixing the robot's errors, as a share of H's completion time."],
         ["Runs", "Five rollouts per task and mode for every policy. A run ends at twice the human-alone time and keeps its partial progress."],

@@ -233,7 +233,48 @@
 .lb-half .lb-card { margin-top: .5rem; }
 .lb-rankhead { font: 600 1.0625rem/1.2 var(--display); letter-spacing: -.01em; }
 .lb-rankhead small { font-size: .875rem; color: var(--tomato); }
-.lb-split:not(.has-tasks) .lb-table .c-model { width: auto; }
 .lb-table thead th.is-rank .lb-h { color: var(--fg); font-weight: 600; }
 @media (max-width: 1100px) { .lb-split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .lb-split.has-tasks .lb-table .lb-t { display: table-cell; } }
+
+/* 12-02 (user: "a big gap between model and type"; after the RoboDojo table): the model column no longer takes the spare
+ * width; S and C (and B, W) share it, values centred, and the column a table is ranked by is tinted. */
+.lb-split:not(.has-tasks) .lb-table .c-model { width: 15.5rem; }
+.lb-split:not(.has-tasks) .lb-table .c-type { width: 7rem; }
+.lb-split:not(.has-tasks) .lb-table :is(.c-s, .c-c, .c-b, .c-w) { width: auto; }
+.lb-split .lb-table td.lb-num:not(.lb-t), .lb-split .lb-table thead th.lb-num:not(.lb-t) { text-align: center !important; }
+.lb-split .lb-table thead .lb-groups th.lb-g { text-align: center; }
+.lb-table .is-rank { background: color-mix(in srgb, var(--tomato) 7%, transparent); }
+.lb-table thead th.is-rank { background: color-mix(in srgb, var(--tomato) 10%, transparent); }
+.lb-table td.is-rank { font-size: .9375rem; }
+.lb-table td.is-rank:not(.lb-s) { font-weight: 600; }
+@media (max-width: 1250px) { .lb-split:not(.has-tasks) .lb-table .c-model { width: 11.5rem; } .lb-split:not(.has-tasks) .lb-table .c-type { width: 6.5rem; } }
+
+/* 12-02 (user): the chef's hat above the tables. */
+.lb-hatcard { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--r-l); background: #faf6ef; overflow: hidden; }
+.lb-hathead { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem 0; }
+.lb-hathead h2 { font: 600 1.25rem/1.2 var(--display); letter-spacing: -.01em; }
+.lb-hathead p { margin-top: .25rem; font-size: .8125rem; color: var(--muted); }
+.lb-hatdate { font: 400 var(--t-label)/1 var(--mono); color: var(--muted); white-space: nowrap; }
+#lb-hat { margin-top: .5rem; }
+.hat-svg { display: block; width: 100%; height: auto; }
+.hat-svg text { font-family: var(--body); }
+.hat-cap text { font: 500 15px var(--mono); fill: #4f3127; }
+.hat-tick text { font: 400 13px var(--mono); fill: #4f3127; opacity: .6; }
+.hat-m { transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .4s; }
+.hat-code { font-weight: 700; text-anchor: middle; }
+.hat-name { font-size: 12.5px; font-weight: 500; text-anchor: middle; fill: #2a1d18; paint-order: stroke; stroke: #fdfaf5; stroke-width: 4px; stroke-linejoin: round; }
+.hat-name.is-top { font-size: 14px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .hat-m { transition: none; } }
+@media (max-width: 640px) { .hat-name { font-size: 15px; } .hat-cap text { font-size: 18px; } }
+
+/* 12-02 (user): the pooled column heads spell out the metric ("Team efficiency", "Robot contribution") above the letter. */
+.lb-table thead .lb-hname { display: block; margin-bottom: .1875rem; font: 500 .75rem/1.2 var(--body); color: var(--fg); white-space: normal; }
+.lb-table thead th.lb-num:not(.lb-t) { vertical-align: bottom; }
+
+/* 12-02: with B and W shown, four metric heads share the room; a narrower model column and tighter heads keep
+ * "Robot contribution" whole. */
+.lb-split.has-bw:not(.has-tasks) .lb-table .c-model { width: 12rem; }
+.lb-split.has-bw:not(.has-tasks) .lb-table .c-type { width: 6.5rem; }
+.lb-split.has-bw .lb-table thead th.lb-num:not(.lb-t) { padding-left: .25rem !important; padding-right: .25rem !important; }
+.lb-split.has-bw .lb-table thead .lb-hname { font-size: .6875rem; }

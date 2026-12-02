@@ -14,7 +14,10 @@
   const num = (v, d = 2) => (v == null ? "–" : v.toFixed(d).replace("-", "−"));
   const pct = (v) => (v == null ? "–" : `${Math.round(v * 100)}%`);
   const sec = (v) => (v == null ? "–" : v < 1 ? v.toFixed(2) : v.toFixed(1));
-  const fmt = (k, v) => (k === "W" || k === "C" || k === "D" ? pct(v) : k === "R" ? sec(v) : num(v));
+  // 12-02 (user): every metric in percent. S x 100 (H = 0%, H-H = 100%, below 0% = worse than one human alone),
+  // B x 100 (H = 100%), C and W are shares already; one decimal.
+  const pc1 = (v) => (v == null ? "–" : `${(Math.abs(v) < 5e-4 ? 0 : v * 100).toFixed(1).replace("-", "−")}%`);
+  const fmt = (k, v) => (k === "R" ? sec(v) : pc1(v));
   const IDX = { S: 0, B: 1, W: 2, C: 4, D: 5, R: 6 };
   // 11-30: the pooled block follows the project page's Results table: Team D S · Human B W · Robot C R.
   // 11-30 (user): D and R left out. 12-01 (user): B and W hidden by default (ranking uses S or C); a button in the
@@ -61,6 +64,7 @@
             <label><span>${L.showLabel}</span><span class="lb-toggles"><button type="button" class="lb-bw" id="lb-tasks" aria-pressed="false">${L.showTasks}</button><button type="button" class="lb-bw" id="lb-bwbtn" aria-pressed="false">${L.showBW}</button></span></label>
           </div>
         </div>
+        <figure class="lb-hatcard"><figcaption class="lb-hathead"><div><h2>${L.hat.title}</h2><p id="lb-hatsub"></p></div><span class="lb-hatdate">${D.updated}</span></figcaption><div id="lb-hat"></div></figure>
         <div class="lb-split" id="lb-split">${L.ranks.map(([k, l]) => `<div class="lb-half"><h3 class="lb-rankhead">${l} <small>${L.heads[k][1]}</small></h3>
           <div class="lb-card"><div class="lb-scroll"><table class="lb-table" data-rank="${k}"></table></div></div></div>`).join("")}</div>
         <ul class="lb-notes">${L.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
@@ -119,23 +123,23 @@
       const c = m.modes[mode];
       const all = c.all;
       return `<tr${i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
-        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === metric ? " lb-s" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${num(v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
+        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === metric ? " lb-s is-rank" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${fmt("S", v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
         ${TASKS.map((t) => { const v = c.tasks[t.id]; const g = t === TASKS[0] ? " lb-g" : ""; return v ? `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`; }).join("")}
       </tr>`;
     }).join("");
     const muted = rest.map((m) => `<tr class="lb-off">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
     const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
-      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${num(vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
+      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${k === metric ? " is-rank" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${fmt("S", vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
       ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${per(t.id)}</td>`).join("")}</tr>`;
     // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g">${L.cols[g]}</th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
-          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `${H[k][0]} <small>${H[k][1]}</small>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
+          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `<span class="lb-hname">${H[k][2]}</span>${H[k][0]} <small>${H[k][1]}</small>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
           ${TASKS.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t", metric)).join("")}
         </tr>
       </thead>
@@ -146,9 +150,19 @@
       </tbody>
       <tbody>${body}${muted}</tbody>`;
   };
+  // 12-02 (user): the chef's hat (leaderboard-hat.js) follows the track tabs and the mode switch.
+  const drawHat = () => {
+    if (!window.HAT) return;
+    const items = D.models.filter((m) => (track === "all" || m.track === track) && !m.pending && m.modes[mode]?.all)
+      .map((m) => ({ id: m.id, name: m.name, type: m.type, S: m.modes[mode].all[IDX.S] }));
+    $("#lb-hatsub").textContent = L.hat.sub(items.length, L.modeNames[mode]);
+    HAT.draw($("#lb-hat"), items, { label: L.hat.alt });
+  };
   const draw = () => {
     $("#lb-split").classList.toggle("has-tasks", showTasks);
+    $("#lb-split").classList.toggle("has-bw", showBW);
     tables.forEach(drawOne);
+    drawHat();
   };
 
   // 12-02 (user): two switches above the tables, "+ Per task" and "+ B, W"; they apply to both tables.
