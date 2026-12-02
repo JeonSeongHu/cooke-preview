@@ -3,15 +3,18 @@
  * (commit 02e3956), then a flat redrawing of a chef illustration the user shared (e1208c5), then, at the user's request
  * ("use this outline, only change its colours to COOK·E style"), that illustration itself, recoloured by
  * projectpage/build/chef_recolor.py into media/leaderboard_chef.webp; 12-02 later: a new tall-toque chef the user supplied,
- * used as is (media/leaderboard_chef_v3.webp).
+ * used as is (media/leaderboard_chef_v3.webp); 12-02 later still: a portrait version with a longer apron and a mouse
+ * holding a spatula (media/leaderboard_chef_v4.webp).
  * 12-02 (user: "the models cannot be told apart", then "the axis goes up"): a vertical S axis on the chef, -150% at the
  * bottom edge, 0% at the brim of the toque and 100% at its top. Human only (0%) and Human - Human (100%) are orange dashed lines across the
  * figure, and each model sits at its S; its name and score (a bare number) show on hover or focus.
  * HAT.draw(host, items, opts): items = [{ id, name, track, marks, S }]. Sizes are in screen pixels (k = px per unit).
  */
 window.HAT = (() => {
-  const W = 1536, H = 1024; // the chef illustration
-  const Y_ZERO = 466, Y_BOT = H - 40, Y_HH = 116; // 12-02 (user): 0% at the bottom of the toque, 100% at its top, -150% at the bottom edge
+  // 12-02 (user): the portrait chef (media/leaderboard_chef_v4.webp, 1024 x 1536) drawn centred on a 1536-wide canvas.
+  const W = 1536, IMG_W = 1024, IMG_H = 1536, S = 0.75; // canvas width; image size; image units -> canvas units
+  const IW = IMG_W * S, IH = IMG_H * S, IX = (W - IW) / 2, H = IH; // the image box on the canvas; the base height
+  const Y_HH = 170 * S, Y_ZERO = 392 * S, Y_BOT = H - 40; // 100% at the top of the toque, 0% at its brim, -150% near the bottom
   const AXIS_X = 196, LINE_X1 = W - 150;
   const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -33,8 +36,8 @@ window.HAT = (() => {
   // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
   // illustration's bottom rows are stretched down (apron orange in the middle, shirt cream at the sides) under a light
   // paper grain, and the fade moves to the new bottom edge. The height animates with the badges (0.7 s).
-  const ART = "media/leaderboard_chef_v3.webp?v=20261202b", FADE = 72;
-  const EXT_TOP = 918, SEAM = 40; // the illustration fades to white from about y 940: the strip starts above and fades in over SEAM
+  const ART = "media/leaderboard_chef_v4.webp?v=20261202a", FADE = 72;
+  const SEAM = 40, EXT_TOP = H - SEAM; // the apron runs to the image's bottom edge: the strip overlaps the last rows and fades in
   const scene = () => `
       <defs>
         <filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter>
@@ -44,14 +47,14 @@ window.HAT = (() => {
         <mask id="ck-ms" maskUnits="userSpaceOnUse" x="0" y="${EXT_TOP}" width="${W}" height="6000"><rect y="${EXT_TOP}" width="${W}" height="6000" fill="url(#ck-seam)"/></mask>
         <linearGradient id="ck-fh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <linearGradient id="ck-fv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop class="fv-a" offset="${FADE / H}" stop-color="#fff"/><stop class="fv-b" offset="${1 - FADE / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <mask id="ck-mh" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fh)"/></mask>
+        <mask id="ck-mh" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="${IX}" width="${IW}" height="${H}" fill="url(#ck-fh)"/></mask>
         <mask id="ck-mv" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fv)"/></mask>
       </defs>
-      <g mask="url(#ck-mv)"><g mask="url(#ck-mh)">
-        <image href="${ART}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+      <g class="hat-art" mask="url(#ck-mv)" style="mix-blend-mode:multiply"><g mask="url(#ck-mh)"> <!-- multiply: the picture's near-white paper takes the page colour -->
+        <image href="${ART}" x="${IX}" width="${IW}" height="${IH}"/>
         <g mask="url(#ck-ms)">
-          <g filter="url(#ck-hblur)"><svg class="hat-ext" x="0" y="${EXT_TOP}" width="${W}" height="0" viewBox="0 ${EXT_TOP - 6} ${W} 6" preserveAspectRatio="none"><image href="${ART}" width="${W}" height="${H}"/></svg></g>
-          <rect class="hat-grain" x="0" y="${EXT_TOP}" width="${W}" height="0" fill="#000" filter="url(#ck-grain)" style="mix-blend-mode:multiply"/>
+          <g filter="url(#ck-hblur)"><svg class="hat-ext" x="${IX}" y="${EXT_TOP}" width="${IW}" height="0" viewBox="0 ${IMG_H - 8} ${IMG_W} 6" preserveAspectRatio="none"><image href="${ART}" width="${IMG_W}" height="${IMG_H}"/></svg></g>
+          <rect class="hat-grain" x="${IX}" y="${EXT_TOP}" width="${IW}" height="0" fill="#000" filter="url(#ck-grain)" style="mix-blend-mode:multiply"/>
         </g>
       </g></g>
       <g class="hat-axis"></g>
