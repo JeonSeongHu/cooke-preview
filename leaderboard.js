@@ -32,6 +32,21 @@
   </svg></span>`;
   const seg = (id, label, options, on) => `<div class="seg is-sm" id="${id}" role="group" aria-label="${label}">${options.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === on}">${l}</button>`).join("")}</div>`;
   const typeClass = (t) => ({ "Agent": "is-agent", "VLA": "is-vla", "VLA + planner": "is-plan", "VLA + oracle plan": "is-oracle" }[t] || "");
+  // 12-02 (user): model rows in the yellow-box design. A round logo per model (a second, small one for the planner
+  // or agent paired with a VLA), neutral type chips, plain rank numbers, "Open weights" as text.
+  const MARKS = {
+    astra: ["openai"], argon: ["gemini"], "opus-5.5": ["claude"], "fable-5.2": ["claude"],
+    molmoact2: ["molmo"], "molmoact2+astra": ["molmo", "openai"], "molmoact2+seq": ["molmo", "planner"],
+    pi05: ["pi"], "pi05+astra": ["pi", "openai"], "pi05+seq": ["pi", "planner"],
+  };
+  const mark = (name) => `<img src="media/leaderboard-marks/${name}.svg" alt="" draggable="false">`;
+  const brand = (m) => {
+    const [main, partner] = MARKS[m.id] || ["policy"];
+    return `<span class="lb-brand${partner ? " has-partner" : ""}" data-track="${m.track}" data-model="${m.id}" aria-hidden="true">${mark(main)}${partner ? `<span class="lb-brand-partner">${mark(partner)}</span>` : ""}</span>`;
+  };
+  const humanMark = (pair) => pair
+    ? `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="8" r="2.7"/><path d="M2.5 18v-1.5c0-2.5 2.2-4.3 5.5-4.3s5.5 1.8 5.5 4.3V18m.5-5.7c.6-.1 1.3-.1 2-.1 3.3 0 5.5 1.8 5.5 4.3V18"/></svg>`
+    : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19v-1.2c0-2.8 2.7-4.8 6.5-4.8s6.5 2 6.5 4.8V19"/></svg>`;
 
   const ready = D.models.filter((m) => !m.pending);
   const counts = { all: D.models.length, agents: D.models.filter((m) => m.track === "agents").length, vla: D.models.filter((m) => m.track === "vla").length };
@@ -116,8 +131,8 @@
     });
     const H = L.heads;
     const tcount = TASKS.length;
-    const model = (m, i) => `<td class="lb-rank">${i == null ? "" : i < 3 ? `<span class="lb-medal">${i + 1}</span>` : i + 1}</td>
-      <th scope="row" class="lb-model"><b>${m.name}</b><span>${m.org}${m.open ? ` <em class="lb-open">${L.cols.open}</em>` : ""}</span></th>
+    const model = (m, i) => `<td class="lb-rank">${i == null ? "" : i + 1}</td>
+      <th scope="row" class="lb-model"><div class="lb-model-in">${brand(m)}<div class="lb-model-copy"><b>${m.name}</b><span class="lb-model-meta">${m.org.replace(/\s*\u00b7\s*/g, " / ")}${m.open ? " · Open weights" : ""}</span></div></div></th>
       <td class="lb-type"><span class="lb-badge ${typeClass(m.type)}">${m.type}</span></td>`;
     const body = has.map((m, i) => {
       const c = m.modes[mode];
@@ -130,7 +145,7 @@
     const muted = rest.map((m) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
     const hhB = D.refs.hhB;
     const noneHelped = !has.some((m) => (m.modes[mode].all?.[IDX.S] ?? 0) > 0);
-    const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><b>${name}</b></th><td class="lb-type"></td>
+    const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><div class="lb-model-in"><span class="lb-human-icon">${humanMark(name === L.refs.hh)}</span><div class="lb-model-copy"><b>${name}</b></div></div></th><td class="lb-type"></td>
       ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${k === metric ? " is-rank" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${fmt("S", vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
       ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${per(t.id)}</td>`).join("")}</tr>`;
     // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.

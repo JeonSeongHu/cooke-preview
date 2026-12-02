@@ -355,3 +355,32 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .lb-refgap[aria-hidden="true"] td { padding-block: .125rem; }
 .lb-refs + tbody tr:first-child td, .lb-refs + tbody tr:first-child th { border-top: 0; }
 .lb-table .lb-refs :is(td, th) { border-left: 0 !important; border-right: 0 !important; }
+
+/* 12-02 (user): model rows in the yellow-box design: logo circles, neutral type chips, plain rank numbers. */
+.lb-table td.lb-rank { font: 500 .8125rem/1 var(--body); color: #5a6170; }
+.lb-model-in { display: flex; gap: .625rem; align-items: center; min-width: 0; }
+.lb-model-copy { min-width: 0; }
+.lb-table .lb-model .lb-model-meta { display: block; margin-top: .25rem; font: 400 .75rem/1.3 var(--body); color: #5a6170; }
+.lb-brand {
+  --lb-brand-ring: #bdaddc;
+  position: relative; flex: 0 0 auto; display: inline-grid; place-items: center;
+  width: 2.1rem; aspect-ratio: 1; margin: 0; border: 1.5px solid var(--lb-brand-ring); border-radius: 50%; background: #fff;
+}
+.lb-brand[data-track="agents"] { --lb-brand-ring: #adbed9; }
+.lb-brand[data-model="fable-5.2"] { --lb-brand-ring: #cca3bc; }
+.lb-brand img { width: 66%; aspect-ratio: 1; object-fit: contain; }
+.lb-brand.has-partner > img { width: 61%; transform: translate(-9%, -9%); }
+.lb-table .lb-model .lb-brand-partner {
+  position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 46%; aspect-ratio: 1; margin: 0;
+  border: 1px solid var(--lb-brand-ring); border-radius: 50%; background: #fff;
+}
+.lb-brand-partner img { width: 65%; aspect-ratio: 1; object-fit: contain; }
+.lb-table .lb-model .lb-human-icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 2.1rem; aspect-ratio: 1; margin: 0;
+  border: 1px solid #dce0e6; border-radius: 50%; background: #fff; color: #4b5564;
+}
+.lb-human-icon svg { width: 67%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lb-table .lb-badge, .lb-table .lb-badge.is-agent, .lb-table .lb-badge.is-vla, .lb-table .lb-badge.is-plan, .lb-table .lb-badge.is-oracle {
+  padding: .125rem .375rem; border: 1px solid #dfe2e8; border-radius: .3rem; background: #fff; color: #475063;
+  font: 600 .75rem/1.25 var(--body); letter-spacing: 0; white-space: nowrap;
+}
