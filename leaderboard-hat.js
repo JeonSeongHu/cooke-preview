@@ -20,10 +20,14 @@ window.HAT = (() => {
   const short = (name) => name;
 
   // 12-02 (user: "0% at the bottom of the hat, -150% at the very bottom"): the toque runs from 0% (its brim) to 100%
-  // (its top), and the body below from 0% down to -150% (the bottom edge); lower scores stay at the bottom edge.
-  const scaleFor = () => {
-    const y = (v) => (v >= 0 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, v) : Y_ZERO + (Y_BOT - Y_ZERO) * Math.min(1, -v / 1.5));
-    return { ticks: [-1.5, -1, -0.5, 0, 0.5, 1], y };
+  // (its top), and the body below from 0% down to -150% (the bottom edge). 12-02 (user: "just continue it downwards"):
+  // a score below -150% extends the axis under the illustration at the same scale, and the figure grows to fit it.
+  const scaleFor = (items) => {
+    const y = (v) => (v >= 0 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, v) : Y_ZERO + (Y_BOT - Y_ZERO) * (-v / 1.5));
+    const lo = Math.min(-1.5, Math.floor(Math.min(...items.map((m) => m.S), 0) / 0.5) * 0.5);
+    const ticks = [];
+    for (let t = lo; t <= 0.0001; t += 0.5) ticks.push(Math.round(t * 10) / 10);
+    return { ticks: [...ticks, 0.5, 1], y, lo };
   };
 
   const scene = () => `
@@ -52,11 +56,13 @@ window.HAT = (() => {
       }
     }
     const r = Math.max(22 / k, 28), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k;
-    const { ticks, y } = scaleFor();
+    const { ticks, y, lo } = scaleFor(items);
+    const yLow = y(lo);
+    host.querySelector(".hat-svg").setAttribute("viewBox", `0 0 ${W} ${Math.max(H, Math.ceil(yLow + r + 24 / k))}`);
 
     // The axis with its ticks on the left, and the two human baselines across the figure.
     host.querySelector(".hat-axis").innerHTML = `
-      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${Y_BOT}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${yLow.toFixed(1)}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
       ${ticks.map((t) => `<line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
         <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(t) + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">${tickText(t)}</text>`).join("")}
       <text class="hat-axisname" x="${AXIS_X}" y="${(Y_HH - 14 / k).toFixed(1)}" style="font-size:${(tfs * 1.15).toFixed(1)}px">S</text>
