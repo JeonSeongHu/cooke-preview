@@ -105,10 +105,11 @@
     const on = k === key;
     return `<th scope="col" class="lb-num${groupFirst(k) ? " lb-g" : ""}${on ? " is-rank" : ""}"${on ? ` aria-sort="${R.DIR[k] > 0 ? "descending" : "ascending"}"` : ""}><button type="button" class="lb-sortbtn" data-sort="${k}" title="${L.sortHint}"><span class="lb-h"><span class="lb-hname">${H[k][2]}</span>${H[k][0]} <small>${H[k][1]}</small></span></button></th>`;
   };
-  // A pooled value: S and P in a span (fixed width); P = 0 reads "no contribution", muted.
+  // A pooled value: S and P in a span. 12-02 (user): P = 0 is a number like any other P ("0.00"),
+  // muted, with the reason in its tooltip.
   const pooled = (k, v, cls) => {
-    if (k === "P" && v === 0) return `<td class="${cls} lb-p0" title="${L.noContributionHint}"><span>${L.noContribution}</span></td>`;
-    return `<td class="${cls}">${k === "S" || k === "P" ? `<span>${fmt(k, v)}</span>` : fmt(k, v)}</td>`;
+    const p0 = k === "P" && v === 0;
+    return `<td class="${cls}${p0 ? " lb-p0" : ""}"${p0 ? ` title="${L.noContributionHint}"` : ""}>${k === "S" || k === "P" ? `<span>${fmt(k, v)}</span>` : fmt(k, v)}</td>`;
   };
 
   const drawTable = () => {
@@ -138,8 +139,11 @@
       ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}"${k === "C" ? ` title="${L.refs.byDef}"` : ""}>${v[k] == null ? "–" : k === "S" || k === "P" ? `<span>${fmt(k, v[k])}</span>` : fmt(k, v[k])}</td>`).join("")}
       ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}"${key === "C" ? ` title="${L.refs.byDef}"` : ""}>${fmt(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
     const body = rows.map((r) => (r.kind === "model" ? modelRow(r) : r.kind === "ref" ? refRow(r) : offRow(r))).join("");
-    // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
+    // Column widths: leaderboard.css ("column widths"); Model or the task columns take what is left.
     const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-p"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
+    // The column counts for the table's minimum width (leaderboard.css, "column widths").
+    table.style.setProperty("--lb-np", np);
+    table.style.setProperty("--lb-nt", tcount);
     $("#lb-rankhead").innerHTML = `${rankTitle(key)} <small>${H[key][1]}</small>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>

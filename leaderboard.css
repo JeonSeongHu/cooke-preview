@@ -151,11 +151,7 @@
 .lb-table thead .lb-t button { max-width: none; }
 .lb-table th, .lb-table td { overflow: hidden; }
 @media (max-width: 1100px) { .lb-table .c-s { width: 4.5rem; } .lb-table .c-type { width: 7rem; } .lb-table .c-t { width: 4.75rem; } .lb-table .c-t:last-child { width: 5.75rem; } }
-@media (max-width: 860px) {
-  .lb-table { table-layout: auto; }
-  .lb-table col { width: auto !important; }
-  .lb-table th, .lb-table td { overflow: visible; }
-}
+/* 12-02: narrow screens keep the fixed layout too; see "column widths" at the end. */
 
 /* The first three rows in the current order: a coloured rank and a light tint. */
 .lb-medal { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; border-radius: 50%; font: 600 .6875rem/1 var(--mono); color: #fff; }
@@ -359,11 +355,54 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .lb-table thead .lb-sortbtn:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
 .lb-table thead .lb-sortbtn:focus-visible { outline: 2px solid var(--tomato); outline-offset: 1px; }
 .lb-table thead th.is-rank .lb-sortbtn { box-shadow: inset 0 -2px 0 var(--tomato); border-radius: .375rem .375rem 0 0; }
-.lb-table td.lb-num.lb-p0 { white-space: normal; color: var(--muted); font-weight: 400; }
-.lb-table td.lb-p0 span { font: 400 .6875rem/1.2 var(--mono); }
+.lb-table td.lb-num.lb-p0 { color: var(--muted); font-weight: 400; } /* P = 0: "0.00", muted */
 .lb-table tbody tr.lb-inplace { background: color-mix(in srgb, var(--f-cool) 7%, transparent); }
 .lb-table tbody tr.lb-inplace > * { border-top: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent); border-bottom: 1.5px dashed color-mix(in srgb, var(--muted) 55%, transparent); }
 .lb-inplace .lb-model b { font-style: italic; }
 .lb-reftag { display: inline-block; padding: .1875rem .375rem; border: 1px dashed color-mix(in srgb, var(--muted) 60%, transparent); border-radius: .375rem; font: 500 .625rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-/* Narrow screens: the table keeps its columns and scrolls sideways inside its card. */
-@media (max-width: 860px) { .lb-merged .lb-table { min-width: 42rem; } }
+
+/* 12-02 (user: the columns broke when "+ B, W" or "+ Per task" was switched on): column widths of the one table, by
+ * rule rather than per combination. The fixed layout reads the widths from the <colgroup>:
+ *   - #, Type and every pooled metric (P, S, B, W, C) have set widths; the metric columns all share one width;
+ *   - without the per-task columns, Model takes what is left; with them, Model has a set width and the task columns
+ *     share what is left equally;
+ *   - the table is never narrower than the sum of the column minimums (the counts come from leaderboard.js as --lb-np
+ *     and --lb-nt); below that the card scrolls sideways instead of squeezing or clipping a column. */
+#lb-split {
+  --lb-w-rank: 3rem;
+  --lb-w-type: 8.5rem;     /* "VLA + planner" on one line */
+  --lb-w-model: 14.5rem;   /* set width with the task columns on; the minimum without them */
+  --lb-w-num: 5.5rem;      /* a pooled metric column with the task columns on: a two-line head over "−145.8%" */
+  --lb-w-task: 5rem;       /* the least a task column gets: "−1102.0%" (S, latency-aware) */
+}
+/* Without the task columns the metric columns grow with the screen (up to 9rem) and Model takes the rest. */
+#lb-split:not(.has-tasks) { --lb-w-num: clamp(5.5rem, 9vw, 9rem); --lb-w-model: 11rem; --lb-w-task: 0rem; }
+@media (max-width: 1250px) {
+  #lb-split { --lb-w-type: 6.25rem; --lb-w-model: 11rem; }
+  #lb-split:not(.has-tasks) { --lb-w-model: 10rem; }
+}
+@media (max-width: 640px) {
+  #lb-split, #lb-split:not(.has-tasks) { --lb-w-rank: 2.75rem; --lb-w-type: 0rem; --lb-w-model: 9.5rem; }
+}
+#lb-split .lb-table {
+  table-layout: fixed; width: 100%;
+  min-width: calc(var(--lb-w-rank) + var(--lb-w-type) + var(--lb-w-model) + var(--lb-np, 3) * var(--lb-w-num) + var(--lb-nt, 0) * var(--lb-w-task));
+}
+#lb-split .lb-table col.c-rank { width: var(--lb-w-rank); }
+#lb-split .lb-table col.c-type { width: var(--lb-w-type); }
+#lb-split .lb-table col:is(.c-p, .c-s, .c-b, .c-w, .c-c) { width: var(--lb-w-num); }
+#lb-split .lb-table col.c-model { width: auto; }
+#lb-split .lb-table col.c-t { width: auto; }
+#lb-split.has-tasks .lb-table col.c-model { width: var(--lb-w-model); }
+/* The same padding in every metric and task cell (values are centred), so equal columns hold equal room. */
+#lb-split .lb-table :is(th, td).lb-num { padding-left: .375rem !important; padding-right: .375rem !important; }
+#lb-split .lb-table thead .lb-hname { font-size: .6875rem; }
+#lb-split .lb-table td.lb-rank, #lb-split .lb-table th.lb-rank { padding-left: .75rem !important; padding-right: .25rem; }
+#lb-split .lb-table .lb-badge { max-width: 100%; }
+/* Every value is centred the same way in model and reference rows (the old fixed-width span of the S column is off). */
+#lb-split .lb-table td.lb-num span { display: inline; min-width: 0; }
+/* Phones: Type is hidden by collapsing its column (hiding the cells alone would shift every later cell left). */
+@media (max-width: 640px) {
+  #lb-split .lb-table .lb-type { display: table-cell; }
+  #lb-split .lb-table col.c-type { visibility: collapse; }
+}

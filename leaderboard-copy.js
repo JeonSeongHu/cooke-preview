@@ -40,7 +40,7 @@ window.BOARD_COPY = {
   sortHint: "Sort by this column",
   showBW: "+ B, W", hideBW: "− B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
   refs: { title: "References", h: "Human alone (H)", hh: "Two humans (H-H)", tag: "Reference", note: "References are shown in place, without a rank.", byDef: "by definition" },
-  noContribution: "no contribution", noContributionHint: "P = 0: the robot finished no task unit (C = 0%)",
+  noContributionHint: "P = 0: the robot finished no task unit (C = 0%)",
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
