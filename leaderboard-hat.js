@@ -11,10 +11,12 @@
  * HAT.draw(host, items, opts): items = [{ id, name, track, marks, S }]. Sizes are in screen pixels (k = px per unit).
  */
 window.HAT = (() => {
-  // 12-02 (user): the portrait chef (media/leaderboard_chef_v4.webp, 1024 x 1536) drawn centred on a 1536-wide canvas.
-  const W = 1536, IMG_W = 1024, IMG_H = 1536, S = 0.75; // canvas width; image size; image units -> canvas units
-  const IW = IMG_W * S, IH = IMG_H * S, IX = (W - IW) / 2, H = IH; // the image box on the canvas; the base height
-  const Y_HH = 170 * S, Y_ZERO = 392 * S, Y_BOT = H - 40; // 100% at the top of the toque, 0% at its brim, -150% near the bottom
+  // 12-02 (user): the portrait chef (media/leaderboard_chef_v4.webp, 1024 x 1536) fills the canvas width, but at first
+  // only the old figure's height (down to the top of the apron) shows. The long apron below appears only when the axis
+  // runs further down; the stretched strip is used only past the picture's own bottom edge.
+  const W = 1536, IMG_W = 1024, IMG_H = 1536, S = W / IMG_W; // canvas width; image size; image units -> canvas units
+  const IW = W, IH = IMG_H * S, IX = 0, H = 1355; // the image box on the canvas; the height shown at first (12-02, user: 1.3 x the old figure)
+  const Y_HH = 170 * S, Y_ZERO = 392 * S, Y_BOT = H - 40; // 100% at the top of the toque, 0% at its brim, -150% near the first bottom
   const AXIS_X = 196, LINE_X1 = W - 150;
   const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -37,7 +39,7 @@ window.HAT = (() => {
   // illustration's bottom rows are stretched down (apron orange in the middle, shirt cream at the sides) under a light
   // paper grain, and the fade moves to the new bottom edge. The height animates with the badges (0.7 s).
   const ART = "media/leaderboard_chef_v4.webp?v=20261202a", FADE = 72;
-  const SEAM = 40, EXT_TOP = H - SEAM; // the apron runs to the image's bottom edge: the strip overlaps the last rows and fades in
+  const SEAM = 40, EXT_TOP = IH - SEAM; // past the picture's bottom edge the strip overlaps its last rows and fades in
   const scene = () => `
       <defs>
         <filter id="ck-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="${BROWN}" flood-opacity=".22"/></filter>
@@ -65,7 +67,7 @@ window.HAT = (() => {
     const svg = host.querySelector(".hat-svg");
     if (!svg) return;
     host._vb = vb;
-    const ext = vb > H + 0.5 ? vb - EXT_TOP : 0;
+    const ext = vb > IH + 0.5 ? vb - EXT_TOP : 0;
     svg.setAttribute("viewBox", `0 0 ${W} ${vb.toFixed(1)}`);
     svg.querySelector(".hat-ext").setAttribute("height", ext.toFixed(1));
     svg.querySelector(".hat-grain").setAttribute("height", ext.toFixed(1));
@@ -89,6 +91,23 @@ window.HAT = (() => {
     host._raf = requestAnimationFrame(step);
   };
 
+  // 12-02 (user, after a reference drawing): each model is a little mouse seen from above with a round white belly that
+  // holds its logo. 12-02 (user: "a bit creepy; no outlines, more natural"): no ink lines, soft cream fur, short limbs with
+  // round paws, a thin tail and two-tone ears; then (user) no limbs or ears, only the snout and the tail. Units are the belly
+  // radius r; the belly centre is the model's point.
+  const M_INK = "#c98f55", M_FUR = "#f3cf98", M_FUR_D = "#e6b77a", M_BELLY = "#fffaf3";
+  const mouse = (r) => {
+    const n = (v) => (v * r).toFixed(1);
+    const tail = `M${n(0.04)} ${n(1.32)} C${n(0.3)} ${n(1.8)} ${n(0.1)} ${n(2.12)} ${n(-0.3)} ${n(2.3)}`;
+    return `<g class="hat-mouse" filter="url(#ck-sh)">
+      <path d="${tail}" fill="none" stroke="${M_FUR_D}" stroke-width="${n(0.11)}" stroke-linecap="round"/>
+      <path d="M${n(-0.6)} ${n(-0.9)} C${n(-0.46)} ${n(-1.55)} ${n(-0.2)} ${n(-2.08)} ${n(-0.06)} ${n(-2.26)} Q${n(0)} ${n(-2.34)} ${n(0.06)} ${n(-2.26)} C${n(0.2)} ${n(-2.08)} ${n(0.46)} ${n(-1.55)} ${n(0.6)} ${n(-0.9)} Z" fill="${M_FUR}"/>
+      <circle cx="0" cy="${n(-2.27)}" r="${n(0.08)}" fill="${M_INK}"/>
+      <ellipse cy="${n(-0.02)}" rx="${n(1.24)}" ry="${n(1.38)}" fill="${M_FUR}"/>
+      <circle r="${n(1)}" fill="${M_BELLY}"/>
+    </g>`;
+  };
+
   const draw = (host, items, opts = {}) => {
     host._hat = [items, opts];
     const wpx = host.clientWidth || 1200, k = wpx / W;
@@ -109,10 +128,10 @@ window.HAT = (() => {
         host._ro.observe(host);
       }
     }
-    const r = Math.max(22 / k, 28), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k;
+    const r = Math.max(17 / k, 21), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k; // r: the mouse's belly (logo) radius
     const { ticks, y, lo } = scaleFor(items);
     const yLow = y(lo);
-    growTo(host, Math.max(H, Math.ceil(yLow + r + 24 / k)));
+    growTo(host, Math.max(H, Math.ceil(yLow + r * 2.5 + 24 / k)));
 
     // The axis with its ticks on the left, and the two human baselines across the figure.
     host.querySelector(".hat-axis").innerHTML = `
@@ -123,15 +142,15 @@ window.HAT = (() => {
       ${[[0, "Human only"], [1, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
         <text class="hat-base" x="${LINE_X1}" y="${(y(v) - 7 / k).toFixed(1)}" fill="${ORANGE_TEXT}" style="font-size:${fs.toFixed(1)}px">${name}</text>`).join("")}`;
 
-    // Models: a logo circle at its S; its name and score appear on hover or focus (12-02, user). A model that would
-    // overlap a higher-scoring one moves one column to the right.
-    const colW = 2 * r + gap * 3;
+    // Models: a little mouse seen from above, its belly holding the logo, at its S; its name and score appear on hover
+    // or focus (12-02, user). A mouse that would overlap a higher-scoring one moves one column to the right.
+    const colW = 3.6 * r + gap * 2;
     const x0 = W / 2;
     const done = [];
     const placed = [...items].sort((a, b) => b.S - a.S).map((m) => {
       const cy = y(m.S);
       let col = 0;
-      while (done.some((o) => o.col === col && Math.abs(o.cy - cy) < 2 * r + gap)) col += 1;
+      while (done.some((o) => o.col === col && Math.abs(o.cy - cy) < 4.7 * r)) col += 1; // snout to tail
       const p = { ...m, cx: x0 + col * colW, cy, col };
       done.push(p);
       return p;
@@ -149,11 +168,11 @@ window.HAT = (() => {
       const tw = (m.name.length + pct(m.S).length + 1) * fs * 0.56 + 14 / k;
       const label = `${m.name}, S ${pct(m.S)}: watch its episodes`;
       const inner = `<title>${rank + 1}. ${esc(m.name)}: S = ${pct(m.S)}</title>
-        <circle r="${r.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(2 / k).toFixed(1)}" filter="url(#ck-sh)"/>
+        ${mouse(r)}
         ${partner ? logo(main, -r * 0.12, -r * 0.12, r * 1.15) : logo(main, 0, 0, r * 1.3)}
-        ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${ring}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}
-        <g class="hat-tip"><rect x="${(-tw / 2).toFixed(1)}" y="${(-r - gap - fs * 1.6).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
-          <text class="hat-name" x="0" y="${(-r - gap - fs * 0.45).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(m.name)} <tspan class="hat-score">${pct(m.S)}</tspan></text></g>`;
+        ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${M_FUR_D}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}
+        <g class="hat-tip"><rect x="${(-tw / 2).toFixed(1)}" y="${(-r * 2.55 - gap - fs * 1.6).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
+          <text class="hat-name" x="0" y="${(-r * 2.55 - gap - fs * 0.45).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(m.name)} <tspan class="hat-score">${pct(m.S)}</tspan></text></g>`;
       const at = `translate(${m.cx.toFixed(1)}px, ${m.cy.toFixed(1)}px)`;
       if (!el) {
         el = document.createElementNS("http://www.w3.org/2000/svg", "g");
