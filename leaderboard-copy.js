@@ -22,7 +22,7 @@ window.BOARD_COPY = {
     "aware-off": "Latency-aware · comm. off",
     "aware-on": "Latency-aware · comm. on",
   },
-  defaultMode: "aware-off",
+  defaultMode: "avg", // 12-02 (user): the average of the four modes by default (was aware-off)
   taskLabel: "Task columns",
   metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
   rankLabel: "Rank by",
