@@ -1,84 +1,48 @@
-/* COOK·E door intro (intro.js). A sliding door drawn over the page, in the look of the leaderboard's chef
- * illustration: the chef comes up behind the counter, the sign on the wall turns from Closed to Open, and the
- * whole door slides aside to show the page.
- * Flat colours taken from the illustration, the same in both themes. The wall has the illustration's own
- * background colour, so the picture needs no frame or fade.
- * Sizes follow the chef: --ch is the picture's height, --cw its width, and every part is a fraction of them. */
+/* COOK·E door intro (intro.js). A sliding door drawn over the page. The chef and the mouse of the leaderboard
+ * picture are redrawn as SVG in intro.js so that every part can move on its own; this file only places the stage,
+ * sets the type and draws the door's edge, the paper grain and the Skip button.
+ * Flat colours taken from the illustration, the same in both themes.
+ * The stage is a square SVG (1000 × 1000 units) standing on the bottom edge; --sh is its side. */
 
 /* Until intro.js draws the door, the page hides behind the wall colour (class set by the inline script in index.html). */
 html.intro-pending body::before { content: ""; position: fixed; inset: 0; z-index: 1001; background: #faf6f5; }
 
 .intro {
-  --wall: #faf6f5; --paper: #fffdfa; --ink: #4f3127; --text: #2a1d18; --apron: #f79250; --brass: #c9973f; --counter: #f3e7d6;
+  --wall: #faf6f5; --paper: #fffdfa; --ink: #4f3127;
   --vh: 1vh;
-  --ch: min(calc(84 * var(--vh)), 64vw);
-  --cw: calc(var(--ch) * 1.5);
-  --ct: calc(var(--ch) * .1);                                    /* counter height */
-  --top: calc(100% - var(--ct) - var(--ch) * .925);              /* top edge of the picture */
+  --sh: min(calc(94 * var(--vh)), 152vw);
   position: fixed; inset: 0; z-index: 1000; overflow: hidden;
-  color: var(--text); font-family: "Google Sans Flex", system-ui, sans-serif;
+  color: var(--ink); font-family: "Google Sans Flex", system-ui, sans-serif;
   cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 @supports (height: 1svh) { .intro { --vh: 1svh; } }
 
-/* ---------- The door: one flat sheet that slides off to the left ---------- */
+/* ---------- The door: one sheet that whips off to the left ---------- */
 .intro-door { position: absolute; inset: 0; will-change: transform; }
-.intro-wall { position: absolute; inset: 0; overflow: hidden; background: var(--wall); }
-.intro-wall > * { position: absolute; }
-/* Its leading edge, seen only while it slides: an ink line and a soft shade on the page behind. */
+/* The wall runs on past the left of the screen (40% more), so the door leaves no gap there as it draws back and leans. */
+.intro-wall { position: absolute; top: 0; bottom: 0; left: -40%; width: 140%; overflow: hidden; background: var(--wall); }
+/* Its leading edge, seen only while it moves: an ink line and a soft shade on the page behind. */
 .intro-edge {
-  position: absolute; left: 100%; top: 0; bottom: 0; width: 1.75rem; border-left: 2px solid var(--ink);
+  position: absolute; left: 100%; top: -10%; bottom: -10%; width: 1.75rem; border-left: 2px solid var(--ink);
   background: linear-gradient(90deg, rgba(79, 49, 39, .13), rgba(79, 49, 39, 0));
 }
 
-/* ---------- The chef (media/leaderboard_chef_v3.webp, used as is) ---------- */
-.intro-chef { left: calc(50% - var(--cw) / 2); bottom: calc(var(--ct) - var(--ch) * .075); width: var(--cw); height: var(--ch); will-change: transform; }
-.intro-chef i { position: absolute; inset: 0; background: url("media/leaderboard_chef_v3.webp") center / 100% 100% no-repeat; }
-/* The mouse is a second copy of the picture cut to the mouse (down to its feet), so it can hop. The patch covers
- * the mouse in the first copy only while the second one is in the air. */
-.intro-chef .is-patch, .intro-chef .is-mouse {
-  clip-path: polygon(42.32% 0, 57.42% 0, 57.42% 10.84%, 53.78% 10.84%, 53.78% 11.33%, 52.8% 11.33%, 52.8% 10.99%, 48.31% 10.99%, 48.31% 11.33%, 46.74% 11.33%, 46.74% 10.84%, 42.32% 10.84%);
-}
-.intro-chef .is-patch { background: var(--wall); opacity: 0; }
-.intro-chef .is-mouse { will-change: transform; }
+/* ---------- The stage ---------- */
+.intro-stage { position: absolute; left: calc(64.2857% - var(--sh) / 2); bottom: calc(var(--sh) * -.05); width: var(--sh); height: var(--sh); overflow: visible; }
+.intro-stage text { font-family: "Google Sans Flex", system-ui, sans-serif; fill: var(--ink); }
+.intro-stage .t-sign { font-size: 40px; font-weight: 600; text-anchor: middle; letter-spacing: -.4px; }
+.intro-stage .t-head { font-size: 21px; font-weight: 600; }
+.intro-stage .t-item { font-size: 20px; font-weight: 450; fill: #2a1d18; }
 
-.intro-counter { left: 0; right: 0; bottom: 0; height: var(--ct); background: var(--counter); border-top: 2px solid var(--ink); }
-
-/* ---------- The sign: hangs on a cord from a brass peg and turns about the cord ---------- */
-.intro-sign {
-  --sw: calc(var(--ch) * .25);
-  left: calc(50% - var(--cw) * .25 - var(--sw) / 2); top: calc(var(--top) + var(--ch) * .12); width: var(--sw);
-  transform-origin: 50% 0; perspective: calc(var(--sw) * 5);
+/* Paper grain over the whole wall, as in the illustration. */
+.intro-grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .31 0 0 0 0 .19 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.intro-peg { display: block; width: calc(var(--sw) * .07); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--brass); }
-.intro-cord { display: block; width: 100%; height: calc(var(--sw) * .2); margin-top: calc(var(--sw) * -.035); overflow: visible; }
-.intro-cord path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.intro-card { position: relative; aspect-ratio: 2 / 1; transform-style: preserve-3d; }
-.intro-face {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  border: 1.5px solid var(--ink); border-radius: .375rem; background: var(--paper); color: var(--ink);
-  font-size: calc(var(--sw) * .19); font-weight: 600; line-height: 1; letter-spacing: -.01em;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-}
-.intro-face.is-open { background: var(--apron); transform: rotateY(180deg); }
 
-/* ---------- The menu: a card pinned to the wall on the other side of the hat ---------- */
-.intro-menu { left: calc(50% + var(--cw) * .25); top: calc(var(--top) + var(--ch) * .085); width: 0; display: flex; justify-content: center; font-size: max(.6875rem, calc(var(--ch) * .0235)); }
-.intro-list {
-  position: relative; flex: none; width: 12.5em; padding: 1.25em 1.3em 1.15em;
-  border: 1.5px solid var(--ink); border-radius: .375rem; background: var(--paper); line-height: 1.5;
-}
-.intro-list::before { content: ""; position: absolute; left: calc(50% - .32em); top: -.36em; width: .64em; aspect-ratio: 1; border-radius: 50%; background: var(--brass); }
-.intro-list b { display: block; font-weight: 600; color: var(--ink); }
-.intro-list ul { margin: .25em 0 0; padding: 0; list-style: none; }
-.intro-list li { font-weight: 450; }
-.intro-list hr { margin: .8em 0 .7em; border: 0; border-top: 1px solid rgba(79, 49, 39, .28); }
-
-/* Tall and narrow screens: the chef a little smaller, the sign alone above the hat. */
+/* Tall and narrow screens: no menu card (the sign stays). */
 @media (max-width: 760px), (max-aspect-ratio: 5 / 4) {
-  .intro { --ch: min(calc(60 * var(--vh)), 126vw); }
-  .intro-menu { display: none; }
-  .intro-sign { --sw: calc(var(--ch) * .3); left: calc(50% - var(--sw) / 2); top: calc(var(--top) - var(--ch) * .36); }
+  .intro-stage .s-menu { display: none; }
 }
 
 /* ---------- Skip ---------- */
