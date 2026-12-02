@@ -258,7 +258,7 @@
 .lb-hatdate { font: 400 var(--t-label)/1 var(--mono); color: var(--muted); white-space: nowrap; }
 #lb-hat { margin-top: .5rem; }
 /* 12-02 (user): the figure as compact as RoboDojo's mountain; on wide screens the hat stays this short. */
-.lb-hatcard { max-width: 76rem; margin-inline: auto; }
+.lb-hatcard { max-width: 66rem; margin-inline: auto; } /* about 640 px tall, like the RoboDojo mountain */
 .hat-svg { display: block; width: 100%; height: auto; }
 .hat-svg text { font-family: var(--body); }
 .hat-cap text { font-family: var(--mono); font-weight: 500; fill: #4f3127; }
