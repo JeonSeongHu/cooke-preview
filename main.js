@@ -105,7 +105,7 @@
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
     ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Abstract", "abstract", 0, false], ["Benchmark", "benchmark-cards", 1, true],
-    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true], ["Robot contributions", "contrib", 5, true],
+    ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true], ["Robot contributions", "contrib", 5, true], ["Hazardous failures", "hazards", 6, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
   ];
@@ -541,12 +541,23 @@
     </div>
   </div></section>` : "";
 
+  // 06 Hazardous failures (12-02, user): real-world moments in which a failure is physical (content-hazard.js). The
+  // cards are .rf-card, so the clips play while on screen and open magnified on a click like those of 04 and 05.
+  const HZ = window.CONTENT_HAZARD || null;
+  const hazardSec = HZ?.items?.length ? `<section class="pad" id="hazards"><div class="wrap">
+    ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
+    <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
+      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)} · ${/off/i.test(it.mode) ? "comm. off" : "comm. on"} · ${it.speed}×</span><span class="fx-meta">${it.task} · ${MODEL(it.robot)}</span></div>
+      <figcaption><b>${it.title}</b>${it.cap}</figcaption>
+    </figure>`).join("")}</div>
+  </div></section>` : "";
+
   $("#app").innerHTML = `
     <nav class="nav" aria-label="Sections"><div class="wrap nav-in">
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${contribSec}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${contribSec}${hazardSec}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 

@@ -1585,3 +1585,7 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 /* 12-02 (user): the clip tag is split: "Sim"/"Real" top left, "latency-free · 4×" / "latency-aware · 16×" top right. */
 .fx-tag.fx-tag-r { left: auto; right: .625rem; background: rgba(20, 18, 16, .62) !important; text-transform: none; letter-spacing: .02em; }
 .fx-tag-r:empty { display: none; }
+
+/* 06 Hazardous failures (12-02, user): six real-world clips in the 04 / 05 card style; three across on wide screens. */
+.hz-grid { margin-top: 1.5rem; }
+@media (min-width: 1200px) { .rf-grid.hz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
