@@ -103,7 +103,7 @@
   // A sortable metric head: a button; the head of the current order carries aria-sort and the tint.
   const head = (k, key) => {
     const on = k === key;
-    return `<th scope="col" class="lb-num${groupFirst(k) ? " lb-g" : ""}${on ? " is-rank" : ""}"${on ? ` aria-sort="${R.DIR[k] > 0 ? "descending" : "ascending"}"` : ""}><button type="button" class="lb-sortbtn" data-sort="${k}" title="${L.sortHint}"><span class="lb-h"><span class="lb-hname">${H[k][2]}</span>${H[k][0]} <small>${H[k][1]}</small></span></button></th>`;
+    return `<th scope="col" class="lb-num${groupFirst(k) ? " lb-g" : ""}${on ? " is-rank" : ""}"${on ? ` aria-sort="${R.DIR[k] > 0 ? "descending" : "ascending"}"` : ""}><button type="button" class="lb-sortbtn" data-sort="${k}" title="${L.sortHint}"><span class="lb-h${H[k][2] ? "" : " lb-hfull"}">${H[k][2] ? `<span class="lb-hname">${H[k][2]}</span>` : ""}${H[k][0]} <small>${H[k][1]}</small></span></button></th>`;
   };
   // A pooled value: S and P in a span. 12-02 (user): P = 0 is a number like any other P ("0.00"),
   // muted, with the reason in its tooltip.
@@ -150,7 +150,7 @@
     $("#lb-rankhead").innerHTML = `${rankTitle(key)} <small>${H[key][1]}</small>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[key][2]} ${key} ${H[key][1]}</th>` : ""}</tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks} · ${H[key][2] ? `${H[key][2]} ${key}` : H[key][0]} ${H[key][1]}</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
           ${KEYS.map((k) => head(k, key)).join("")}

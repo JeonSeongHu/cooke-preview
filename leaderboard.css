@@ -406,3 +406,10 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
   #lb-split .lb-table .lb-type { display: table-cell; }
   #lb-split .lb-table col.c-type { visibility: collapse; }
 }
+
+/* 12-02 (user): the combined score has no letter; its head spells "Collaboration score" in the letter's place, on up
+ * to two lines, so its column is a little wider than the other metric columns. */
+#lb-split { --lb-w-pextra: 1.75rem; }
+#lb-split .lb-table col.c-p { width: calc(var(--lb-w-num) + var(--lb-w-pextra)); }
+#lb-split .lb-table { min-width: calc(var(--lb-w-rank) + var(--lb-w-type) + var(--lb-w-model) + var(--lb-np, 3) * var(--lb-w-num) + var(--lb-w-pextra) + var(--lb-nt, 0) * var(--lb-w-task)); }
+.lb-table thead .lb-hfull { display: inline-block; white-space: normal; line-height: 1.2; }
