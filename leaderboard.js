@@ -55,17 +55,16 @@
     <a class="skip" href="#board">Skip to the leaderboard</a>
     <header class="lb-top"><div class="lb-wrap lb-top-in">
       <a class="lb-home" href="index.html" aria-label="COOK·E project page">${wordmark()}</a>
-      <a class="lb-back" href="index.html">← Project page</a>
+      <nav class="lb-topnav"><a class="lb-back" href="index.html">← Project page</a>${L.buttons.filter((b) => b.primary).map((b) => `<a class="lb-btn is-primary is-sm" href="${b.href}">${b.label}</a>`).join("")}</nav>
     </div></header>
     <main>
       <section class="lb-hero"><div class="lb-wrap">
         <h1>Leaderboard</h1>
-        <p class="lb-sub">${L.sub}</p>
-        <p class="lb-meta">${ready.length} models, ${D.tasks.length} tasks, ${D.modes.filter((k) => k !== "avg").length} evaluation modes, ${D.runs} scored runs. ${L.updated} ${D.updated}.</p>
-        <div class="lb-actions">${L.buttons.filter((b) => b.primary).map((b) => `<a class="lb-btn is-primary" href="${b.href}">${b.label}</a>`).join("")}</div>
+        <p class="lb-meta">${L.updated} ${D.updated}</p>
       </div></section>
 
       <section class="lb-board" id="board"><div class="lb-wrap">
+        <figure class="lb-hatcard"><div id="lb-hat"></div></figure>
         <div class="lb-bar">
           <div class="lb-tabs" role="tablist">${L.tracks.map(([k, l], i) => `<button type="button" role="tab" data-v="${k}" aria-selected="${i === 0}">${l}<span>${counts[k]}</span></button>`).join("")}</div>
           <div class="lb-ctl">
@@ -73,7 +72,6 @@
             <label><span>${L.showLabel}</span><span class="lb-toggles"><button type="button" class="lb-bw" id="lb-tasks" aria-pressed="false">${L.showTasks}</button><button type="button" class="lb-bw" id="lb-bwbtn" aria-pressed="false">${L.showBW}</button></span></label>
           </div>
         </div>
-        <figure class="lb-hatcard"><div id="lb-hat"></div></figure>
         <div class="lb-split" id="lb-split">${L.ranks.map(([k, l]) => `<div class="lb-half"><h3 class="lb-rankhead">${l} <small>${L.heads[k][1]}</small></h3>
           <div class="lb-card"><div class="lb-scroll"><table class="lb-table" data-rank="${k}"></table></div></div></div>`).join("")}</div>
         <ul class="lb-notes">${L.notes.map((n) => `<li>${n}</li>`).join("")}</ul>

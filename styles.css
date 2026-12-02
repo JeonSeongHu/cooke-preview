@@ -1587,3 +1587,10 @@ button.fl-card[aria-selected="true"] .fl-see { color: var(--tomato); }
 .fx-tag-r:empty { display: none; }
 /* 12-02: digits keep one width in clocks, counters and tables now that labels are not monospaced. */
 body { font-variant-numeric: tabular-nums; }
+
+/* 12-02 (user): no left accent bars on cards, steps, quotes and lists. */
+.ov-step, .ov-detail, .rwr-points li, .ev-quote, .rwc li, .md-note { border-left: 0 !important; padding-left: 0 !important; }
+.cr-human li, .pt-step, .pt-step.is-done, .pt-step.is-on, .pt-step.is-bad { border-left: 0 !important; }
+/* 12-02 (user): no small red numbers (section numbers, sidebar numbers, step numbers) and no red kicker labels above titles. */
+.sec-no, .nav ul a b, .pt-no, .cb-role { display: none !important; }
+.pt-step { grid-template-columns: 1fr; }

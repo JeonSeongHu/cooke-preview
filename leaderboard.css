@@ -436,3 +436,27 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 .lb-bar { border-bottom: 0; }
 .lb-tabs { border-bottom: 1px solid var(--line); }
 .lb-ctl { padding-top: .25rem; }
+
+/* 12-02 (user): the hero is the title and the date; Submit your model sits in the header; the track tabs and mode
+   switches sit right above the two tables, under the chef figure. */
+.lb-topnav { display: flex; align-items: center; gap: 1.25rem; }
+.lb-btn.is-sm { height: 2rem; padding: 0 .875rem; font-size: .8125rem; }
+.lb-hero .lb-meta { margin-top: .5rem; }
+.lb-hatcard + .lb-bar { margin-top: 1.5rem; }
+@media (max-width: 760px) { .lb-back { display: none; } }
+
+/* 12-02 (user): no small section numbers above the about sections. */
+.lb-no { display: none; }
+/* 12-02 (user): no red emphasis on the leaderboard: neutral ranked column, dark arrows, tab underline and button in ink;
+   the episode dialog's labels and links in ink as well. Focus rings keep their colour. */
+.lb-btn.is-primary { border-color: var(--fg); background: var(--fg); color: #fff; }
+.lb-btn.is-primary:hover { background: #3a3431; border-color: #3a3431; }
+.lb-tabs button[aria-selected="true"] { border-bottom-color: var(--fg); }
+.lb-table thead button i, .lb-table thead small, .lb-rankhead small { color: var(--muted); }
+.lb-table .is-rank, .lb-table thead th.is-rank { background: transparent; }
+.lb-table thead th.is-rank { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.lb-tag { border-color: var(--line); color: var(--muted); }
+.ep-kicker, .ep-task, .ep-more a { color: var(--muted); }
+/* 12-02 (user): a lighter yellow inside the human-baseline box. */
+.lb-table .lb-refs { border-color: #d8bd7e; }
+.lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th, .lb-table .lb-refs .is-rank { background: #fff1c7; }
