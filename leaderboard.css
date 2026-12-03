@@ -660,3 +660,11 @@ body.lb-page .seg { border-radius: .625rem; }
    (about 1150 px wide at desktop). */
 .hat-axisname { fill: var(--muted) !important; font-weight: 500 !important; }
 .lb-board .lb-hatcard { max-width: 64rem; }
+/* 12-03 (user): one top bar on both pages: the link to the other page in the same type and the bar's content in the
+   same width as on the project page. */
+.lb-back { font: 500 .9375rem/1 var(--body) !important; letter-spacing: 0 !important; color: var(--muted); }
+.lb-top .lb-wrap { max-width: 96rem; padding-inline: clamp(1rem, 2.5vw, 2rem); }
+.lb-top-in { height: 56px; }
+.lb-top .wm { font-size: 22px; }
+.lb-back { font-size: 15px !important; }
+.lb-top .lb-wrap { padding-inline: 32px; }

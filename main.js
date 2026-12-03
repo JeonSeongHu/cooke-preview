@@ -566,7 +566,12 @@
     </figure>`).join("")}</div>
   </div></section>` : "";
 
+  // 12-03 (user): the same top bar as the leaderboard page: the wordmark on the left, the leaderboard link on the right.
   $("#app").innerHTML = `
+    <header class="site-top"><div class="site-top-in">
+      <a class="site-home" href="#top" aria-label="COOK·E, back to top">${wordmark()}</a>
+      <nav class="site-links" aria-label="Pages"><a class="site-link" href="leaderboard.html">Leaderboard →</a></nav>
+    </div></header>
     <nav class="nav" aria-label="Sections"><div class="wrap nav-in">
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
