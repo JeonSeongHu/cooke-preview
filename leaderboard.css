@@ -631,3 +631,21 @@ html:has(> body.lb-page) { font-size: 112.5%; }
 @media (max-width: 760px) { .ep-head { flex-wrap: wrap; } .ep-stats { width: 100%; justify-content: flex-start; } .ep-stats div { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .lb-reveal { opacity: 1; transform: none; transition: none; } .ep-dlg[open], .ep-card, .lb-table tbody tr.lb-rise, .lb-table tbody tr.lb-fadein { animation: none; } }
 .ep-close:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* Leaderboard-only design tokens: Google Sans Flex for headings, text and labels, smaller corner radii and even digit
+   widths. The project page keeps its own tokens in styles.css. */
+body.lb-page {
+  --display: "Google Sans Flex", system-ui, sans-serif;
+  --body: "Google Sans Flex", system-ui, sans-serif;
+  --mono: "Google Sans Flex", system-ui, sans-serif;
+  --r-s: .375rem; --r-m: .5rem; --r-l: .625rem;
+  font-variant-numeric: tabular-nums;
+}
+body.lb-page .seg { border-radius: .625rem; }
+
+/* The logo in the rollout dialog head: a round badge like the table's, with the partner logo in its corner. */
+.ep-id .lb-brand { position: relative; flex: 0 0 auto; display: inline-grid; place-items: center; width: 3rem; height: 3rem; aspect-ratio: 1; margin: 0; }
+.ep-id .lb-brand > img { width: 66%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.ep-id .lb-brand.has-partner > img { width: 61%; transform: translate(-9%, -9%); }
+.ep-id .lb-brand-partner { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 46%; aspect-ratio: 1; margin: 0; border: 1px solid var(--lb-brand-ring); border-radius: 50%; background: #fff; }
+.ep-id .lb-brand-partner img { width: 65%; aspect-ratio: 1; object-fit: contain; }

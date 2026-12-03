@@ -50,6 +50,7 @@
     const [main, partner] = MARKS[m.id] || ["policy"];
     return `<span class="lb-brand${partner ? " has-partner" : ""}" data-track="${m.track}" data-model="${m.id}" aria-hidden="true">${mark(main)}${partner ? `<span class="lb-brand-partner">${mark(partner)}</span>` : ""}</span>`;
   };
+  window.COOKE_BRAND = brand; // the rollout dialog draws the same badge when it is opened from a link
   const humanMark = (pair) => pair
     ? `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="8" r="2.7"/><path d="M2.5 18v-1.5c0-2.5 2.2-4.3 5.5-4.3s5.5 1.8 5.5 4.3V18m.5-5.7c.6-.1 1.3-.1 2-.1 3.3 0 5.5 1.8 5.5 4.3V18"/></svg>`
     : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19v-1.2c0-2.8 2.7-4.8 6.5-4.8s6.5 2 6.5 4.8V19"/></svg>`;

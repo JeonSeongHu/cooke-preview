@@ -69,7 +69,7 @@ window.EPISODES = (() => {
     let mode = avail.includes(want) ? want : avail[0], all = false;
     dlg.innerHTML = `<div class="ep-in">
       <header class="ep-head">
-        <div class="ep-id"><span class="ep-rank" title="Rank by collaboration score in this mode"></span>${info.brand || ""}
+        <div class="ep-id"><span class="ep-rank" title="Rank by collaboration score in this mode"></span>${info.brand || (window.COOKE_BRAND ? window.COOKE_BRAND(m) : "")}
           <div><h2 id="ep-title">${esc(m.name)}</h2><p class="ep-sub">${esc(m.org.replace(/\s*\u00b7\s*/g, " / "))}, ${esc(m.type)}</p></div></div>
         <dl class="ep-stats"></dl>
         <button type="button" class="ep-close" aria-label="Close">×</button></header>
