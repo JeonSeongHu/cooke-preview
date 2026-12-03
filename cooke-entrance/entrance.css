@@ -12,7 +12,7 @@
 .ck-initial,.ck-poster{background:#d9c8aa url('./assets/facade.webp') center center/cover no-repeat}
 /* 12-03 (user: "while loading, white should show inside, not the kitchen"): the still shown before the 3D scene is ready has
    the door glass painted as the film's first frame (white light behind a light tint). */
-.ck-poster{background:url('./assets/facade-poster.webp?v=4') center/auto 105% no-repeat,url('./assets/facade-poster.webp?v=4') center/cover no-repeat,#d5c3a1}
+.ck-poster{background:url('./assets/facade-poster.webp?v=5') center/auto 105% no-repeat,url('./assets/facade-poster.webp?v=5') center/cover no-repeat,#d5c3a1}
 .ck-initial{z-index:2;pointer-events:none}
 .ck-research{display:flex;align-items:center;padding:0 clamp(24px,6.5vw,120px) 60px}
 .ck-still{background:#c4ad8d url('./assets/kitchen.webp') 50% 53%/cover no-repeat;z-index:-1}

@@ -94,7 +94,7 @@
     const controller=new AbortController();activeLoad=controller;
     timeout=setTimeout(()=>{if(attempt===id&&phase==='loading')unavailable()},9500);
     try{
-      loading??=import(bundled.module||new URL('scene.js?v=20261203k',base).href);
+      loading??=import(bundled.module||new URL('scene.js?v=20261203m',base).href);
       const mod=await loading;if(id!==attempt)return;
       const app=await mod.createEntrance(fresh,bundled.assets||{},controller.signal);
       if(id!==attempt){app.dispose();return}

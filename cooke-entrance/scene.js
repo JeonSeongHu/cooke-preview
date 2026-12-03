@@ -50,7 +50,7 @@ function environment(){
 }
 function signMap(word,front){
   return texture((ctx,w,h)=>{
-    const fg=front?'#fcf6f0':'#5b4031',bg=front?'#5b4031':'#ece3d6';
+    const fg=front?'#fcf6f0':'#5b4031',bg=front?'#5b4031':'#eeebe5';
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.strokeStyle=fg;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.strokeRect(17,16,w-34,h-32);
     ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='400 32px "Google Sans Flex", Arial, sans-serif';ctx.fillText(front?'Sorry, we’re':'Come in, we’re',w/2,69);
@@ -102,7 +102,7 @@ function headCorners(left,top,right,r,photo,scene){
   elevationShape(b,0,photo,scene);
 }
 function glowMap(){
-  return texture((g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(252,249,243,.98)');gr.addColorStop(.2,'rgba(242,234,223,.63)');gr.addColorStop(1,'rgba(238,228,214,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)},128,128);
+  return texture((g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(252,246,240,.98)');gr.addColorStop(.2,'rgba(235,232,226,.63)');gr.addColorStop(1,'rgba(217,215,210,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)},128,128);
 }
 // opts.span / opts.dpr: a fixed vertical span in photo pixels and pixel ratio (used once to render the loading still).
 export async function createEntrance(canvas, assets={},signal,opts={}){
@@ -122,7 +122,7 @@ export async function createEntrance(canvas, assets={},signal,opts={}){
   signal?.addEventListener('abort',release,{once:true});
   const loader=new T.TextureLoader();
   let exterior;
-  try{[exterior]=await Promise.all(['facade'].map(k=>loader.loadAsync(assets[k]||new URL(TILE+k+'.webp?v=20261203k',import.meta.url).href /* site: version so a changed facade is not served from cache */).then(m=>{if(disposed){m.dispose();throw new DOMException('Aborted','AbortError')}textures.add(m);return m})))}catch(e){release();throw e}
+  try{[exterior]=await Promise.all(['facade'].map(k=>loader.loadAsync(assets[k]||new URL(TILE+k+'.webp?v=20261203m',import.meta.url).href /* site: version so a changed facade is not served from cache */).then(m=>{if(disposed){m.dispose();throw new DOMException('Aborted','AbortError')}textures.add(m);return m})))}catch(e){release();throw e}
   for(const map of [exterior]){map.colorSpace=T.SRGBColorSpace;map.anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())}
   if(document.fonts){
     await Promise.allSettled([400,500].map(weight=>document.fonts.load(weight+' 32px "Google Sans Flex"')));
@@ -140,11 +140,24 @@ export async function createEntrance(canvas, assets={},signal,opts={}){
   // Site (12-03, user: "the floor shimmers"): 2 px strips instead of 12 px; each strip's texture is mapped linearly, so
   // narrower strips keep the paving from drifting inside a strip while the camera moves.
   for(let y=floorLine;y<H;y+=2){const end=Math.min(y+2,H);photoQuad([[0,y,floorDepth(y)],[0,end,floorDepth(end)],[W,end,floorDepth(end)],[W,y,floorDepth(y)]],photo,scene)}
-  // Mirrored edge strips keep wide monitors filled while preserving the center framing.
-  const surround=basic(exterior);for(const side of [-1,1]){
-    const edge=side<0?0:W,other=side<0?-W:W*2;
-    const points=[[edge,0],[edge,H],[other,H],[other,0]];
-    const u=side<0?0:1,u2=u-side*.04;quad(points.map(([x,y])=>project(x,y)),[[u,1],[u,0],[u2,0],[u2,1]],surround,scene);
+  // Mirror a clean strip from either edge at its native scale. This keeps the
+  // plaster grain and grout spacing consistent where a wide viewport sees past the photo.
+  const surround=basic(exterior),strip=72;
+  for(const side of [-1,1]){
+    const edge=side<0?0:W,positions=[],uv=[],indices=[];
+    for(let i=0;i<Math.ceil(W/strip);i++){
+      const x=edge+side*i*strip,next=x+side*strip;
+      const u=(edge-(i%2)*side*strip)/W,end=(edge-((i+1)%2)*side*strip)/W;
+      const corners=[[x,0,u],[x,H,u],[next,H,end],[next,0,end]];
+      for(const [px,py,tx] of corners){
+        positions.push(...project(px,py).toArray());uv.push(tx,1-py/H);
+      }
+      const j=4*i;indices.push(j,j+1,j+2,j,j+2,j+3);
+    }
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    geometry.setIndex(indices);scene.add(new T.Mesh(geometry,surround));
   }
   // Shallow projecting canopy and the sloped writing surface preserve native parallax.
   photoQuad([[540,49,3],[504,136,94],[1032,136,94],[999,49,3]],photo,scene);
