@@ -1705,3 +1705,19 @@ figure figcaption .cap-full { display: none; }
 .cb-name { font: 600 1.125rem/1.2 var(--body); }
 @media (max-width: 760px) { .cr-row.is-tasks .cr-text { grid-template-columns: minmax(0, 1fr); } }
 .cr-row.is-tasks { padding-bottom: clamp(1rem, 2.5vw, 2rem); }
+/* 12-03 (user): the Simulation / Real world pair starts level with its row's title. */
+.cr-row.is-real .rr { margin-top: 0; }
+/* 12-03 (user: "the metric explanations could be better"): the six metrics in the table's three groups, each with a
+   plain sentence and its direction in words. */
+.mk.mk-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-bottom: 1.75rem; }
+.mk-group { display: grid; gap: 1rem; align-content: start; padding-top: .75rem; border-top: 1px solid var(--fg); }
+.mk-g { margin: 0; font: 600 .875rem/1 var(--body); color: var(--muted); }
+.mk-item h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .625rem; margin: 0; font: 600 1.0625rem/1.25 var(--body); color: var(--fg); }
+.mk-dir { font: 500 .8125rem/1 var(--body); color: var(--muted); }
+.mk-item p { margin: .3rem 0 0; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+@media (max-width: 760px) { .mk.mk-groups { grid-template-columns: minmax(0, 1fr); } }
+/* 12-03 (user: "why does it wrap?"): section ledes may use the full column, so a short one stays on one line. */
+.sec-head .lede { max-width: none; }
+/* Metric names in the table head may wrap, so the table fits the column without sideways scrolling. */
+.rt-table { width: 100%; }
+.rt-table thead tr:last-child th { white-space: normal; max-width: 8rem; line-height: 1.25; vertical-align: bottom; }

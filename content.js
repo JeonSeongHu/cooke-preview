@@ -418,7 +418,7 @@ window.CONTENT = {
   tasks: {
     kicker: "Rollout Episodes",
     heading: "Watch a robot and a human <em>collaborate.</em>",
-    body: "Pick a task. The video is the robot's view, with the chat beside it. Under the video, <b>latency</b> sets whether the world waits while the robot thinks, and <b>comm.</b> sets whether the two can send messages. Below it, the same tasks on the real robot with a real participant.",
+    body: "Pick a task and a mode to watch a rollout. The same tasks on the real robot, with a real participant, follow below.", // 12-03 (user): shorter
     /* Earlier body, kept for reference: "Every task runs in four evaluation modes. With <b>latency off</b> (latency-free), the simulation pauses while the robot's model computes, which isolates decision quality; with <b>latency on</b> (latency-aware), the world keeps running and the human keeps working. With communication off, the agents coordinate only by watching. The videos here run with <b>communication on</b>; switch latency under each video." */
     /* Playback speeds for a clip that sets none. */
     speeds: [[0.5, "0.5×"], [1, "1×"], [2, "2×"]],

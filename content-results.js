@@ -37,18 +37,18 @@ Object.assign(window.CONTENT, {
   results: {
     kicker: "Main Results",
     claim: "No agent or policy <em>beats the human working alone.</em>",
-    body: "Simulation results for every policy: the average of the four modes, or one mode at a time with the switch above the table.",
+    body: "", // 12-03 (user): no lede; the mode switch and the table speak for themselves
     /* One line per column, worded like the results hub (the full definitions are in the paper). */
     /* Card titles for the metric key (proposal F, 11-30); the glyphs are illustrations, not data. */
     keyNames: { D: "Episodes done", S: "Task efficiency", B: "Human burden", W: "Human delayed time", C: "Robot contribution", R: "Robot response" },
     keyNote: "Glyphs are illustrations of what each metric measures; the numbers are in the table below.",
     keys: [
-      ["D", "↑", "runs that finish within the time limit (%)"],
-      ["S", "↑", "how fast the team progresses, from one person alone (0) to two people (1)"],
-      ["B", "↓", "how much work is left to the human; 1 = as much as working alone"],
-      ["W", "↓", "time the human loses to the robot (% of one person's time)"],
-      ["C", "↑", "the robot's share of the finished subtasks (%)"],
-      ["R", "↓", "the robot's thinking time per decision (s)"],
+      ["D", "↑", "Share of runs the team finishes within the time limit."],
+      ["S", "↑", "How fast the team progresses: 0 is one person working alone, 1 is two people."],
+      ["B", "↓", "How much work is still left to the human: 1 is as much as working alone."],
+      ["W", "↓", "Time the human loses waiting for the robot, blocked by it or fixing its errors."],
+      ["C", "↑", "The robot's share of the finished subtasks."],
+      ["R", "↓", "How long the robot thinks before each decision, in seconds."],
     ],
     table: {
       policy: "Policy",
