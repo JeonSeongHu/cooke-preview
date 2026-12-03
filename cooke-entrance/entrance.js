@@ -18,22 +18,22 @@
   const overlay=document.createElement('section');
   overlay.className='ck-overlay'+(demo?'':' ck-integrated');
   overlay.setAttribute('aria-label','Kitchen entrance film');
-  overlay.innerHTML='<div class="ck-visual" aria-hidden="true"><div class="ck-poster"></div><canvas class="ck-gl" hidden></canvas></div><div class="ck-bar" role="group" aria-label="Intro playback"><button class="ck-circle" type="button" data-toggle></button><input class="ck-seek" type="range" min="0" max="9.6" step="0.05" value="0" aria-label="Entrance animation position"><output class="ck-clock" aria-hidden="true">0:00</output><span class="ck-divider"></span><button type="button" data-skip>Skip intro</button><button type="button" data-replay hidden>Replay entrance</button></div><span class="ck-sr" role="status"></span>';
+  overlay.innerHTML='<div class="ck-visual" aria-hidden="true"><div class="ck-light"></div><div class="ck-poster"></div><canvas class="ck-gl" hidden></canvas></div><div class="ck-bar" role="group" aria-label="Intro playback"><button class="ck-circle" type="button" data-toggle></button><input class="ck-seek" type="range" min="0" max="9.6" step="0.05" value="0" aria-label="Entrance animation position"><output class="ck-clock" aria-hidden="true">0:00</output><span class="ck-divider"></span><button type="button" data-skip>Skip intro</button><button type="button" data-replay hidden>Replay entrance</button></div><span class="ck-sr" role="status"></span>';
   host.append(overlay);initial?.remove();
   // 12-03 (user: "our top bar hides the top"): the film starts below the site's top bar, which main.js renders later.
   const syncTop=()=>{if(demo||!overlay.isConnected)return;const bar=document.querySelector('.site-top');overlay.style.top=(bar?Math.round(bar.getBoundingClientRect().bottom):0)+'px'};
   syncTop();requestAnimationFrame(syncTop);addEventListener('DOMContentLoaded',syncTop,{once:true});addEventListener('resize',syncTop);
   const q=s=>overlay.querySelector(s);
   let canvas=q('canvas');
-  const visual=q('.ck-visual'),toggle=q('[data-toggle]'),skip=q('[data-skip]'),replay=q('[data-replay]'),seek=q('input'),clock=q('output'),divider=q('.ck-divider'),status=q('[role=status]');
+  const visual=q('.ck-visual'),glow=q('.ck-light'),toggle=q('[data-toggle]'),skip=q('[data-skip]'),replay=q('[data-replay]'),seek=q('input'),clock=q('output'),divider=q('.ck-divider'),status=q('[role=status]');
   const playIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5z"/></svg>';
   const pauseIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.2 4h3.4v12H5.2zm6.2 0h3.4v12h-3.4z"/></svg>';
   const replayIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.1A7 7 0 1 1 3 12h2.2a4.9 4.9 0 1 0 1-5.1L9 9.1H2.8V3.3z"/></svg>';
   replay.innerHTML=replayIcon+'Replay entrance';
   let engine=null,phase='loading',time=0,raf=0,prev=null,playing=!reduced.matches;
   let loading=null,attempt=0,visible=!document.hidden,disposed=false,seeking=false,resumeAfterSeek=false;
-  // 12-03 (user: "faster"): the film plays at twice its authored speed (9.6 s of scene time in 4.8 s).
-  const duration=9.6,speed=2,pointer={x:0,y:0},goal={x:0,y:0};
+  // 12-03 (user: "faster"): the film plays at twice its authored speed (9.6 s of scene time in about 3.8 s; 12-03: a little faster again).
+  const duration=9.6,speed=2.5,pointer={x:0,y:0},goal={x:0,y:0};
   const controls=[toggle,seek,clock,divider,skip];
   const cleanup=new AbortController(),events={signal:cleanup.signal};
   let activeLoad=null,timeout=null;
@@ -59,7 +59,8 @@
     const fade=Math.min(1,Math.max(0,(time-8.65)/.95));visual.style.opacity=String(1-fade*fade*(3-2*fade));
     seek.value=String(time);seek.style.setProperty('--ck-fill',(time/duration*100)+'%');clock.textContent='0:0'+Math.min(9,Math.floor(time/speed));
     seek.setAttribute('aria-valuetext',time.toFixed(1)+' seconds');
-    if(time>=3.6)entering(); // 12-03: the page's hero starts as the door begins to open, so it is already in view through the doorway
+    glow.style.opacity=String(1-Math.min(1,Math.max(0,(time-6.9)/2.2))**2*(3-2*Math.min(1,Math.max(0,(time-6.9)/2.2))));
+    if(time>=6.5)entering(); // 12-03: the page's hero starts just before the light clears, so it animates in as the page appears
   }
   function frame(now){
     raf=0;if(phase!=='scene'||!visible)return;
