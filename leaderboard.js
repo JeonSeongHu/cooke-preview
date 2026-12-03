@@ -156,7 +156,7 @@
     $("#lb-rankhead").innerHTML = `${rankTitle(key)} <small>${H[key][1]}</small>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks}, ${H[key][2] ? `${H[key][2]} ${key}` : H[key][0]} ${H[key][1]}</th>` : ""}</tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${H[key][2] || H[key][0]} per task</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
           ${KEYS.map((k) => head(k, key)).join("")}
@@ -174,7 +174,17 @@
     HAT.draw($("#lb-hat"), items, { label: L.hat.alt });
   };
   // 12-02 (user, after RoboDojo): a click on a model (a table row or a badge on the chef) opens its episodes.
-  const openEp = (id) => window.EPISODES && id && EPISODES.open(id, mode === "avg" ? undefined : mode); // opens on the mode shown here
+  // 12-03 (user): the rollout dialog shows the model's rank in the table as shown, its logo and its numbers in this mode.
+  const epInfo = (id) => {
+    const m = D.models.find((x) => x.id === id);
+    const tr = $(`#lb-table tbody tr[data-id="${CSS.escape(id)}"]`);
+    const rank = tr ? tr.querySelector(".lb-rank")?.textContent.trim() : "";
+    const all = m?.modes[mode]?.all;
+    const stat = (k) => (all ? fmt(k, R.valueOfCell(all, k)) : "–");
+    return { rank: /^\d+$/.test(rank) ? rank : "", brand: m ? brand(m) : "", modeName: L.modeNames[mode],
+      stats: [[H.P[0], stat("P")], [H.S[2], stat("S")], [H.C[2], stat("C")]] };
+  };
+  const openEp = (id) => window.EPISODES && id && EPISODES.open(id, mode === "avg" ? undefined : mode, epInfo(id)); // opens on the mode shown here
   // A click on a metric head re-ranks the table by it (a button, so Enter and Space work too); the focus stays on it.
   $("#lb-split").addEventListener("click", (e) => {
     const b = e.target.closest("thead button[data-sort]");
@@ -183,10 +193,40 @@
   });
   $("#lb-hat").addEventListener("click", (e) => { const g = e.target.closest(".hat-m"); if (g) openEp(g.dataset.id); });
   $("#lb-hat").addEventListener("keydown", (e) => { const g = e.target.closest(".hat-m"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEp(g.dataset.id); } });
+  // 12-03 (user: "smooth animations throughout"): when the table is redrawn (a new order, mode or columns), rows that
+  // stay slide from their old place to the new one and new rows fade in; on the first draw the rows rise in one by one.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let drawn = false;
+  const rowKey = (tr) => tr.dataset.id || (tr.classList.contains("lb-inplace") ? "ref" : "");
+  const flipTable = (redraw) => {
+    const tb = () => $("#lb-table tbody");
+    const before = new Map();
+    if (drawn && !still) tb()?.querySelectorAll("tr").forEach((tr) => before.set(rowKey(tr), tr.getBoundingClientRect().top));
+    redraw();
+    const rows = [...(tb()?.querySelectorAll("tr") || [])];
+    if (still) { drawn = true; return; }
+    if (!drawn) {
+      rows.forEach((tr, i) => { tr.classList.add("lb-rise"); tr.style.setProperty("--i", i); });
+      drawn = true;
+      return;
+    }
+    rows.forEach((tr) => {
+      const old = before.get(rowKey(tr));
+      if (old == null) { tr.classList.add("lb-fadein"); return; }
+      const dy = old - tr.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1) return;
+      tr.style.transform = `translateY(${dy}px)`;
+      tr.style.transition = "none";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        tr.style.transition = "transform .55s cubic-bezier(.2, .8, .2, 1)";
+        tr.style.transform = "";
+      }));
+    });
+  };
   const draw = () => {
     $("#lb-split").classList.toggle("has-tasks", showTasks);
     $("#lb-split").classList.toggle("has-bw", showBW);
-    drawTable();
+    flipTable(drawTable);
     drawHat();
   };
 
@@ -210,5 +250,12 @@
   };
   segment($("#lb-lat"), (v) => { lat = v; setMode(); });
   segment($("#lb-comm"), (v) => { comm = v; setMode(); });
+  // 12-03 (user): the hero, the chef figure, the controls, the table and the notes rise softly into view.
+  const reveal = $$(".lb-hero h1, .lb-hero .lb-meta, .lb-hatcard, .lb-bar2, .lb-rankhead, .lb-card, .lb-notes, .lb-sec");
+  if (!still && "IntersectionObserver" in window) {
+    reveal.forEach((el, i) => { el.classList.add("lb-reveal"); el.style.setProperty("--d", `${Math.min(i, 4) * 70}ms`); });
+    const ioR = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); ioR.unobserve(e.target); } }), { threshold: 0.08 });
+    reveal.forEach((el) => ioR.observe(el));
+  }
   draw();
 })();

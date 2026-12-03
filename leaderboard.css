@@ -582,3 +582,52 @@ html:has(> body.lb-page) { font-size: 112.5%; }
 .lb-model b, .lb-model-copy b { font-size: 1rem; }
 .lb-notes { font-size: .875rem; }
 .lb-table thead th .lb-hname { font-size: inherit !important; line-height: 1.25; }
+
+/* 12-03 (user): per-task heads in the same type as the other heads, on one line; the group label above them quiet. */
+.lb-table thead tr:last-child th.lb-t, .lb-table thead tr:last-child th.lb-t .lb-h { font: 500 .875rem/1.25 var(--body) !important; color: var(--muted); white-space: nowrap; }
+.lb-table thead .lb-groups th.lb-t { padding: .75rem .5rem 0 !important; font: 500 .8125rem/1.2 var(--body); color: var(--muted); text-align: center !important; }
+
+/* 12-03 (user: "smooth animations throughout"). Sections rise into view; table rows rise in one by one on the first draw,
+   slide to new places when the order changes (leaderboard.js) and fade in when new. */
+.lb-reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+.lb-reveal.is-in { opacity: 1; transform: none; }
+@keyframes lb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+.lb-table tbody tr.lb-rise { animation: lb-rise .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
+.lb-table tbody tr.lb-fadein { animation: lb-fade .45s ease both; }
+.lb-table tbody tr[data-id] { transition: background-color .2s; }
+.lb-bar2 .seg button, .lb-pt, .lb-btn { transition: background-color .25s, color .25s, border-color .25s, transform .15s; }
+.lb-bar2 .seg button:active, .lb-pt:active { transform: scale(.97); }
+
+/* 12-03 (user): the rollout dialog in the leaderboard's design: rank and logo in the head with the model's numbers in
+   this mode, no red kicker, larger quiet text, an orange mark for the median rollout, and a soft opening. */
+.ep-dlg { border-radius: .75rem; border-color: var(--line); background: #fbfaf9; }
+.ep-dlg[open] { animation: ep-open .38s cubic-bezier(.2, .8, .2, 1); }
+.ep-dlg[open]::backdrop { animation: lb-fade .3s ease; }
+@keyframes ep-open { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.ep-in { padding: 1.5rem 1.75rem 1.75rem; }
+.ep-head { align-items: center; gap: 1.25rem; margin: -1.5rem -1.75rem 0; padding: 1.25rem 1.75rem 1rem; top: -1.5rem; }
+.ep-id { display: flex; align-items: center; gap: .875rem; min-width: 0; flex: 1 1 auto; }
+.ep-rank { flex: 0 0 auto; min-width: 2.5rem; font: 700 1.875rem/1 var(--display); color: var(--fg); font-variant-numeric: tabular-nums; }
+.ep-rank.is-none { color: var(--muted); font-weight: 500; }
+.ep-id .lb-brand { width: 3rem; display: inline-grid; place-items: center; margin: 0; }
+.ep-head h2 { margin-top: 0; font: 600 1.625rem/1.15 var(--display); }
+.ep-sub { margin-top: .25rem; font-size: .9375rem; }
+.ep-stats { display: flex; gap: 1.5rem; margin: 0; }
+.ep-stats div { display: grid; gap: .25rem; text-align: right; }
+.ep-stats dt { font-size: .8125rem; color: var(--muted); }
+.ep-stats dd { margin: 0; font: 600 1.125rem/1 var(--body); font-variant-numeric: tabular-nums; }
+.ep-close { flex: 0 0 auto; border-radius: .5rem; font-size: 1.375rem; transition: border-color .2s, background-color .2s; }
+.ep-note { margin-top: .5rem; font-size: .875rem; line-height: 1.5; }
+.ep-ctl .seg button { padding: .625rem 1rem; font-size: .9375rem; }
+.ep-rowhead { font: 600 1rem/1.2 var(--display); }
+.ep-vid { border-radius: .5rem; }
+.ep-card figcaption { font-size: .9375rem; }
+.ep-task { font: 500 .8125rem/1.2 var(--body); letter-spacing: 0; color: var(--muted); }
+.ep-medtag { background: #f08a3c; color: #fff; font: 600 .75rem/1.2 var(--body); }
+.ep-card.is-med .ep-vid { box-shadow: 0 0 0 2px #f08a3c; }
+.ep-card { animation: lb-rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.ep-ztitle { font: 500 .875rem/1.3 var(--body); }
+@media (max-width: 760px) { .ep-head { flex-wrap: wrap; } .ep-stats { width: 100%; justify-content: flex-start; } .ep-stats div { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .lb-reveal { opacity: 1; transform: none; transition: none; } .ep-dlg[open], .ep-card, .lb-table tbody tr.lb-rise, .lb-table tbody tr.lb-fadein { animation: none; } }
+.ep-close:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
