@@ -1600,3 +1600,14 @@ body { font-variant-numeric: tabular-nums; }
 /* 06 Hazardous failures (12-02, user): six real-world clips in the 04 / 05 card style; three across on wide screens. */
 .hz-grid { margin-top: 1.5rem; }
 @media (min-width: 1200px) { .rf-grid.hz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* 12-03 (user): link buttons are an icon and a name. */
+.btn, .hero-lb { align-items: center; }
+.btn-ico { flex: 0 0 auto; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rs-link { display: flex; align-items: center; gap: .625rem; }
+.rs-link .btn-ico { width: 1.25em; height: 1.25em; color: var(--muted); }
+/* 12-03 (user: "the text is too small"): the project page one step larger, like the leaderboard (every rem size scales). */
+html { font-size: 112.5%; }
+/* The author list keeps its fixed rows: its size stays in pixels as before the larger root size. */
+.hero-authors.is-list { font-size: clamp(16px, 14.4px + .4vw, 20px); }
+/* The carousel arrows sit just outside their row; on narrow windows they no longer widen the page. */
+html, body { overflow-x: clip; }

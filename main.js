@@ -56,9 +56,18 @@
     : '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   }</svg>`;
 
-  const button = (l, pending) => l.href
-    ? `<a class="btn" href="${l.href}">${l.label}</a>`
-    : `<span class="btn is-off" aria-disabled="true">${l.label}<small>${pending}</small></span>`;
+  // 12-03 (user): link buttons show an icon and their name only (no "After review" or other small print).
+  const ICON = {
+    Paper: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12h6M9.5 15h6M9.5 18h4"/>',
+    Code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
+    Leaderboard: '<path d="M4 20.5h16M6 20.5v-6h3.5v6M10.25 20.5V9h3.5v11.5M14.5 20.5v-8.5H18v8.5"/><path d="m12 3.5.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 5.6l2-.3z"/>',
+    Data: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+    Video: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  };
+  const icon = (label) => (ICON[label] ? `<svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[label]}</svg>` : "");
+  const button = (l) => l.href
+    ? `<a class="btn" href="${l.href}">${icon(l.label)}<span>${l.label}</span></a>`
+    : `<span class="btn is-off" aria-disabled="true">${icon(l.label)}<span>${l.label}</span></span>`;
 
   const playIcons = `<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>`;
   const track = (id, label) => `<div class="ro-track"${id ? ` id="${id}"` : ""} role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div>`;
@@ -174,7 +183,7 @@
       <p class="hero-exp">${C.hero.expansion || "<b>CO</b>llaborative <b>O</b>pen <b>K</b>itchen-<b>E</b>valuation"}</p>
       <p class="hero-title">${C.hero.title}</p>
       ${authorBlock(C.hero)}
-      <div class="btns">${C.hero.links.map((l) => button(l, C.hero.pending)).join("")}<a class="hero-lb" href="${C.hero.leaderboard.href}"><b>${C.hero.leaderboard.label}</b><span>${C.hero.leaderboard.note}</span><i aria-hidden="true">→</i></a></div>
+      <div class="btns">${C.hero.links.map((l) => button(l)).join("")}<a class="hero-lb" href="${C.hero.leaderboard.href}">${icon(C.hero.leaderboard.label)}<b>${C.hero.leaderboard.label}</b></a></div>
     </div>
     <a class="hero-cue" href="#tldr">Scroll to explore</a>
   </section>`;
@@ -479,8 +488,8 @@
   const resources = `<section class="pad" id="resources"><div class="wrap">
     ${head({ title: C.resources.kicker, claim: C.resources.heading })}
     <div class="rs-links">${C.resources.links.map((l) => l.href
-      ? `<a class="rs-link" href="${l.href}"><b>${l.label}</b><span>Open</span></a>`
-      : `<div class="rs-link"><b>${l.label}</b><span>${C.resources.pending}</span></div>`).join("")}</div>
+      ? `<a class="rs-link" href="${l.href}">${icon(l.label)}<b>${l.label}</b></a>`
+      : `<div class="rs-link">${icon(l.label)}<b>${l.label}</b></div>`).join("")}</div>
     <p class="citation">${C.resources.citation}</p>
   </div>
   <footer class="foot"><div class="wrap foot-in">${wordmark()}${C.resources.footer ? `<p>${C.resources.footer}</p>` : ""}</div></footer>
