@@ -196,8 +196,7 @@
   // TL;DR right under the hero: three lines. The paper's abstract follows the demo video (abstractSec).
   const T = C.tldr;
   const tldr = `<section class="pad tldr" id="tldr"><div class="wrap">
-    <h2 class="kr-title">${T.kicker}</h2>
-    ${T.question ? `<p class="tldr-q">${T.question}</p>` : ""}
+    ${T.question ? `<h2 class="tldr-q">${T.question}</h2>` : `<h2 class="kr-title">${T.kicker}</h2>`} <!-- 12-03 (user): no "TL;DR" label above the question -->
     <dl class="tldr-rows">${T.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
     ${T.stats.length ? `<ul class="kr-stats">${T.stats.map((x) => `<li data-r><b>${x.value}</b><span>${x.label}</span></li>`).join("")}</ul>` : ""}
   </div></section>`;

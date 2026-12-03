@@ -1763,7 +1763,7 @@ main > section[id] { scroll-margin-top: 4rem; }
 .hero > .awning { margin-top: 57px; }
 /* 12-03 (user: "stress the question in the TL;DR"): the paper's opening question as the TL;DR headline, in the page's
    heading size, above the three rows. */
-.tldr-q { margin: .75rem 0 2rem; max-width: 30ch; font: 600 clamp(1.875rem, 1.2rem + 2.6vw, 3rem)/1.15 var(--body); letter-spacing: -.025em; color: var(--fg); text-wrap: balance; }
+.tldr-q { margin: 0 0 2rem; max-width: 30ch; font: 600 clamp(1.875rem, 1.2rem + 2.6vw, 3rem)/1.15 var(--body); letter-spacing: -.025em; color: var(--fg); text-wrap: balance; }
 @media (max-width: 768px) { .tldr-q { margin-bottom: 1.5rem; } }
 /* 12-03 (user): "collaborate with real humans" in the question in the COOK·E red. (--tomato is set to the text colour
    inside main, so the fill red is used.) */
