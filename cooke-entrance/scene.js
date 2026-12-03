@@ -70,7 +70,8 @@ const basic=(map,extra={})=>new T.MeshBasicMaterial({map,side:T.DoubleSide,...ex
 function glowMap(){
   return texture((g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,238,192,.98)');gr.addColorStop(.2,'rgba(255,216,145,.63)');gr.addColorStop(1,'rgba(255,186,105,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)},128,128);
 }
-export async function createEntrance(canvas, assets={},signal){
+// opts.span / opts.dpr: a fixed vertical span in photo pixels and pixel ratio (used once to render the loading still).
+export async function createEntrance(canvas, assets={},signal,opts={}){
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
   let disposed=false;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,1,18,9000);
@@ -107,8 +108,19 @@ export async function createEntrance(canvas, assets={},signal){
   // Shallow projecting canopy and the sloped writing surface preserve native parallax.
   photoQuad([[521,84,116],[522,96,115],[1024,96,115],[1024,84,116]],photo,scene);
   photoQuad([[522,96,115],[543,140,5],[997,140,5],[1024,96,115]],photo,scene);
-  const board=[[1061,628,71],[1077,847,81],[1214,846,81],[1199,628,71]];
-  photoQuad(board,photo,scene);quad(board.map(([x,y,z])=>project(x,y,z+.7)),flatUV,basic(chalkMap(),{transparent:true,depthWrite:false}),scene);
+  // 12-03 (user: "the floor goes wobbly"): the whole sandwich board, frame and front legs included, stands as one leaning
+  // plane from its top rail (z 70) to its feet on the paving (z 110, the floor depth there). Before, only the slate was
+  // lifted; the frame sat on the wall and the feet on the floor strips, so they sheared apart as the camera moved.
+  // A mask keeps the wall and paving around the board on their own planes.
+  const boardZ=y=>70+40*(y-615)/297;
+  const standMask=texture((g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.beginPath();
+    [[1048,613],[1223,613],[1230,911],[1215,913],[1212,854],[1079,854],[1078,915],[1063,915]].forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x*w/W,y*h/H));
+    g.closePath();g.fill()},768,512);
+  standMask.colorSpace=T.NoColorSpace;
+  const stand=new T.MeshBasicMaterial({map:exterior,alphaMap:standMask,alphaTest:.5,side:T.DoubleSide});
+  photoQuad([[1040,610,boardZ(610)],[1040,918,boardZ(918)],[1236,918,boardZ(918)],[1236,610,boardZ(610)]],stand,scene);
+  const board=[[1061,628],[1077,847],[1214,846],[1199,628]].map(([x,y])=>[x,y,boardZ(y)]);
+  quad(board.map(([x,y,z])=>project(x,y,z+.7)),flatUV,basic(chalkMap(),{transparent:true,depthWrite:false}),scene);
   // Interior jamb and shadowed vestibule. The final photograph sits at its far end.
   const jamb=surfaceColor(0x4c332a,.77),plaster=surfaceColor(0xaca08b,.94),stone=surfaceColor(0xa3927a,.85);
   for(const x of [left-768-5,right-768+5])shape(10,696,128,jamb,scene,x,14,-69);
@@ -157,10 +169,10 @@ export async function createEntrance(canvas, assets={},signal){
   let w=0,h=0,dpr=0;
   function resize(){
     const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;
-    const density=Math.min(window.devicePixelRatio||1,1.8,Math.sqrt(2800000/(width*height)));
+    const density=opts.dpr||Math.min(window.devicePixelRatio||1,1.8,Math.sqrt(2800000/(width*height)));
     if(width===w&&height===h&&dpr===density)return;w=width;h=height;dpr=density;
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;
-    camera.fov=2*Math.atan(clamp(1536/camera.aspect,900,974)/(2*eye))*180/PI;camera.updateProjectionMatrix();
+    camera.fov=2*Math.atan((opts.span||clamp(1536/camera.aspect,900,974))/(2*eye))*180/PI;camera.updateProjectionMatrix();
   }
   function render(time,pointer={x:0,y:0}){
     if(disposed)return;resize();
