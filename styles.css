@@ -1695,3 +1695,13 @@ figure figcaption .cap-full { display: none; }
 .fxg-card figcaption .cap-full { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font: 500 1rem/1.35 var(--body); color: var(--fg); }
 .zoom-cap b { display: block; }
 .zoom-cap .cap-full { display: block !important; -webkit-line-clamp: unset; }
+/* 12-03 (user): the five tasks lead the Benchmark row, with larger names; the title and text follow as a short
+   supporting note, and the Manipulation / Planning / Communication list is gone (the text already says it). */
+.cr-row.is-tasks .cr-media { order: -1; }
+.cr-row.is-tasks .cb-chips { display: none; }
+.cr-row.is-tasks .cr-text { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: baseline; gap: .5rem 2rem; padding-top: 0; }
+.cr-row.is-tasks .cr-text h3 { margin: 0; }
+.cr-row.is-tasks .cr-text p { margin: 0; max-width: 46rem; }
+.cb-name { font: 600 1.125rem/1.2 var(--body); }
+@media (max-width: 760px) { .cr-row.is-tasks .cr-text { grid-template-columns: minmax(0, 1fr); } }
+.cr-row.is-tasks { padding-bottom: clamp(1rem, 2.5vw, 2rem); }
