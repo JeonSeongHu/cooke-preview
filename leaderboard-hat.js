@@ -28,18 +28,11 @@ window.HAT = (() => {
   // 12-02 (user: "0% at the bottom of the hat, -150% at the very bottom"): the toque runs from 0% (its brim) to 100%
   // (its top), and the body below from 0% down to -150% (the bottom edge). 12-02 (user: "just continue it downwards"):
   // a score below -150% extends the axis under the illustration at the same scale, and the figure grows to fit it.
-  // 12-03 (user: "the axis is not linear"): a linear axis for the models, from 0 near the bottom edge to a round
-  // maximum at the brim of the toque (5 when every model scores under about 4.5, else 10, 20 or 50), with evenly spaced
-  // ticks. Human - Human (100) lies far off that scale: it is a reference line of its own at the top of the toque, not
-  // joined to the axis (12-03, user: no axis break), with its value in its label.
-  const scaleFor = (items) => {
-    const top = Math.max(0, ...items.map((m) => m.P || 0));
-    const max = [5, 10, 20, 50, 100].find((n) => n >= top * 1.1) || 100;
-    const step = { 5: 1, 10: 2, 20: 5, 50: 10, 100: 20 }[max];
-    const y = (v) => (v >= 100 ? Y_HH : Y_BOT - (Y_BOT - Y_ZERO) * Math.min(v, max) / max);
-    const ticks = [];
-    for (let v = 0; v <= max + 1e-9; v += step) ticks.push(v);
-    return { ticks, y, lo: 0, max };
+  // 12-03 (user: "just make 0 to 100 linear"): one linear axis from 0 near the bottom edge to 100 (Human - Human) at the
+  // top of the toque, with a tick every 20.
+  const scaleFor = () => {
+    const y = (v) => Y_BOT - (Y_BOT - Y_HH) * Math.max(0, Math.min(v, 100)) / 100;
+    return { ticks: [0, 20, 40, 60, 80, 100], y, lo: 0, max: 100 };
   };
 
   // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
@@ -136,7 +129,7 @@ window.HAT = (() => {
       }
     }
     const r = Math.max(19 / k, 23), fs = 15 / k, tfs = 14 / k, gap = 6 / k, sw = 1.5 / k; // r: the mouse's belly (logo) radius
-    const { ticks, y, lo, max } = scaleFor(items);
+    const { ticks, y, lo, max } = scaleFor();
     const yLow = y(lo);
     growTo(host, Math.max(H, Math.ceil(yLow + r * 2.5 + 24 / k)));
 
@@ -146,7 +139,7 @@ window.HAT = (() => {
       ${ticks.map((t) => `<line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
         <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(t) + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">${tickText(t)}</text>`).join("")}
       <text class="hat-axisname" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(max) - 26 / k).toFixed(1)}" style="font-size:${(tfs * .9).toFixed(1)}px">Collaboration score</text>
-      ${[[100, "Human - Human, 100"]].map(([v, name]) => `<line x1="${(AXIS_X + 24 / k).toFixed(1)}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
+      ${[[100, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
         <text class="hat-base" x="${LINE_X1}" y="${(y(v) - 7 / k).toFixed(1)}" fill="${ORANGE_TEXT}" style="font-size:${fs.toFixed(1)}px">${name}</text>`).join("")}`;
 
     // Models: a little mouse seen from above, its belly holding the logo, at its S; its name and score appear on hover
