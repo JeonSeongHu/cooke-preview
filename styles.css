@@ -1729,3 +1729,5 @@ figure figcaption .cap-full { display: none; }
 .rs-link b { font: 600 1.0625rem/1.2 var(--body); }
 .rs-link:not(a) { color: var(--muted); }
 .rs-link:not(a) b { color: var(--muted); }
+/* 12-03 (user): the real-world task tabs keep the same gap above the video as the simulation ones. */
+.rr-panel > .tabs + .rr-task { margin-top: 1rem; }
