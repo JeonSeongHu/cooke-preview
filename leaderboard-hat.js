@@ -128,7 +128,7 @@ window.HAT = (() => {
         host._ro.observe(host);
       }
     }
-    const r = Math.max(17 / k, 21), fs = 13 / k, tfs = 12 / k, gap = 6 / k, sw = 1.5 / k; // r: the mouse's belly (logo) radius
+    const r = Math.max(19 / k, 23), fs = 15 / k, tfs = 14 / k, gap = 6 / k, sw = 1.5 / k; // r: the mouse's belly (logo) radius
     const { ticks, y, lo } = scaleFor(items);
     const yLow = y(lo);
     growTo(host, Math.max(H, Math.ceil(yLow + r * 2.5 + 24 / k)));

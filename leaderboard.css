@@ -572,3 +572,13 @@ button.ep-vid:focus-visible { outline: 2px solid var(--tomato); outline-offset: 
 /* The ranked head is marked by dark, heavier type only (no red underline). */
 .lb-table thead th.is-rank .lb-sortbtn { box-shadow: none; }
 .lb-table thead .lb-sortbtn:focus-visible { outline-color: var(--fg); }
+/* 12-03 (user: "the text is too small"): the whole leaderboard page one step larger (every rem size scales), and the
+   smallest table text (organisation, chips, heads, ranks, notes) raised further. */
+html:has(> body.lb-page) { font-size: 112.5%; }
+.lb-table .lb-model .lb-model-meta { font-size: .8125rem; }
+.lb-table .lb-badge, .lb-table .lb-badge.is-agent, .lb-table .lb-badge.is-vla, .lb-table .lb-badge.is-plan, .lb-table .lb-badge.is-oracle { font-size: .8125rem; }
+.lb-table thead tr:last-child th { font-size: .875rem; }
+.lb-table td.lb-rank { font-size: .875rem; }
+.lb-model b, .lb-model-copy b { font-size: 1rem; }
+.lb-notes { font-size: .875rem; }
+.lb-table thead th .lb-hname { font-size: inherit !important; line-height: 1.25; }
