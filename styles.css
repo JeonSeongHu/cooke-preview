@@ -1850,3 +1850,10 @@ main > section[id] { scroll-margin-top: 4rem; }
 ::-webkit-scrollbar-thumb:hover { background-color: rgba(70, 52, 42, .48); }
 ::-webkit-scrollbar-corner { background: transparent; }
 @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(70, 52, 42, .35) transparent; } }
+/* 12-03 (user: "the dialogue's own background too; the green still looks loud"): the dialogue column is a white card,
+   and the robot's bubbles drop to a quiet sage (low saturation) with a matching border and name. */
+.tasks-panel .ro-chat { background: #fff; border: 0; border-radius: var(--r-m); padding-inline: .875rem; }
+.tasks-panel .ro-chat-head { padding-inline: 0; }
+.tasks-panel .ro-msg.is-human { background: #fff; }
+.tasks-panel .ro-msg.is-robot { background: #f0f1ea; border-color: #d6d9c8; }
+.tasks-panel .ro-msg.is-robot .ro-meta b { color: #6c7157; }
