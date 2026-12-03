@@ -16,7 +16,6 @@
    * about its shoulder joint at (1227, 126). Only the logo in Figure 1 waves (teaser.css). */
   const wordmark = () => `<span class="wm" role="img" aria-label="COOK·E"><svg viewBox="0 0 1400 248" aria-hidden="true">
     <image class="wm-day" href="media/hero_logo-noarm.png" width="1400" height="248"/>
-    <image class="wm-night" href="media/hero_logo-night-noarm.png" width="1400" height="248"/>
     <image class="wm-arm" href="media/hero_logo-arm.png" x="1200" y="56" width="200" height="116"/>
     <g class="wm-eye" fill="#fefdfd"><ellipse cx="560.84" cy="97.38" rx="10.82" ry="18.03"/><ellipse cx="635.68" cy="97.38" rx="10.52" ry="18.03"/></g>
   </svg></span>`;
@@ -27,7 +26,7 @@
     if (m.src) {
       const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(m.src);
       const el = isVideo
-        ? `<video src="${m.src}" ${m.poster ? `poster="${m.poster}"` : ""} muted loop playsinline ${m.autoplay ? 'autoplay preload="auto"' : 'preload="metadata"'} aria-label="${m.label}"></video>`
+        ? `<video src="${m.src}" ${m.poster ? `poster="${m.poster}"` : ""} muted loop playsinline ${m.autoplay ? (m.defer ? 'preload="none"' : 'autoplay preload="auto"') : 'preload="metadata"'} aria-label="${m.label}"></video>`
         : `<img src="${m.src}" alt="${m.label}" loading="lazy">`;
       const style = m.ratio ? ` style="aspect-ratio:${m.ratio}"` : "";
       return `<div class="media${m.plate ? " is-plate" : ""}"${style}>${el}</div>`;
@@ -176,7 +175,7 @@
   };
 
   const hero = `<section class="hero" id="top">
-    <div class="hero-media">${media(C.hero.media)}<div class="hero-shade"></div></div>
+    <div class="hero-media">${media({ ...C.hero.media, defer: !!document.querySelector(".ck-overlay") })}<div class="hero-shade"></div></div>
     ${awning()}
     <div class="hero-body wrap">
       <h1>${wordmark()}</h1>
@@ -425,7 +424,7 @@
       <p class="fxg-line" hidden></p>
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
-        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.tag}, ${c.task}, ${c.robot}</span></div>
+        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" data-poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.tag}, ${c.task}, ${c.robot}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b><span class="cap-full">${c.cap}</span></figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -543,7 +542,7 @@
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
-        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.side === "sim" ? CB.sim : CB.real}, ${it.task}, ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" data-poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.side === "sim" ? CB.sim : CB.real}, ${it.task}, ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b><span class="cap-full">${it.cap}</span></figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -557,7 +556,7 @@
   const hazardSec = HZ?.items?.length ? `<section class="pad" id="hazards"><div class="wrap">
     ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
     <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
-      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)}, ${HZ_X}×</span><span class="fx-meta">${HZ.tag}, ${it.task}, ${MODEL(it.robot)}</span></div>
+      <div class="fx-vid"><video src="${it.src}" data-poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)}, ${HZ_X}×</span><span class="fx-meta">${HZ.tag}, ${it.task}, ${MODEL(it.robot)}</span></div>
       <figcaption><b>${it.title}</b><span class="cap-full">${it.cap}</span></figcaption>
     </figure>`).join("")}</div>
   </div></section>` : "";
@@ -742,7 +741,7 @@
       const v = $("video", c);
       v.closest(".fx-vid").classList.add("is-zoomable");
       v.closest(".fx-vid").addEventListener("click", () => {
-        zv.src = v.currentSrc || v.src; zv.poster = v.poster;
+        zv.src = v.currentSrc || v.src; zv.poster = v.poster || v.dataset.poster || "";
         const r = Number(v.dataset.rate) || 1;
         zv.defaultPlaybackRate = r; zv.playbackRate = r;
         $(".fx-tag", box).textContent = $(".fx-tag", c)?.textContent || "";
@@ -1099,7 +1098,7 @@
       k.video.preload = "auto";
       if (k.video.readyState === 0 && k.video.paused) k.video.load(); // load() restarts a video, so never on one that plays
     };
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; buffer(); }, { rootMargin: "100% 0px" }).observe($(".tasks-panel"));
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; buffer(); }, { rootMargin: "300px 0px" }).observe($(".tasks-panel")); // 12-03 (user: performance): 300 px ahead, not a full screen
 
     let prev = performance.now();
     const loop = (now) => {
@@ -1177,12 +1176,36 @@
   // The hero loop starts at once, behind the intro door, and pauses only while the hero is scrolled away.
   const heroVideo = $(".hero-media video");
   if (heroVideo) {
-    heroVideo.autoplay = true;
-    heroVideo.preload = "auto";
-    playMuted(heroVideo);
-    heroVideo.addEventListener("canplay", () => { if (heroVideo.paused) playMuted(heroVideo); }, { once: true });
-    videoObserver.observe(heroVideo);
+    // 12-03 (user: performance): while the 3D intro plays, the hero loop waits; it starts loading when the door begins
+    // to open (about 1.5 s in) or when the intro hands over, whichever comes first. Without the intro it starts at once.
+    const startHero = () => {
+      if (heroVideo.dataset.started) return;
+      heroVideo.dataset.started = "1";
+      heroVideo.autoplay = true;
+      heroVideo.preload = "auto";
+      playMuted(heroVideo);
+      heroVideo.addEventListener("canplay", () => { if (heroVideo.paused) playMuted(heroVideo); }, { once: true });
+      videoObserver.observe(heroVideo);
+    };
+    if (heroVideo.preload === "none" && window.COOKE_INTRO) Promise.race([window.COOKE_INTRO.entering, new Promise((r) => setTimeout(r, 1500))]).then(startHero);
+    else startHero();
   }
+
+  // 12-03 (user: performance): clip-card posters (Robot failures, Robot contributions, Hazardous failures) load only when
+  // the card comes within about a screen of the viewport, and cards added later by the filters are watched as well.
+  const posterIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const v = e.target;
+    if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; }
+    posterIO.unobserve(v);
+  }), { rootMargin: "100% 0px" });
+  const watchPosters = (root) => root.querySelectorAll("video[data-poster]").forEach((v) => posterIO.observe(v));
+  watchPosters(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+    if (n.nodeType !== 1) return;
+    if (n.matches("video[data-poster]")) posterIO.observe(n);
+    watchPosters(n);
+  }))).observe($("#app"), { childList: true, subtree: true });
 
   // Real runs beside the simulation players: play while in view, like the other videos.
   $$(".tp-real video").forEach((v) => videoObserver.observe(v));
