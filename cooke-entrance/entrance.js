@@ -24,7 +24,11 @@
   host.append(overlay);initial?.remove();
   // 12-03 (user: "our top bar hides the top"): the film starts below the site's top bar, which main.js renders later.
   const syncTop=()=>{if(demo||!overlay.isConnected)return;const bar=document.querySelector('.site-top');overlay.style.top=(bar?Math.round(bar.getBoundingClientRect().bottom):0)+'px'};
-  syncTop();requestAnimationFrame(syncTop);addEventListener('DOMContentLoaded',syncTop,{once:true});addEventListener('resize',syncTop);
+  // 12-03: the loading still is framed like the film's first frame: scene.js shows clamp(1536/aspect, 900, 974) photo pixels
+  // over the height, so the still is scaled to match (a cover-sized copy underneath fills any side gap on very wide screens).
+  const fitPoster=()=>{const p=overlay.querySelector('.ck-poster'),r=overlay.getBoundingClientRect();if(!p||!r.width||!r.height)return;const vs=Math.min(974,Math.max(900,1536/(r.width/r.height)));p.style.backgroundSize='auto '+(102400/vs).toFixed(2)+'%, cover'};
+  const syncAll=()=>{syncTop();fitPoster()};
+  syncAll();requestAnimationFrame(syncAll);addEventListener('DOMContentLoaded',syncAll,{once:true});addEventListener('resize',syncAll);
   const q=s=>overlay.querySelector(s);
   let canvas=q('canvas');
   const visual=q('.ck-visual'),glow=q('.ck-light'),toggle=q('[data-toggle]'),skip=q('[data-skip]'),replay=q('[data-replay]'),seek=q('input'),clock=q('output'),divider=q('.ck-divider'),status=q('[role=status]');
