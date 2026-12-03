@@ -24,9 +24,9 @@
   host.append(overlay);initial?.remove();
   // 12-03 (user: "our top bar hides the top"): the film starts below the site's top bar, which main.js renders later.
   const syncTop=()=>{if(demo||!overlay.isConnected)return;const bar=document.querySelector('.site-top');overlay.style.top=(bar?Math.round(bar.getBoundingClientRect().bottom):0)+'px'};
-  // 12-03: the loading still is framed like the film's first frame: scene.js shows clamp(1536/aspect, 900, 974) photo pixels
-  // over the height, so the still is scaled to match (a cover-sized copy underneath fills any side gap on very wide screens).
-  const fitPoster=()=>{const p=overlay.querySelector('.ck-poster'),r=overlay.getBoundingClientRect();if(!p||!r.width||!r.height)return;const vs=Math.min(974,Math.max(900,1536/(r.width/r.height)));p.style.backgroundSize='auto '+(102400/vs).toFixed(2)+'%, cover'};
+  // 12-03: the loading still is framed like the film's first frame: scene.js shows 1000 photo pixels over the height at
+  // time 0, so the still is scaled to match (a cover-sized copy underneath fills any side gap on very wide screens).
+  const fitPoster=()=>{const p=overlay.querySelector('.ck-poster'),r=overlay.getBoundingClientRect();if(!p||!r.width||!r.height)return;const vs=1000; /* the opening frame shows 1000 photo pixels over the height at any aspect (camera zoom) */p.style.backgroundSize='auto '+(102400/vs).toFixed(2)+'%, cover'};
   const syncAll=()=>{syncTop();fitPoster()};
   syncAll();requestAnimationFrame(syncAll);addEventListener('DOMContentLoaded',syncAll,{once:true});addEventListener('resize',syncAll);
   const q=s=>overlay.querySelector(s);
@@ -94,7 +94,7 @@
     const controller=new AbortController();activeLoad=controller;
     timeout=setTimeout(()=>{if(attempt===id&&phase==='loading')unavailable()},9500);
     try{
-      loading??=import(bundled.module||new URL('scene.js',base).href);
+      loading??=import(bundled.module||new URL('scene.js?v=20261203j',base).href);
       const mod=await loading;if(id!==attempt)return;
       const app=await mod.createEntrance(fresh,bundled.assets||{},controller.signal);
       if(id!==attempt){app.dispose();return}
