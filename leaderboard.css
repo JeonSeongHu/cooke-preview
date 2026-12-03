@@ -649,3 +649,6 @@ body.lb-page .seg { border-radius: .625rem; }
 .ep-id .lb-brand.has-partner > img { width: 61%; transform: translate(-9%, -9%); }
 .ep-id .lb-brand-partner { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; width: 46%; aspect-ratio: 1; margin: 0; border: 1px solid var(--lb-brand-ring); border-radius: 50%; background: #fff; }
 .ep-id .lb-brand-partner img { width: 65%; aspect-ratio: 1; object-fit: contain; }
+/* 12-03 (user: "the chef is too big"): the figure is narrower than the table and centred (about 790 px wide at desktop,
+   so about 700 px tall at first). */
+.lb-board .lb-hatcard { max-width: 44rem; margin-inline: auto; }
