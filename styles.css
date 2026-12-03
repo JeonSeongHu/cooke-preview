@@ -1807,3 +1807,19 @@ main > section[id] { scroll-margin-top: 4rem; }
 .tldr-rows dt { font: 500 1.0625rem/1.5 var(--body); letter-spacing: 0; }
 .tldr-rows div { grid-template-columns: 8rem minmax(0, 1fr); }
 @media (max-width: 768px) { .tldr-rows div { grid-template-columns: 1fr; } }
+/* 12-03 (user: "the rollout video could be a little bigger"): the player takes about 69% of the panel instead of 60%,
+   the dialogue column the rest (it scrolls). */
+@media (min-width: 1001px) { .tp { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } } /* below 1001px the player and dialogue stack */
+/* 12-03 (user): in "Real participants, same setup" the red tag marks the real-world image, the simulation tag is dark. */
+.rr-tag { background: rgba(20, 18, 16, .62); }
+.rr-tag.is-real { background: rgba(194, 58, 34, .9); }
+/* 12-03 (user: "check the alignment across the site"): the TL;DR and the demo video now sit on the same column as every
+   other section (to the right of the side rail), so the question and the row labels start at the section headings' left
+   edge and the video is centred on that column, not on the whole window. */
+@media (min-width: 1280px) {
+  main > section.tldr, main > section.dm { padding-left: var(--rail); }
+  .tldr .wrap { max-width: var(--max); }
+  .dm-frame { width: 78%; } /* the same size as before, now that the section no longer spans the rail */
+}
+/* 12-03 (user): the rollout player loses its border, like the benchmark visuals: the same light panel, no outline. */
+.tasks-panel { border: 0; background: color-mix(in srgb, var(--fg) 4%, var(--bg)); }
