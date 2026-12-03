@@ -44,3 +44,6 @@
 .ck-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:650px){.ck-head{height:54px;padding-inline:20px}.ck-head nav{gap:18px;font-size:14px}.ck-wordmark{font-size:23px}.ck-stage{height:calc(100vh - 54px);height:calc(100svh - 54px)}.ck-research{align-items:flex-start;padding:clamp(27px,5vh,54px) 22px 0}.ck-copy{max-width:96%}.ck-copy h1{font-size:clamp(4rem,14vw,6rem)}.ck-copy h2{font-size:clamp(1.05rem,4vw,1.42rem);max-width:25ch}.ck-copy p{font-size:.84rem;margin-bottom:7px}.ck-still{background-position:72% 87%;background-size:auto 72%;background-color:#eadaca}.ck-still::after{background:linear-gradient(180deg,#eee1cc 0%,#eee1cc 16%,#eee1ccf5 26%,#eee1cc06 48%,transparent 58%)}.ck-bar{bottom:max(15px,env(safe-area-inset-bottom));gap:8px}.ck-overlay.ck-ended .ck-bar{left:auto;right:16px;transform:none}}
 @media(prefers-reduced-motion:reduce){.ck-initial{display:none}}
+/* 12-03 (user: "no playback bar, only skip"): on the project page the bar keeps only the Skip intro button. */
+.ck-integrated .ck-bar [data-toggle],.ck-integrated .ck-seek,.ck-integrated .ck-clock,.ck-integrated .ck-divider{display:none!important}
+.ck-integrated .ck-bar{padding:4px;gap:0}

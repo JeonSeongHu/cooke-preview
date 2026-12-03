@@ -1758,3 +1758,6 @@ main > section[id] { scroll-margin-top: 4rem; }
 .site-link { font-size: 15px; }
 @media (min-width: 1280px) { .nav { padding-top: calc(56px + 1.5rem) !important; } }
 .site-top-in { padding-inline: 32px; }
+/* 12-03 (user: "the red and white awning at the top is caught under the top bar"): the hero's awning starts below the
+   fixed top bar (56px plus its 1px hairline); the hero's background video still runs under the bar. */
+.hero > .awning { margin-top: 57px; }
