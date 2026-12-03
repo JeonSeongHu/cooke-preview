@@ -15,7 +15,7 @@ window.HAT = (() => {
   // only the old figure's height (down to the top of the apron) shows. The long apron below appears only when the axis
   // runs further down; the stretched strip is used only past the picture's own bottom edge.
   const W = 1536, IMG_W = 1024, IMG_H = 1536, S = W / IMG_W; // canvas width; image size; image units -> canvas units
-  const IW = W, IH = IMG_H * S, IX = 0, H = 1355; // the image box on the canvas; the height shown at first (12-02, user: 1.3 x the old figure)
+  const IW = W, IH = IMG_H * S, IX = 0, H = 1000; // the image box on the canvas; the height shown at first (12-03, user: much shorter, down to the top of the apron)
   const Y_HH = 170 * S, Y_ZERO = 392 * S, Y_BOT = H - 40; // 100% at the top of the toque, 0% at its brim, -150% near the first bottom
   const AXIS_X = 196, LINE_X1 = W - 150;
   const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
@@ -52,7 +52,7 @@ window.HAT = (() => {
         <mask id="ck-mh" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="${IX}" width="${IW}" height="${H}" fill="url(#ck-fh)"/></mask>
         <mask id="ck-mv" class="hat-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#ck-fv)"/></mask>
       </defs>
-      <g class="hat-art" mask="url(#ck-mv)" style="mix-blend-mode:multiply"><g mask="url(#ck-mh)"> <!-- multiply: the picture's near-white paper takes the page colour -->
+      <g class="hat-art" mask="url(#ck-mv)" style="mix-blend-mode:darken"><g mask="url(#ck-mh)"> <!-- darken: the picture's near-white paper becomes exactly the page colour; the chef stays as drawn -->
         <image href="${ART}" x="${IX}" width="${IW}" height="${IH}"/>
         <g mask="url(#ck-ms)">
           <g filter="url(#ck-hblur)"><svg class="hat-ext" x="${IX}" y="${EXT_TOP}" width="${IW}" height="0" viewBox="0 ${IMG_H - 8} ${IMG_W} 6" preserveAspectRatio="none"><image href="${ART}" width="${IMG_W}" height="${IMG_H}"/></svg></g>
