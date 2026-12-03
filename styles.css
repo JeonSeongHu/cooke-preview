@@ -1721,3 +1721,11 @@ figure figcaption .cap-full { display: none; }
 /* Metric names in the table head may wrap, so the table fits the column without sideways scrolling. */
 .rt-table { width: 100%; }
 .rt-table thead tr:last-child th { white-space: normal; max-width: 8rem; line-height: 1.25; vertical-align: bottom; }
+/* 12-03 (user: "the Resources tiles look odd"): each tile is an icon and a name side by side, at the size of the
+   other link buttons, vertically centred, with even padding. */
+.rs-links { margin-top: 1.5rem; gap: .75rem; }
+.rs-link { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: .75rem !important; min-height: 0 !important; padding: 1rem 1.25rem !important; }
+.rs-link .btn-ico { width: 1.375rem; height: 1.375rem; color: var(--fg); }
+.rs-link b { font: 600 1.0625rem/1.2 var(--body); }
+.rs-link:not(a) { color: var(--muted); }
+.rs-link:not(a) b { color: var(--muted); }
