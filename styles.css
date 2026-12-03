@@ -1731,3 +1731,10 @@ figure figcaption .cap-full { display: none; }
 .rs-link:not(a) b { color: var(--muted); }
 /* 12-03 (user): the real-world task tabs keep the same gap above the video as the simulation ones. */
 .rr-panel > .tabs + .rr-task { margin-top: 1rem; }
+/* 12-03 (user: "the table wastes space; widen the score columns"): the policy column takes only what the names need
+   (fixed layout), and the six score columns share the rest evenly, so their heads fit on one or two lines. */
+.rt-table { table-layout: fixed; width: 100%; }
+.rt-table thead tr:first-child th:first-child { width: 15rem; }
+.rt-table thead tr:last-child th { max-width: none; }
+.rt-table thead th i { color: var(--muted) !important; }
+@media (max-width: 760px) { .rt-table { table-layout: auto; } .rt-table thead tr:first-child th:first-child { width: auto; } }
