@@ -75,7 +75,7 @@
         <figure class="lb-hatcard"><div id="lb-hat"></div></figure>
         <div class="lb-bar lb-bar2">
           ${seg("lb-lat", "Latency", [["avg", "Average"], ["free", "Latency-free"], ["aware", "Latency-aware"]], "avg")}
-          <div class="lb-comm"><span id="lb-comm-label">Communication</span><div class="seg" id="lb-comm" role="group" aria-labelledby="lb-comm-label"><button type="button" data-v="off" aria-pressed="true" disabled>Off</button><button type="button" data-v="on" aria-pressed="false" disabled>On</button></div></div>
+          <div class="lb-comm"><span id="lb-comm-label">Communication</span><div class="seg" id="lb-comm" role="group" aria-labelledby="lb-comm-label"><button type="button" data-v="off" aria-pressed="false">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
           <button type="button" class="lb-pt" id="lb-tasks" aria-pressed="false">Per task</button>
         </div>
         <div class="lb-split lb-merged" id="lb-split"><div class="lb-half"><h3 class="lb-rankhead" id="lb-rankhead"></h3>
@@ -246,11 +246,17 @@
   let lat = "avg", comm = "off";
   const setMode = () => {
     mode = lat === "avg" ? "avg" : `${lat}-${comm}`;
-    $$("#lb-comm button").forEach((b) => { b.disabled = lat === "avg"; });
+    // 12-03 (user: "clicking it shows nothing"): the communication switch always answers; while Average is chosen
+    // neither of its buttons is marked, and picking one switches the latency choice to Latency-free.
+    $$("#lb-comm button").forEach((b) => { b.disabled = false; b.setAttribute("aria-pressed", String(lat !== "avg" && b.dataset.v === comm)); });
     draw();
   };
   segment($("#lb-lat"), (v) => { lat = v; setMode(); });
-  segment($("#lb-comm"), (v) => { comm = v; setMode(); });
+  segment($("#lb-comm"), (v) => {
+    comm = v;
+    if (lat === "avg") { lat = "free"; $$("#lb-lat button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === lat))); }
+    setMode();
+  });
   // 12-03 (user): the hero, the chef figure, the controls, the table and the notes rise softly into view.
   const reveal = $$(".lb-hero h1, .lb-hero .lb-meta, .lb-hatcard, .lb-bar2, .lb-rankhead, .lb-card, .lb-notes, .lb-sec");
   if (!still && "IntersectionObserver" in window) {
