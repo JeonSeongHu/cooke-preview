@@ -1,9 +1,11 @@
 /*
  * Leaderboard page (leaderboard.html). Layout after the RoboCasa and RoboMME leaderboards: a header with the counts,
- * track tabs, a mode switch, two tables ranked by S and by C (pooled S, C, optional B and W and per-task columns), the two human references,
- * notes, and the benchmark, evaluation and submission sections. Numbers: leaderboard-board.js; copy:
- * leaderboard-copy.js; task names and lines: content.js. 12-02 (user): two tables side by side, ranked by S and by C
- * (the paper does not rank the agents); per-task columns behind a switch. Always the light theme.
+ * track tabs, a mode switch, one table (partner score P, pooled S, C, optional B and W and per-task columns) with the
+ * two human references in place, notes, and the benchmark, evaluation and submission sections. Numbers:
+ * leaderboard-board.js; order and P: leaderboard-rank.js; copy: leaderboard-copy.js; task names and lines: content.js.
+ * 12-02 (user): two tables side by side, ranked by S and by C (the paper does not rank the agents); per-task columns
+ * behind a switch. 12-02 later (user): one table, ranked by P by default; a click on a metric head re-ranks by that
+ * metric; the references sit where their value puts them, without a rank. Always the light theme.
  */
 (() => {
   const C = window.CONTENT;
@@ -17,13 +19,17 @@
   // 12-02 (user): every metric in percent. S x 100 (H = 0%, H-H = 100%, below 0% = worse than one human alone),
   // B x 100 (H = 100%), C and W are shares already; one decimal.
   const pc1 = (v) => (v == null ? "–" : `${(Math.abs(v) < 5e-4 ? 0 : v * 100).toFixed(1).replace("-", "−")}%`);
-  const fmt = (k, v) => (k === "R" ? sec(v) : pc1(v));
-  const IDX = { S: 0, B: 1, W: 2, C: 4, D: 5, R: 6 };
+  // P is a score, not a share: two decimals below 100, none from 100 (H-H = 100).
+  const fmtP = (v) => (v == null ? "–" : v < 100 ? v.toFixed(2) : v.toFixed(0));
+  const fmt = (k, v) => (k === "R" ? sec(v) : k === "P" ? fmtP(v) : pc1(v));
+  const R = window.BOARD_RANK;
+  const IDX = R.IDX;
   // 11-30: the pooled block follows the project page's Results table: Team D S · Human B W · Robot C R.
   // 11-30 (user): D and R left out. 12-01 (user): B and W hidden by default (ranking uses S or C); a button in the
-  // table head shows them.
+  // table head shows them. 12-02 (user): the partner score P first.
   let showBW = false;
-  const pool = () => [["team", ["S"]], ...(showBW ? [["human", ["B", "W"]]] : []), ["robot", ["C"]]];
+  const pool = () => [["partner", ["P"]], ["team", ["S"]], ...(showBW ? [["human", ["B", "W"]]] : []), ["robot", ["C"]]];
+  const groupFirst = (k) => ["P", "S", "B", "C"].includes(k); // the first column of each group: a line before it
   document.body.dataset.theme = "cream";
 
   const wordmark = () => `<span class="wm" role="img" aria-label="COOK·E"><svg viewBox="0 0 1400 248" aria-hidden="true">
@@ -48,6 +54,7 @@
     ? `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><circle cx="16" cy="8" r="2.7"/><path d="M2.5 18v-1.5c0-2.5 2.2-4.3 5.5-4.3s5.5 1.8 5.5 4.3V18m.5-5.7c.6-.1 1.3-.1 2-.1 3.3 0 5.5 1.8 5.5 4.3V18"/></svg>`
     : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19v-1.2c0-2.8 2.7-4.8 6.5-4.8s6.5 2 6.5 4.8V19"/></svg>`;
 
+
   const ready = D.models.filter((m) => !m.pending);
   const counts = { all: D.models.length, agents: D.models.filter((m) => m.track === "agents").length, vla: D.models.filter((m) => m.track === "vla").length };
 
@@ -70,8 +77,8 @@
           <div class="lb-comm"><span id="lb-comm-label">Communication</span><div class="seg" id="lb-comm" role="group" aria-labelledby="lb-comm-label"><button type="button" data-v="off" aria-pressed="true" disabled>Off</button><button type="button" data-v="on" aria-pressed="false" disabled>On</button></div></div>
           <button type="button" class="lb-pt" id="lb-tasks" aria-pressed="false">Per task</button>
         </div>
-        <div class="lb-split" id="lb-split">${L.ranks.map(([k, l]) => `<div class="lb-half"><h3 class="lb-rankhead">${l} <small>${L.heads[k][1]}</small></h3>
-          <div class="lb-card"><div class="lb-scroll"><table class="lb-table" data-rank="${k}"></table></div></div></div>`).join("")}</div>
+        <div class="lb-split lb-merged" id="lb-split"><div class="lb-half"><h3 class="lb-rankhead" id="lb-rankhead"></h3>
+          <div class="lb-card"><div class="lb-scroll"><table class="lb-table" id="lb-table"></table></div></div></div></div>
         <ul class="lb-notes">${L.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
       </div></section>
 
@@ -88,78 +95,77 @@
     <footer class="lb-foot"><div class="lb-wrap">${wordmark()}<p>${C.resources.footer}</p></div></footer>`;
 
   /* ---------- Table ---------- */
-  const tables = $$("#lb-split table");
   let track = "all";
   let mode = L.defaultMode;
   let showTasks = false; // 12-02 (user): the per-task columns make the table wide; hidden until asked for
+  // 12-02 (user): one table, ranked by P by default; a click on a metric head re-ranks by it (P, S, C best = highest,
+  // B, W best = lowest; ties by S). The order is kept across modes and tracks.
+  let sortKey = "P";
 
   const helps = (c) => c && c[0] > 0 && c[1] < 1;
-
-  const valueOf = (m, key, metric) => {
-    const c = m.modes[mode];
-    if (!c) return null;
-    if (key in IDX) return c.all ? c.all[IDX[key]] : null;
-    const t = c.tasks[key];
-    return t ? t[IDX[metric]] : null;
+  const H = L.heads;
+  const rankTitle = (k) => (L.ranks.find(([x]) => x === k) || [k, `Ranked by ${k}`])[1];
+  // A sortable metric head: a button; the head of the current order carries aria-sort and the tint.
+  const head = (k, key) => {
+    const on = k === key;
+    return `<th scope="col" class="lb-num${groupFirst(k) ? " lb-g" : ""}${on ? " is-rank" : ""}"${on ? ` aria-sort="${R.DIR[k] > 0 ? "descending" : "ascending"}"` : ""}><button type="button" class="lb-sortbtn" data-sort="${k}" title="${L.sortHint}"><span class="lb-h"><span class="lb-hname">${H[k][2] || H[k][0]}</span></span></button></th>`;
   };
-  // 12-02 (user): each table has one fixed order (S or C, best first); its ranked column is marked.
-  const head = (key, label, extra, rank) => `<th scope="col" class="lb-num${extra}${key === rank ? " is-rank" : ""}"${key === rank ? ' aria-sort="descending"' : ""}><span class="lb-h">${label}</span></th>`;
+  // A pooled value: S and P in a span. 12-02 (user): P = 0 is a number like any other P ("0.00"),
+  // muted, with the reason in its tooltip.
+  const pooled = (k, v, cls) => {
+    const p0 = k === "P" && v === 0;
+    return `<td class="${cls}${p0 ? " lb-p0" : ""}"${p0 ? ` title="${L.noContributionHint}"` : ""}>${k === "S" || k === "P" ? `<span>${fmt(k, v)}</span>` : fmt(k, v)}</td>`;
+  };
 
-  const drawOne = (table) => {
-    const metric = table.dataset.rank, sort = { key: metric };
-    const POOL = pool(), np = POOL.flatMap(([, ks]) => ks).length;
+  const drawTable = () => {
+    const table = $("#lb-table"), key = sortKey;
+    const POOL = pool(), KEYS = POOL.flatMap(([, ks]) => ks), np = KEYS.length;
     const TASKS = showTasks ? D.tasks : [];
-    const rows = D.models.filter((m) => track === "all" || m.track === track);
-    const has = rows.filter((m) => !m.pending && m.modes[mode]);
-    const rest = rows.filter((m) => !has.includes(m));
-    has.sort((x, y) => {
-      const a = valueOf(x, sort.key, metric), b = valueOf(y, sort.key, metric);
-      if (a == null) return 1;
-      if (b == null) return -1;
-      if (a === b && sort.key !== "S") return (valueOf(y, "S", metric) ?? -99) - (valueOf(x, "S", metric) ?? -99); // ties (often C = 0%): higher S first
-      return b - a;
-    });
-    const H = L.heads;
     const tcount = TASKS.length;
+    const rows = R.order({ models: D.models, mode, key, track, hhB: D.refs.hhB, modes: D.modes });
     const model = (m, i) => `<td class="lb-rank">${i == null ? "–" : i + 1}</td>
       <th scope="row" class="lb-model"><div class="lb-model-in">${brand(m)}<div class="lb-model-copy"><b>${m.name}</b><span class="lb-model-meta">${m.org.replace(/\s*\u00b7\s*/g, " / ")}${m.open ? ", Open weights" : ""}</span></div></div></th>
       <td class="lb-type"><span class="lb-badge ${typeClass(m.type)}">${m.type}</span></td>`;
-    // 12-02 (user): a model with robot contribution C = 0.0% is not ranked: it moves to the bottom, grey and without a rank.
-    const ranked = has.filter((m) => !zeroC(m)), zero = has.filter(zeroC);
-    const body = [...ranked, ...zero].map((m, n) => {
-      const i = n < ranked.length ? n : null;
-      const c = m.modes[mode];
-      const all = c.all;
-      return `<tr data-id="${m.id}" title="Watch ${m.name}'s episodes"${i == null ? ' class="lb-zero"' : i < 3 ? ` class="is-top is-top${i + 1}"` : ""}>${model(m, i)}
-        ${POOL.map(([, ks], gi) => ks.map((k, j) => { const v = all && all[IDX[k]]; const cls = `lb-num${k === metric ? " lb-s is-rank" : ""}${j === 0 ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`; return `<td class="${cls}">${k === "S" ? `<span>${fmt("S", v)}</span>` : fmt(k, v)}</td>`; }).join("")).join("")}
-        ${TASKS.map((t) => { const v = c.tasks[t.id]; const g = t === TASKS[0] ? " lb-g" : ""; return v ? `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}" title="${v[3]} runs">${fmt(metric, v[IDX[metric]])}</td>` : `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`; }).join("")}
+    let shown = 0; // 12-02 (user): a model with C = 0.0% takes no rank and is grey; the others are numbered in order
+    const modelRow = ({ m, cells }) => {
+      const all = cells.all, i = zeroC(m) ? null : shown++;
+      return `<tr data-id="${m.id}" title="Watch ${m.name}'s episodes"${i == null ? ' class="lb-zero"' : ""}>${model(m, i)}
+        ${KEYS.map((k) => pooled(k, R.valueOfCell(all, k), `lb-num${k === key ? " lb-s is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}${helps(all) ? " is-help" : ""}`)).join("")}
+        ${TASKS.map((t) => {
+          const v = cells.tasks && cells.tasks[t.id], g = t === TASKS[0] ? " lb-g" : "";
+          if (!v) return `<td class="lb-num lb-t lb-na${g}">${L.pendingTask}</td>`;
+          const x = R.valueOfCell(v, key);
+          return `<td class="lb-num lb-t${g}${helps(v) ? " is-help" : ""}${key === "P" && x === 0 ? " lb-p0" : ""}" title="${v[3]} runs">${fmt(key, x)}</td>`;
+        }).join("")}
       </tr>`;
-    }).join("");
-    const muted = rest.map((m) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`).join("");
-    const hhB = D.refs.hhB;
-    const noneHelped = !has.some((m) => (m.modes[mode].all?.[IDX.S] ?? 0) > 0);
-    const ref = (name, vals, per) => `<tr class="lb-ref"><td class="lb-rank"></td><th scope="row" class="lb-model"><div class="lb-model-in"><span class="lb-human-icon">${humanMark(name === L.refs.hh)}</span><div class="lb-model-copy"><b>${name}</b></div></div></th><td class="lb-type"></td>
-      ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => `<td class="lb-num${k === "S" ? " lb-s" : ""}${k === metric ? " is-rank" : ""}${["S", "B", "C"].includes(k) ? " lb-g" : ""}">${k === "S" ? `<span>${fmt("S", vals.S)}</span>` : vals[k] == null ? "–" : fmt(k, vals[k])}</td>`).join("")}
-      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${per(t.id)}</td>`).join("")}</tr>`;
-    // Fixed column widths (leaderboard.css): the model column takes what is left, so the table never outgrows its card.
-    const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
+    };
+    const offRow = ({ m }) => `<tr class="lb-off" data-id="${m.id}">${model(m, null)}<td colspan="${np + tcount}" class="lb-offnote">${m.pending ? L.pending : L.notRun}</td></tr>`;
+    // 12-02 (user): the references sit among the models where their value puts them, drawn apart and without a rank.
+    // 12-02 (user): the reference's C cell reads "–" (robot contribution has no meaning for two humans); its C
+    // value (50%) still places the row when the table is ranked by C.
+    const refShown = (k, x) => (k === "C" || x == null ? "–" : fmt(k, x));
+    const refRow = ({ ref, v }) => `<tr class="lb-ref lb-inplace"><td class="lb-rank"></td><th scope="row" class="lb-model"><div class="lb-model-in"><span class="lb-human-icon">${humanMark(ref !== "h")}</span><div class="lb-model-copy"><b>${ref === "h" ? L.refs.h : L.refs.hh}</b></div></div></th><td class="lb-type"></td>
+      ${KEYS.map((k) => `<td class="lb-num${k === "S" || k === "P" ? " lb-s" : ""}${k === key ? " is-rank" : ""}${groupFirst(k) ? " lb-g" : ""}">${(k === "S" || k === "P") && v[k] != null ? `<span>${refShown(k, v[k])}</span>` : refShown(k, v[k])}</td>`).join("")}
+      ${TASKS.map((t, i) => `<td class="lb-num lb-t${i ? "" : " lb-g"}">${refShown(key, R.refValues(ref, D.refs.hhB, t.id)[key] ?? null)}</td>`).join("")}</tr>`;
+    const body = rows.map((r) => (r.kind === "model" ? modelRow(r) : r.kind === "ref" ? refRow(r) : offRow(r))).join("");
+    // Column widths: leaderboard.css ("column widths"); Model or the task columns take what is left.
+    const cols = `<colgroup><col class="c-rank"><col class="c-model"><col class="c-type"><col class="c-p"><col class="c-s">${showBW ? '<col class="c-b"><col class="c-w">' : ""}<col class="c-c">${TASKS.map(() => '<col class="c-t">').join("")}</colgroup>`;
+    // The column counts for the table's minimum width (leaderboard.css, "column widths").
+    table.style.setProperty("--lb-np", np);
+    table.style.setProperty("--lb-nt", tcount);
+    $("#lb-rankhead").innerHTML = `${rankTitle(key)} <small>${H[key][1]}</small>`;
     table.innerHTML = `<caption>${L.modeNames[mode]}</caption>${cols}
       <thead>
-        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([g, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks}, ${H[metric][2]} ${metric} ${H[metric][1]}</th>` : ""}</tr>
+        <tr class="lb-groups"><th colspan="3"></th>${POOL.map(([, ks]) => `<th colspan="${ks.length}" scope="colgroup" class="lb-g"></th>`).join("")}${tcount ? `<th colspan="${tcount}" scope="colgroup" class="lb-gap-l lb-t lb-g">${L.cols.tasks}, ${H[key][2] ? `${H[key][2]} ${key}` : H[key][0]} ${H[key][1]}</th>` : ""}</tr>
         <tr>
           <th scope="col" class="lb-rank">${L.cols.n}</th><th scope="col" class="lb-model">${L.cols.model}</th><th scope="col" class="lb-type">${L.cols.type}</th>
-          ${POOL.flatMap(([, ks]) => ks).map((k, j, arr) => head(k, `<span class="lb-hname">${H[k][2]}</span>`, ["S", "B", "C"].includes(k) ? " lb-g" : "", metric)).join("")}
-          ${TASKS.map((t, j) => head(t.id, t.name, j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t", metric)).join("")}
+          ${KEYS.map((k) => head(k, key)).join("")}
+          ${TASKS.map((t, j) => `<th scope="col" class="lb-num${j === 0 ? " lb-gap-l lb-t lb-g" : " lb-t"}"><span class="lb-h">${t.name}</span></th>`).join("")}
         </tr>
       </thead>
-      <tbody class="lb-refs" aria-label="${L.refs.title}">
-        ${ref(L.refs.hh, { S: 1, B: hhB.all, W: 0 }, (k) => fmt(metric, { S: 1, B: hhB[k], W: 0 }[metric] ?? null))}
-        <tr class="lb-refgap"${noneHelped ? "" : ' aria-hidden="true"'}><td colspan="${3 + np + tcount}">${noneHelped ? L.refs.none : ""}</td></tr>
-        ${ref(L.refs.h, { S: 0, B: 1, W: 0 }, () => fmt(metric, { S: 0, B: 1, W: 0 }[metric] ?? null))}
-      </tbody>
-      <tbody>${body}${muted}</tbody>`;
+      <tbody>${body}</tbody>`;
   };
-  // 12-02 (user): the chef's hat (leaderboard-hat.js) follows the track tabs and the mode switch.
+  // 12-02 (user): the chef's hat (leaderboard-hat.js) follows the mode switch.
   const zeroC = (m) => Math.round((m.modes[mode]?.all?.[IDX.C] ?? 0) * 1000) === 0;
   const drawHat = () => {
     if (!window.HAT) return;
@@ -169,17 +175,22 @@
   };
   // 12-02 (user, after RoboDojo): a click on a model (a table row or a badge on the chef) opens its episodes.
   const openEp = (id) => window.EPISODES && id && EPISODES.open(id, mode === "avg" ? undefined : mode); // opens on the mode shown here
-  $("#lb-split").addEventListener("click", (e) => { const tr = e.target.closest("tbody tr[data-id]"); if (tr) openEp(tr.dataset.id); });
+  // A click on a metric head re-ranks the table by it (a button, so Enter and Space work too); the focus stays on it.
+  $("#lb-split").addEventListener("click", (e) => {
+    const b = e.target.closest("thead button[data-sort]");
+    if (b) { sortKey = b.dataset.sort; draw(); $(`#lb-table thead button[data-sort="${sortKey}"]`)?.focus(); return; }
+    const tr = e.target.closest("tbody tr[data-id]"); if (tr) openEp(tr.dataset.id);
+  });
   $("#lb-hat").addEventListener("click", (e) => { const g = e.target.closest(".hat-m"); if (g) openEp(g.dataset.id); });
   $("#lb-hat").addEventListener("keydown", (e) => { const g = e.target.closest(".hat-m"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEp(g.dataset.id); } });
   const draw = () => {
     $("#lb-split").classList.toggle("has-tasks", showTasks);
     $("#lb-split").classList.toggle("has-bw", showBW);
-    tables.forEach(drawOne);
+    drawTable();
     drawHat();
   };
 
-  // 12-02 (user): two switches above the tables, "+ Per task" and "+ B, W"; they apply to both tables.
+  // 12-02 (user): two switches above the table, "+ Per task" and "+ B, W".
   const toggle = (id, get, set, on, off) => $(id).addEventListener("click", (e) => {
     set(!get()); e.currentTarget.setAttribute("aria-pressed", String(get())); e.currentTarget.textContent = get() ? on : off; draw();
   });
@@ -190,7 +201,7 @@
     $$("button", el).forEach((x) => x.setAttribute("aria-pressed", x === b));
     onChange(b.dataset.v);
   });
-  // The mode is the latency choice plus the communication switch; "Average" is the mean of the four modes.
+  // 12-02 (user): the mode is the latency choice plus the communication switch; "Average" is the mean of the four modes.
   let lat = "avg", comm = "off";
   const setMode = () => {
     mode = lat === "avg" ? "avg" : `${lat}-${comm}`;

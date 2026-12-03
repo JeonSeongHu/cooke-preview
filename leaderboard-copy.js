@@ -26,7 +26,9 @@ window.BOARD_COPY = {
   taskLabel: "Task columns",
   metrics: [["S", "S"], ["B", "B"], ["W", "W"], ["C", "C"]],
   rankLabel: "Rank by",
-  ranks: [["S", "Ranked by team efficiency S"], ["C", "Ranked by robot contribution C"]],
+  // 12-02 (user): one table, ranked by P by default; a click on a metric head re-ranks it (the heading follows).
+  // 12-02 (user): the combined score is named "Collaboration score" with no letter (the key stays "P" in code).
+  ranks: [["P", "Ranked by collaboration score"], ["S", "Ranked by team efficiency S"], ["C", "Ranked by robot contribution C"], ["B", "Ranked by human burden B"], ["W", "Ranked by human delayed time W"]],
   showLabel: "Show",
   hat: { // 12-02 (user): a chef after an illustration the user shared, in the COOK·E style (replaces the chef's hat)
     title: "The kitchen brigade",
@@ -35,16 +37,17 @@ window.BOARD_COPY = {
   },
   showTasks: "+ Per task", hideTasks: "− Per task", // 12-02 (user): per-task columns behind a toggle
   cols: { n: "#", model: "Model", type: "Type", org: "Organization", open: "Open", pooled: "Five tasks", tasks: "Per task", team: "Team", human: "Human", robot: "Robot" },
-  heads: { S: ["S", "↑", "Team efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
+  heads: { P: ["Collaboration score", "↑", ""], S: ["S", "↑", "Team efficiency"], B: ["B", "↓", "Human burden"], W: ["W", "↓", "Human delayed time"], C: ["C", "↑", "Robot contribution"] },
   sortHint: "Sort by this column",
   showBW: "+ B, W", hideBW: "− B, W", // 12-01 (user): human burden B and delayed time W behind a toggle
-  refs: { title: "Human baselines", h: "Human only", hh: "Human - Human", none: "No model was helpful." },
+  refs: { title: "References", h: "Human only", hh: "Human - Human", tag: "Reference", note: "The two-human reference is shown in place, without a rank.", byDef: "by definition" },
+  noContributionHint: "Collaboration score 0: the robot finished no task unit (C = 0%)",
   pending: "Rollouts still running",
   notRun: "Not evaluated in this mode",
   pendingTask: "pending",
   notes: [
     "Medians over every scored run of the final release (400 agent and 500 VLA runs, the runs in the paper). “Five tasks” pools all five tasks. A shaded cell means the robot helped (S > 0% and B < 100%), as in the paper's Fig. 5.",
-    "One table ranks by S, the other by C (ties in C are ordered by S); “Per task” adds a column per task with that table's metric. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
+    "The table ranks by the collaboration score; click a metric's head to rank by that metric instead (ties are ordered by S). The two-human reference sits where its value puts it and takes no rank. “Per task” adds a column per task with the metric the table is ranked by. Within a task and mode, the gap between agents is smaller than one agent's spread over its own five rollouts, so the order is not a ranking.",
     "“Average of the four modes” is the mean of each cell over the four modes (over the two comm.-off modes for a VLA alone). A VLA policy alone has no message channel, so it runs with communication off only. “Open”: the policy's weights are public.",
   ],
 
@@ -66,6 +69,7 @@ window.BOARD_COPY = {
     {
       id: "metrics", title: "How we evaluate",
       items: [
+        ["Collaboration score ↑", "The robot contribution C times a team-efficiency factor 2<sup>S</sup>, with S and C as fractions: Collaboration score = 100 × 2<sup>S</sup> × C. A score of 100 matches H-H, a robot as helpful as a human partner, and the score is 0 when the robot finishes no task unit. It doubles with every gain in S worth one more human. In the average of the four modes, it is computed from the averaged S and C. A score above 100 means the robot helped more than a human partner."],
         ["Team efficiency S ↑", "Task efficiency in the paper. The area under the task-progress curve, placed between the two references and shown in percent: S = 0% matches Human only (H), S = 100% matches Human - Human (H-H), and S below 0% indicates less progress over time than the human-alone baseline."],
         ["Human burden B ↓", "The human's active time plus any unfinished work, divided by the active time of H (for H-H, the first human only), in percent: B = 100% for H, below 100% when the robot takes work off the human, and about 50% for H-H on average across the tasks."],
         ["Robot contribution C ↑", "The robot's share of the finished task units (layers, pieces, sweeps) under the per-task credit rules: 0% means the human did everything."],

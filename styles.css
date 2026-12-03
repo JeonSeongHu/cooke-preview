@@ -1596,3 +1596,7 @@ body { font-variant-numeric: tabular-nums; }
 .pt-step { grid-template-columns: 1fr; }
 /* 12-02 (user): segmented controls as rounded rectangles, like the rest. */
 .seg { border-radius: .625rem; }
+
+/* 06 Hazardous failures (12-02, user): six real-world clips in the 04 / 05 card style; three across on wide screens. */
+.hz-grid { margin-top: 1.5rem; }
+@media (min-width: 1200px) { .rf-grid.hz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
