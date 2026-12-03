@@ -412,18 +412,19 @@
       tag: "Real", tagR: "latency-aware, 16×", rate: 16 / it.speed, src: it.src, poster: it.poster, cap: it.cap, sub: `${MODEL(it.robot)}, ${FL.realOnly}`, n: 1e4 + n, j: 0 }));
     return out.sort((a, b) => ti(a.type) - ti(b.type) || FAIL_ORDER.indexOf(a.task) - FAIL_ORDER.indexOf(b.task) || a.n - b.n || a.j - b.j);
   })();
-  const fseg = (id, label, opts) => `<div class="seg cbx-tabs" id="${id}" role="group" aria-label="${label}">${opts.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>`;
+  // 12-03 (user: "tidy the page"): each failure filter is a compact menu, so the four fit in one row.
+  const fseg = (id, label, opts) => `<label class="fsel"><span class="fsel-k">${label}</span><select id="${id}">${opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></label>`;
   const failures = `<section class="pad" id="failures"><div class="wrap">
     ${head({ n: 4, title: FL.kicker, claim: FL.claim })}
     <div class="cbx fxg" data-r>
-      ${fseg("fxg-types", "Failure type", [["all", "All failures"], ...FL.items.filter((x) => failCards.some((c) => c.type === x.key)).map((x) => [x.key, x.tab || x.name])])}
+      <div class="fsel-row">${fseg("fxg-types", "Failure type", [["all", "All failures"], ...FL.items.filter((x) => failCards.some((c) => c.type === x.key)).map((x) => [x.key, x.tab || x.name])])}
       ${fseg("fxg-tasks", "Task", [["all", "All tasks"], ...FAIL_ORDER.filter((t) => failCards.some((c) => c.task === t)).map((t) => [t, t])])}
       ${fseg("fxg-sets", "Setting", SETTINGS.filter(([v]) => v === "all" || failCards.some((c) => c.set === v)))}
-      <div class="cbx-row">${fseg("fxg-agents", "Agent", [["all", "All agents"], ...["astra", "argon", "opus", "fable", "vla"].filter((k) => failCards.some((c) => c.rk === k)).map((k) => [k, k === "vla" ? FL.vlaLabel : MODEL(k)])])}<span class="cbx-count"></span></div>
+      ${fseg("fxg-agents", "Agent", [["all", "All agents"], ...["astra", "argon", "opus", "fable", "vla"].filter((k) => failCards.some((c) => c.rk === k)).map((k) => [k, k === "vla" ? FL.vlaLabel : MODEL(k)])])}<span class="cbx-count"></span></div>
       <p class="fxg-line" hidden></p>
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
-        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.task}, ${c.robot}</span></div>
+        <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.tag}, ${c.task}, ${c.robot}</span></div>
         <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -544,7 +545,7 @@
       <div class="cbx-row"><div class="seg cbx-tabs" id="cbx-agents" role="group" aria-label="${CB.agentLabel}">${[["all", CB.allAgents], ...["astra", "argon", "opus", "fable"].filter((k) => CB.items.some((it) => it.robot === k)).map((k) => [k, MODEL(k)])].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>${new Set(CB.items.map((it) => it.kind || "subtask")).size > 1 ? `<div class="seg cbx-tabs" id="cbx-kinds" role="group" aria-label="${CB.kindLabel}">${CB.kinds.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>` : ""}<span class="cbx-count"></span></div>
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
-        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.task}, ${MODEL(it.robot)}</span></div>
+        <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.side === "sim" ? CB.sim : CB.real}, ${it.task}, ${MODEL(it.robot)}</span></div>
         <figcaption><b>${it.subtask}</b>${it.cap}</figcaption>
       </figure>`).join("")}</div>
     </div>
@@ -558,7 +559,7 @@
   const hazardSec = HZ?.items?.length ? `<section class="pad" id="hazards"><div class="wrap">
     ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
     <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
-      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)}, ${HZ_X}×</span><span class="fx-meta">${it.task}, ${MODEL(it.robot)}</span></div>
+      <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)}, ${HZ_X}×</span><span class="fx-meta">${HZ.tag}, ${it.task}, ${MODEL(it.robot)}</span></div>
       <figcaption><b>${it.title}</b>${it.cap}</figcaption>
     </figure>`).join("")}</div>
   </div></section>` : "";
@@ -1225,10 +1226,11 @@
       if (!line.hidden) line.textContent = FL.items.find((x) => x.key === f.type)?.line || "";
       ScrollTrigger.refresh();
     };
-    segment($("#fxg-types"), (v) => { f.type = v; apply(); });
-    segment($("#fxg-tasks"), (v) => { f.task = v; apply(); });
-    segment($("#fxg-agents"), (v) => { f.robot = v; apply(); });
-    segment($("#fxg-sets"), (v) => { f.set = v; apply(); });
+    const pick = (id, set) => $(id).addEventListener("change", (e) => { set(e.target.value); apply(); });
+    pick("#fxg-types", (v) => { f.type = v; });
+    pick("#fxg-tasks", (v) => { f.task = v; });
+    pick("#fxg-agents", (v) => { f.robot = v; });
+    pick("#fxg-sets", (v) => { f.set = v; });
     apply();
   })();
 
