@@ -44,8 +44,8 @@ Object.assign(window.CONTENT, {
     keyNote: "Glyphs are illustrations of what each metric measures; the numbers are in the table below.",
     keys: [
       ["D", "↑", "runs that finish within the time limit (%)"],
-      ["S", "↑", "task efficiency: 0 = one person alone, 1 = two people"],
-      ["B", "↓", "human burden: 1 = the human does as much as alone"],
+      ["S", "↑", "how fast the team progresses, from one person alone (0) to two people (1)"],
+      ["B", "↓", "how much work is left to the human; 1 = as much as working alone"],
       ["W", "↓", "time the human loses to the robot (% of one person's time)"],
       ["C", "↑", "the robot's share of the finished subtasks (%)"],
       ["R", "↓", "the robot's thinking time per decision (s)"],

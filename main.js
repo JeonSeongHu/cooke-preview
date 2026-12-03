@@ -113,7 +113,7 @@
 
   /* [label, id, section number, also shown in the short top bar] */
   const navItems = [
-    ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Abstract", "abstract", 0, false], ["Benchmark", "benchmark-cards", 1, true],
+    ["TL;DR", "tldr", 0, true], ["Video", "demo", 0, false], ["Benchmark", "benchmark-cards", 1, true],
     ["Rollout episodes", "tasks", 2, true], ["Main results", "results", 3, true], ["Robot failures", "failures", 4, true], ["Robot contributions", "contrib", 5, true], ["Hazardous failures", "hazards", 6, true],
     ["Resources", "resources", 0, false],
     /* Not on the page at the moment: ["Metrics", "metrics"], ["Real world", "real"], ["Motivation", "gap"]. */
@@ -376,11 +376,12 @@
       <div class="rt-scroll"><table class="rt-table">
         <thead>
           <tr><th rowspan="2" scope="col">${RT.policy}</th>${RT.cols.map(([g, cs]) => `<th colspan="${cs.length}" scope="colgroup">${g}</th>`).join("")}</tr>
-          <tr>${RT.cols.map(([, cs]) => cs.map(([k, dir]) => `<th scope="col">${k} <i>${dir}</i></th>`).join("")).join("")}</tr>
+          <tr>${RT.cols.map(([, cs]) => cs.map(([k, dir]) => `<th scope="col">${(RS2.keyNames || {})[k] || k} <i>${dir}</i></th>`).join("")).join("")}</tr>
         </thead>
         ${rtRows}
       </table></div>
       <p class="rt-note">${RT.note}</p>
+      <a class="btn rt-lb" href="leaderboard.html">${icon("Leaderboard")}<span>See the full leaderboard</span></a>
     </div>
     <ul class="rs-takeaways">${RS2.takeaways.map((t) => `<li>${t}</li>`).join("")}</ul>
   </div></section>`;
@@ -425,7 +426,7 @@
       <p class="cbx-none" hidden>${FL.none}</p>
       <div class="rf-grid cbx-grid">${failCards.map((c) => `<figure class="rf-card fxg-card" data-type="${c.type}" data-task="${c.task}" data-robot="${c.rk}" data-set="${c.set}">
         <div class="fx-vid${c.sim ? " is-sim" : ""}"><video src="${c.src}" poster="${c.poster}"${c.rate !== 1 ? ` data-rate="${c.rate}"` : ""} muted loop playsinline preload="none" aria-label="${c.task}: ${c.cap}"></video><span class="fx-tag">${c.tag}</span><span class="fx-tag fx-tag-r">${c.tagR}</span><span class="fx-meta">${c.tag}, ${c.task}, ${c.robot}</span></div>
-        <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b>${c.cap}</figcaption>
+        <figcaption><b>${(FL.items.find((x) => x.key === c.type) || {}).tab || c.type}</b><span class="cap-full">${c.cap}</span></figcaption>
       </figure>`).join("")}</div>
     </div>
     <p class="fx-foot">${FL.foot || ""}</p>
@@ -499,7 +500,7 @@
   // 01 Benchmark: one row per contribution (text beside one still visual, sides alternating), then Table 1 folded.
   const K = C.contrib;
   const rowVisual = (r) => {
-    if (r.kind === "tasks") return `<div class="cb-thumbs">${C.tasks.items.map((t, i) => `<button type="button" data-v="${i}" aria-label="${r.go}: ${t.name}"><img src="${r.thumbs[i]}" alt="" loading="lazy"><span class="ro-tag">${pad(i + 1)} ${t.name}</span></button>`).join("")}</div>`;
+    if (r.kind === "tasks") return `<div class="cb-thumbs">${C.tasks.items.map((t, i) => `<button type="button" data-v="${i}" aria-label="${r.go}: ${t.name}"><span class="cb-img"><img src="${r.thumbs[i]}" alt="" loading="lazy"></span><span class="cb-name">${t.name}</span></button>`).join("")}</div>`;
     if (r.kind === "human" && window.PARTNER && r.anim) return PARTNER.markup(r.anim);
     if (r.kind === "human") return `<div class="cr-human">
         <img src="${r.image}" alt="${r.alt}" loading="lazy">
@@ -518,7 +519,7 @@
   const contrib = `<section class="pad" id="benchmark-cards"><div class="wrap">
     ${head({ n: 1, title: K.kicker, claim: C.benchmark.heading })}
     <div class="cr">
-      ${K.rows.map((r, i) => `<article class="cr-row is-${r.kind}${i % 2 ? " is-flip" : ""}">
+      ${K.rows.map((r, i) => `<article class="cr-row is-${r.kind}">
         <div class="cr-text">
           <span class="cb-role">${r.role}</span>
           <h3>${r.title}</h3>
@@ -546,7 +547,7 @@
       <p class="cbx-none" hidden>${CB.none}</p>
       <div class="rf-grid cbx-grid">${CB.items.map((it) => `<figure class="rf-card cbx-card" data-task="${it.task}" data-robot="${it.robot}" data-kind="${it.kind || "subtask"}" data-set="${settingOf(it.side === "sim", it.mode)}">
         <div class="fx-vid${it.side === "sim" ? " is-sim" : ""}"><video src="${it.src}" poster="${it.poster}"${it.side === "real" || latOf(it.mode) === "latency-aware" ? ` data-rate="${16 / it.speed}"` : ""} muted loop playsinline preload="none" aria-label="${it.task}: ${it.cap}"></video><span class="fx-tag">${it.side === "sim" ? CB.sim : CB.real}</span><span class="fx-tag fx-tag-r">${it.side === "sim" && latOf(it.mode) !== "latency-aware" ? `${latOf(it.mode)}, ${it.speed}×` : "latency-aware, 16×"}</span><span class="fx-meta">${it.side === "sim" ? CB.sim : CB.real}, ${it.task}, ${MODEL(it.robot)}</span></div>
-        <figcaption><b>${it.subtask}</b>${it.cap}</figcaption>
+        <figcaption><b>${it.subtask}</b><span class="cap-full">${it.cap}</span></figcaption>
       </figure>`).join("")}</div>
     </div>
   </div></section>` : "";
@@ -560,7 +561,7 @@
     ${head({ n: 6, title: HZ.kicker, claim: HZ.claim, body: HZ.body })}
     <div class="rf-grid hz-grid" data-r>${HZ.items.map((it) => `<figure class="rf-card hz-card">
       <div class="fx-vid"><video src="${it.src}" poster="${it.poster}" data-rate="${HZ_X / it.speed}" muted loop playsinline preload="none" aria-label="${it.task}: ${it.title}"></video><span class="fx-tag">${HZ.tag}</span><span class="fx-tag fx-tag-r">${latOf(it.mode)}, ${HZ_X}×</span><span class="fx-meta">${HZ.tag}, ${it.task}, ${MODEL(it.robot)}</span></div>
-      <figcaption><b>${it.title}</b>${it.cap}</figcaption>
+      <figcaption><b>${it.title}</b><span class="cap-full">${it.cap}</span></figcaption>
     </figure>`).join("")}</div>
   </div></section>` : "";
 
@@ -569,7 +570,7 @@
       <a class="nav-wm" href="#top" aria-label="Back to top">${wordmark()}</a>
       <ul>${navItems.map(([l, id, n, top]) => `<li${top ? "" : ' class="is-minor"'}><a href="#${id}">${n ? `<b>${pad(n)}</b>` : ""}<span>${l}</span></a></li>`).join("")}</ul>
     </div></nav>
-    <main>${hero}${tldr}${demos}${abstractSec}${contrib}${tasks}${results}${failures}${contribSec}${hazardSec}${resources}</main>`;
+    <main>${hero}${tldr}${demos}${contrib}${tasks}${results}${failures}${contribSec}${hazardSec}${resources}</main>`;
 
   /* ---------- Equations ---------- */
 
