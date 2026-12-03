@@ -1833,3 +1833,8 @@ main > section[id] { scroll-margin-top: 4rem; }
 .md-lab { display: flex; align-items: center; line-height: 1; }
 .md-lane.is-robot .md-lab { height: .625rem; }
 .md-lane.is-human .md-lab { height: 1.375rem; }
+/* 12-03 (user): the rollout panels (simulation and real world) on a muted yellow-green ground, and the dialogue column on
+   white, as a card with its own inset. */
+.tasks-panel { background: #eceee2; }
+.tasks-panel .ro-chat { background: #fff; border: 0; border-radius: var(--r-m); padding-inline: .875rem; }
+.tasks-panel .ro-chat-head { padding-inline: 0; }
