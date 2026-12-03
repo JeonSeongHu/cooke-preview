@@ -370,7 +370,7 @@
     <div class="rt">
       ${RS2.keyNames ? `<div class="mk mk-groups" aria-label="The six metrics">${RT.cols.map(([g, cs]) => `<div class="mk-group"><p class="mk-g">${g}</p>${cs.map(([k]) => {
         const [, dir, v] = RS2.keys.find(([x]) => x === k) || [k, "", ""];
-        return `<div class="mk-item"><h4>${RS2.keyNames[k]}<span class="mk-dir">${dir === "↑" ? "higher is better" : "lower is better"}</span></h4><p>${v}</p></div>`;
+        return `<div class="mk-item"><h4>${RS2.keyNames[k]}</h4><p>${v}</p></div>`;
       }).join("")}</div>`).join("")}</div>` : `<dl class="rt-keys">${RS2.keys.map(([k, dir, v]) => `<div><dt>${k} <i>${dir}</i></dt><dd>${v}</dd></div>`).join("")}</dl>`}
       ${RT.modes ? `<div class="rt-modes" role="group" aria-label="Mode">${RT.modes.map(([k, lab], i) => `<button type="button" data-mode="${k}" aria-pressed="${i === 0}">${lab}</button>`).join("")}</div>` : ""}
       <div class="rt-scroll"><table class="rt-table">

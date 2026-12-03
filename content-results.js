@@ -92,7 +92,7 @@ Object.assign(window.CONTENT, {
     kicker: "Robot Failures",
     /* Short headline like the other sections (11-30, user); the paper's sentence: no single capability bottleneck, but
      * imprecise manipulation, insufficient planning and high latency compounding. */
-    claim: "Manipulation, planning and latency failures <em>compound.</em>",
+    claim: "Manipulation, planning and latency failures <em>compound</em>.",
     body: "Each failure on its own is minor, but when both partners work in the same space, every one of them costs the human time.",
     /* One line on the real world under the cards (from realWorld: points and stats). */
     real: { badge: "Real world", text: "The same failures show up with a real participant, and real and simulated scores are correlated across the 32 combinations of the four tasks with the same layout. This is preliminary: we ran only a small number of trials." },

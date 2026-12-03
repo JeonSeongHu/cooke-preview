@@ -1768,3 +1768,11 @@ main > section[id] { scroll-margin-top: 4rem; }
 /* 12-03 (user): "collaborate with real humans" in the question in the COOK·E red. (--tomato is set to the text colour
    inside main, so the fill red is used.) */
 .tldr-q em { font-style: normal; color: var(--tomato-fill); }
+/* 12-03 (user): no drop shadow under the demo video (the hairline border stays); the red words in the section claims
+   upright, not italic. */
+.dm video { box-shadow: none; }
+.claim em { font-style: normal; }
+/* 12-03 (user): on wide screens the question breaks after "policies" (the <br> in content.js) instead of after "ready";
+   on phones it wraps on its own. */
+@media (min-width: 769px) { .tldr-q { max-width: none; text-wrap: wrap; } }
+@media (max-width: 768px) { .tldr-br { display: none; } }

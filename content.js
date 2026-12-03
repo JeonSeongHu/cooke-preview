@@ -106,7 +106,8 @@ window.CONTENT = {
   tldr: {
     kicker: "TL;DR",
     /* 12-03 (user): the paper's opening question, set large above the three rows. */
-    question: "Are current embodied policies ready to <em>collaborate with real humans</em>?",
+    // 12-03 (user): the line breaks after "policies", so "ready to collaborate with real humans?" stays on one line.
+    question: "Are current embodied policies<br class=\"tldr-br\"> ready to <em>collaborate with real humans</em>?",
     /* 12-01 (user): new wording (2nd pass: the why, benchmark not tasks evaluate, the paper's three failures); the three number tiles removed. */
     rows: [
       ["Motivation", "Existing benchmarks test robots alone or with scripted partners and ignore how long they take to think, so they <b>cannot show whether a robot really helps a person</b>."],
@@ -378,7 +379,8 @@ window.CONTENT = {
               notes: { on: [20, "the arm stops in the way; the answer waits for the next decision"], off: [20, "the arm stops in the way until the next decision"] },
             },
           ],
-          ignored: { title: "Requests to move that the robot ignores", rows: [["latency-free", "0–16%"], ["latency-aware", "13–41%"]] },
+          // 12-03 (user): the "requests to move that the robot ignores" numbers are no longer shown under the strips.
+          ignored: null,
           silent: "No messages: the robot can only watch what the human does.",
         },
       },
