@@ -84,7 +84,6 @@ window.CONTENT = {
       { no: 7, name: "Stanford University", logo: "media/logos/stanford.png?v=2", h: 51 },
       { no: 8, name: "ETH Zurich", logo: "media/logos/ethz.svg", h: 39 },
     ],
-    pending: "After review",
     links: [
       { label: "Paper", href: null },
       { label: "Code", href: null },
@@ -1107,15 +1106,14 @@ window.CONTENT = {
 
   resources: {
     kicker: "Resources",
-    heading: "Paper, code, and data <em>after review.</em>",
-    pending: "After review",
+    heading: "Paper, code, and data.", // 12-03 (user): no "after review" on the page
     links: [
       { label: "Paper", href: null },
       { label: "Code", href: null },
       { label: "Data", href: null },
       { label: "Video", href: null },
     ],
-    citation: "BibTeX will be available after review.",
+    citation: "",
     footer: "", // 12-03 (user): no "Authors withheld during anonymous review." line in the footers
   },
 };

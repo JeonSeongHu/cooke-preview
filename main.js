@@ -56,7 +56,7 @@
     : '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
   }</svg>`;
 
-  // 12-03 (user): link buttons show an icon and their name only (no "After review" or other small print).
+  // 12-03 (user): link buttons show an icon and their name only (no small print under them).
   const ICON = {
     Paper: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12h6M9.5 15h6M9.5 18h4"/>',
     Code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
@@ -490,7 +490,7 @@
     <div class="rs-links">${C.resources.links.map((l) => l.href
       ? `<a class="rs-link" href="${l.href}">${icon(l.label)}<b>${l.label}</b></a>`
       : `<div class="rs-link">${icon(l.label)}<b>${l.label}</b></div>`).join("")}</div>
-    <p class="citation">${C.resources.citation}</p>
+    ${C.resources.citation ? `<p class="citation">${C.resources.citation}</p>` : ""}
   </div>
   <footer class="foot"><div class="wrap foot-in">${wordmark()}${C.resources.footer ? `<p>${C.resources.footer}</p>` : ""}</div></footer>
   </section>`;
