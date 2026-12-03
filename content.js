@@ -1110,7 +1110,7 @@ window.CONTENT = {
 
   resources: {
     kicker: "Resources",
-    heading: "Paper, code, and data.", // 12-03 (user): no "after review" on the page
+    heading: "", // 12-03 (user): no claim line under "Resources" (was "Paper, code, and data.")
     links: [
       { label: "Paper", href: null },
       { label: "Code", href: null },
