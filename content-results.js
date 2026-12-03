@@ -48,7 +48,7 @@ Object.assign(window.CONTENT, {
       ["B", "↓", "How much work is still left to the human: 1 is as much as working alone."],
       ["W", "↓", "Time the human loses waiting for the robot, blocked by it or fixing its errors."],
       ["C", "↑", "The robot's share of the finished subtasks."],
-      ["R", "↓", "How long the robot thinks before each decision, in seconds."],
+      ["R", "↓", "Inference time per decision, in seconds."],
     ],
     table: {
       policy: "Policy",
@@ -83,7 +83,7 @@ Object.assign(window.CONTENT, {
       note: "† Runs without communication. A VLA policy runs alone or takes instructions from the simulated human's planner or from GPT-6 Astra; for an instructed VLA, R is the time of the instructing model.",
     },
     takeaways: [
-      "Every S is below zero: on average, no team finishes sooner than one person alone.",
+      "Every S is below zero, so on average no team finishes sooner than one person alone.",
       "Every B is above 1.00, so no robot takes work off the human on average.",
     ],
   },

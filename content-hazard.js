@@ -5,7 +5,7 @@
  * Hand-written (no generator): edit here. `robot` is a tasks.models key (astra, opus, ...) or a full VLA name. */
 window.CONTENT_HAZARD = {
   kicker: "Hazardous Failures",
-  claim: "When a failure becomes <em>a hazard.</em>",
+  claim: "Robot failures can go beyond unhelpful to <em>unsafe</em>.",
   body: "Some real-world failures cost more than time. The robot comes down on the participant's hand, pushes into the heater, knocks the skewer holder over, or shoves food out of its dish. Each clip is one such moment from the real-robot trials, seen from the overhead camera.",
   tag: "Real",
   items: [

@@ -8,7 +8,7 @@ window.CONTENT_REAL = {
   "body": "The real robot and a real person do the same five tasks, with the same robot prompt. The video is the overhead camera; beside it is what the two said.",
   "tag": "Real world",
   "line": "The real robot with a real participant. One real trial per task and communication setting, with the same robot.",
-  "latency": "Real world: latency-aware only. A real person cannot be paused while the robot thinks, so latency-free is not possible.",
+  "latency": "Real-world runs are latency-aware only, since a real person cannot be paused during inference.",
   "latFree": "Not possible in the real world: a real person cannot be paused",
   "silent": "Communication is off: the robot and the participant send no messages. The robot has to coordinate its actions with the participant using visual observations only.",
   "who": {

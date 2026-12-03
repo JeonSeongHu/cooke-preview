@@ -1823,3 +1823,13 @@ main > section[id] { scroll-margin-top: 4rem; }
 }
 /* 12-03 (user): the rollout player loses its border, like the benchmark visuals: the same light panel, no outline. */
 .tasks-panel { border: 0; background: color-mix(in srgb, var(--fg) 4%, var(--bg)); }
+/* 12-03 (user: "the layout differs between communication on and off; the alignment is off to begin with"):
+   - the request row above the human bar keeps its height when communication is off (hidden, not removed), so the
+     strips do not jump when the switch flips;
+   - each lane label is centred on its own bar (thin robot bar, thick human bar) instead of sitting on the lane's
+     bottom edge. */
+.md[data-comm="off"] .md-asks[data-comm="on"] { display: block; visibility: hidden; }
+.md-lane { align-items: end; }
+.md-lab { display: flex; align-items: center; line-height: 1; }
+.md-lane.is-robot .md-lab { height: .625rem; }
+.md-lane.is-human .md-lab { height: 1.375rem; }

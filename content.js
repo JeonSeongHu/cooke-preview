@@ -110,9 +110,9 @@ window.CONTENT = {
     question: "Are current embodied policies<br class=\"tldr-br\"> ready to <em>collaborate with real humans</em>?",
     /* 12-01 (user): new wording (2nd pass: the why, benchmark not tasks evaluate, the paper's three failures); the three number tiles removed. */
     rows: [
-      ["Motivation", "Existing benchmarks test robots alone or with scripted partners and ignore how long they take to think, so they <b>cannot show whether a robot really helps a person</b>."],
+      ["Motivation", "Existing benchmarks test robots alone or with scripted partners and ignore inference latency, so they <b>do not measure whether a robot helps a person</b>."],
       ["COOK·E", "Evaluates <b>manipulation, planning, communication and inference latency together</b> on five kitchen tasks where a robot and a person work side by side, in simulation and in the real world."],
-      ["Finding", "Today's embodied policies make the team <em>slower than a person working alone</em>. They manipulate imprecisely, plan poorly and think slowly."],
+      ["Finding", "Today's embodied policies make the team <em>slower than a person working alone</em>. The policies manipulate imprecisely, plan poorly and respond slowly."],
     ],
     stats: [],
   },
@@ -242,7 +242,7 @@ window.CONTENT = {
 
   /* Shown inside 01 Motivation, after the comparison table. */
   benchmark: {
-    heading: "<b>COOK·E</b>: a robot and a person <em>collaborating in real time.</em>",
+    heading: "In <b>COOK·E</b>, a robot and a person <em>collaborate in real time.</em>",
     body: "In each episode, a robot and a human act concurrently in a shared kitchen to accomplish a common goal. The robot gets the goal as one sentence, and both agents get the same recipe.",
     principles: [
       {
@@ -311,10 +311,10 @@ window.CONTENT = {
       },
       {
         kind: "human", role: "Partner", title: "An adaptive human partner",
-        body: "The simulated human is run by a vision-language model that decides what to do next. A state engine checks each decision before the avatar acts it out, so runs are reproducible.",
+        body: "A vision-language model selects the simulated human's next subtask. A state engine checks each selection before the avatar carries it out, so runs are reproducible.",
         image: "media/figure1/task-smores-sim.webp", alt: "The simulated human standing at the S'mores table across from the robot",
         /* 12-01 (user): short facts under the text so the card is not empty beside its tall visual (arXiv paper Sec. 3, 5). */
-        facts: [["Decides", "Qwen3.5 VLM picks the next step"], ["Checks", "State engine validates every step"], ["Talks", "Text chat with the robot"], ["User study", "<b>81%</b> of its choices accepted (random: 50%)"]],
+        facts: [["Decides", "Qwen3.5 VLM picks the next step"], ["Checks", "State engine validates every step"], ["Talks", "Text chat with the robot"], ["User study", "<b>81%</b> of its choices accepted (chance level 50%)"]],
         /* Short labels for the four steps beside the still; the full sentences are in the Human simulator section. */
         steps: [["Observation", "human", "its view, the chat, the recipe"], ["Decision", "human", "the VLM picks a subtask"], ["Validation", "cool", "the state engine checks it"], ["Execution", "cool", "the avatar carries it out"]],
         /* Animated decision loop (partner.js). Two decisions from the Canapé episode of Claude Opus 5.5, latency-aware,
@@ -341,7 +341,7 @@ window.CONTENT = {
         kind: "modes", role: "Protocol", title: "Four evaluation modes",
         body: "We run every agent on the same episodes four ways: with and without inference latency, and with and without text chat.",
         /* 12-01 (user): short facts under the text (arXiv paper Sec. 5 setup: 5 rollouts x 4 modes, 400 agent + 500 VLA episodes). */
-        facts: [["Latency-free", "The world pauses while the robot thinks"], ["Latency-aware", "The world keeps moving, as in real life"], ["Comm. on", "Robot and human send text messages"], ["Comm. off", "No messages: each only sees what the other does"], ["Rollouts", "5 per agent, task and mode; median reported"]],
+        facts: [["Latency-free", "The simulation pauses during inference"], ["Latency-aware", "The simulation keeps running during inference"], ["Comm. on", "Robot and human send text messages"], ["Comm. off", "No messages; each sees only the other's actions"], ["Rollouts", "5 per agent, task and mode; median reported"]],
         cols: ["Comm. on", "Comm. off"],
         rows: [
           ["Latency-free", "the world pauses while the robot thinks", ["pause, talk", "pause, watch"]],
@@ -356,7 +356,7 @@ window.CONTENT = {
           illustration: "illustration",
           comm: { label: "Communication", options: [["on", "On"], ["off", "Off"]] },
           lanes: { robot: "Robot", human: "Human" },
-          labels: { thinking: "think ≈ 8 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
+          labels: { thinking: "≈ 8 s", blocked: "blocked", ask: "the human asks the robot to move", answer: "the robot answers", wait: "{s} s" },
           strips: [
             {
               id: "free", name: "Latency-free", note: "the world waits while the robot thinks", rate: "≈ 30 decisions / min",
@@ -388,7 +388,7 @@ window.CONTENT = {
         kind: "real", role: "Real world", title: "Real participants, same setup",
         body: "We also run every task with the real robot and a real person in place of the simulated human. The robot, prompt and scoring are unchanged, so the two sets of scores can be compared.",
         /* 12-01 (user): short facts like the Partner and Protocol cards (arXiv paper Sec. 5.4: 40 trials, S < 0 in all 40, B > 1 in 35). */
-        facts: [["Robot", "Bimanual YAM, same prompt and scoring"], ["Partner", "A real participant replaces the simulated human"], ["Mode", "Latency-aware only: a person cannot be paused, so latency-free is not possible"], ["Trials", "40 across the five tasks"], ["Result", "<b>40 / 40</b> slower than the participant alone"]],
+        facts: [["Robot", "Bimanual YAM, same prompt and scoring"], ["Partner", "A real participant replaces the simulated human"], ["Mode", "Latency-aware only, since a person cannot be paused"], ["Trials", "40 across the five tasks"], ["Result", "<b>40 / 40</b> slower than the participant alone"]],
         pair: [["media/figure1/task-canape-sim.webp", "Simulation"], ["media/figure1/task-canape-real.webp", "Real world"]],
         alt: "The Canapé table in simulation and in the real world",
         /* The five tasks one after another, simulation beside the real kitchen (partner.js REALROW). Cleanup's real
