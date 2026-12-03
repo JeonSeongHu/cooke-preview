@@ -1801,3 +1801,9 @@ main > section[id] { scroll-margin-top: 4rem; }
   .cr-row.is-real .rr { display: flex; flex-direction: column; gap: .5rem; }
   .cr-row.is-real .rr-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
 }
+/* 12-03 (user): a little less space under the benchmark cards now that the comparison toggle is gone. */
+#benchmark-cards { padding-bottom: clamp(2rem, 4vw, 3rem); }
+/* 12-03 (user): the TL;DR row labels (Motivation, COOK·E, Finding) larger. */
+.tldr-rows dt { font: 500 1.0625rem/1.5 var(--body); letter-spacing: 0; }
+.tldr-rows div { grid-template-columns: 8rem minmax(0, 1fr); }
+@media (max-width: 768px) { .tldr-rows div { grid-template-columns: 1fr; } }

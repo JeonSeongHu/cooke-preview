@@ -530,10 +530,7 @@
         <div class="cr-media">${rowVisual(r)}</div>
       </article>`).join("")}
     </div>
-    <details class="ev-more cb-more">
-      <summary>${K.more}</summary>
-      ${matrix}
-    </details>
+    ${"" /* 12-03 (user): the "How COOK·E compares with existing benchmarks (Table 1)" toggle is gone. */}
   </div></section>`;
 
   // 05 Robot contributions (12-01, user): the subtasks the agents do finish on their own, simulation and real world.
