@@ -1605,9 +1605,12 @@ body { font-variant-numeric: tabular-nums; }
 .btn-ico { flex: 0 0 auto; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .rs-link { display: flex; align-items: center; gap: .625rem; }
 .rs-link .btn-ico { width: 1.25em; height: 1.25em; color: var(--muted); }
-/* 12-03 (user: "the text is too small", then "now too big"): the project page half a step larger (17 px root);
-   the leaderboard sets its own size in leaderboard.css. */
-html { font-size: 106.25%; }
+/* 12-03 (user: first "too small", then 18 px and 17 px "too big"): on tablet and desktop the root is 15 px, one px above
+   main's 14 px (87.5%, set at 769 px and up above); phones keep 16 px. Google Sans Flex is wider than Geist, so the
+   running text and headings are set a little tighter. The leaderboard sets its own size. */
+@media screen and (min-width: 769px) { html { font-size: 93.75%; } }
+body { letter-spacing: -.012em; }
+:is(h1, h2, h3, h4) { letter-spacing: -.022em; }
 /* The author list keeps its fixed rows: its size stays in pixels as before the larger root size. */
 .hero-authors.is-list { font-size: clamp(16px, 14.4px + .4vw, 20px); }
 /* The carousel arrows sit just outside their row; on narrow windows they no longer widen the page. */
