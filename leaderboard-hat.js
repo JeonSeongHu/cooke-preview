@@ -18,7 +18,7 @@ window.HAT = (() => {
   const IW = W, IH = IMG_H * S, IX = 0, H = 1000; // the image box on the canvas; the height shown at first (12-03, user: much shorter, down to the top of the apron)
   const Y_HH = 170 * S, Y_ZERO = 392 * S, Y_BOT = H - 40; // 100% at the top of the toque, 0% at its brim, -150% near the first bottom
   const AXIS_X = 196, LINE_X1 = W - 150;
-  const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
+  const BROWN = "#4f3127", ORANGE = "#ae492e", ORANGE_TEXT = "#8e3a24"; // 12-03 (user): the Human - Human line in the new chef's apron red (sampled #ae492e), not orange
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (v) => `${(v * 100).toFixed(1).replace("-", "−")}%`;
   const tickText = (v) => (v >= 1 ? String(Math.round(v)) : String(+v.toPrecision(1)));

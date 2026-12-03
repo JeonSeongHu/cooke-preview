@@ -668,3 +668,12 @@ body.lb-page .seg { border-radius: .625rem; }
 .lb-top .wm { font-size: 22px; }
 .lb-back { font-size: 15px !important; }
 .lb-top .lb-wrap { padding-inline: 32px; }
+/* 12-03 (user: "the leaderboard colours in the chef's red too"): the reference rows, the gap note and the median-rollout
+   mark move from orange to the apron red of the new chef (#ae492e): a 12% wash for the band, 35% for its edges. */
+.lb-table .lb-refs { border-color: #e1bcb0; }
+.lb-table .lb-refs tr, .lb-table .lb-refs td, .lb-table .lb-refs th, .lb-table .lb-refs .is-rank { background: #f4e5de; }
+.lb-table tbody tr.lb-ref.lb-inplace, .lb-table tbody tr.lb-ref.lb-inplace :is(td, th) { background: #f4e5de; }
+.lb-table tbody tr.lb-ref.lb-inplace :is(td, th) { border-top-color: #e1bcb0; border-bottom-color: #e1bcb0; }
+.lb-refgap td { color: #8e3a24; }
+.ep-medtag { background: #ae492e; }
+.ep-card.is-med .ep-vid { box-shadow: 0 0 0 2px #ae492e; }
