@@ -1833,8 +1833,20 @@ main > section[id] { scroll-margin-top: 4rem; }
 .md-lab { display: flex; align-items: center; line-height: 1; }
 .md-lane.is-robot .md-lab { height: .625rem; }
 .md-lane.is-human .md-lab { height: 1.375rem; }
-/* 12-03 (user): the rollout panels (simulation and real world) on a muted yellow-green ground, and the dialogue column on
-   white, as a card with its own inset. */
-.tasks-panel { background: #eceee2; }
-.tasks-panel .ro-chat { background: #fff; border: 0; border-radius: var(--r-m); padding-inline: .875rem; }
-.tasks-panel .ro-chat-head { padding-inline: 0; }
+/* 12-03 (user: "not the panel, the speech bubbles"): in the dialogue, the human's bubbles are white and the robot's are a
+   muted yellow-green; the panels keep their light grey ground. */
+.tasks-panel .ro-msg.is-human { background: #fff; }
+.tasks-panel .ro-msg.is-robot { background: #e8ecd9; }
+/* 12-03 (user: "another colour than that green"): in the dialogue the robot's border and name are an olive that goes with
+   the yellow-green bubble, not the site's robot green. */
+.tasks-panel .ro-msg.is-robot { border-color: #b9c08f; }
+.tasks-panel .ro-msg.is-robot .ro-meta b { color: #66702f; }
+/* 12-03 (user): one scrollbar look across the site (page and inner scrollers such as the dialogue): a thin rounded
+   thumb in a warm grey on a transparent track, darker on hover. Browsers without ::-webkit-scrollbar (Firefox) get the
+   standard thin scrollbar in the same colours. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: rgba(70, 52, 42, .28); background-clip: padding-box; border: 3px solid transparent; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(70, 52, 42, .48); }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(70, 52, 42, .35) transparent; } }
