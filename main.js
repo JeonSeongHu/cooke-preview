@@ -185,7 +185,6 @@
       ${authorBlock(C.hero)}
       <div class="btns">${C.hero.links.map((l) => button(l)).join("")}<a class="hero-lb" href="${C.hero.leaderboard.href}">${icon(C.hero.leaderboard.label)}<b>${C.hero.leaderboard.label}</b></a></div>
     </div>
-    <a class="hero-cue" href="#tldr">Scroll to explore</a>
   </section>`;
 
   // Interactive copy of the paper's Figure 1 (teaser.js). Not on the page at the moment: TL;DR, the demo video and
@@ -1329,7 +1328,7 @@
     // Opening: the awning drops, then the title block fades in.
     const opening = gsap.timeline({ defaults: { ease: "power3.out" }, paused: !!window.COOKE_INTRO })
       .from(".hero .awning i", { scaleY: 0, duration: 0.6, stagger: { each: 0.015, from: "center" } })
-      .from(".hero-body > *, .hero-cue", { autoAlpha: 0, duration: 0.6 }, "-=.3");
+      .from(".hero-body > *", { autoAlpha: 0, duration: 0.6 }, "-=.3");
     // After the door intro (intro.js): the hero image waits slightly enlarged behind the door and settles as the
     // visitor walks through, so the walk carries on into the page; the opening plays once they are inside.
     const intro = window.COOKE_INTRO;

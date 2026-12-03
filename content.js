@@ -106,7 +106,7 @@ window.CONTENT = {
   tldr: {
     kicker: "TL;DR",
     /* 12-03 (user): the paper's opening question, set large above the three rows. */
-    question: "Are current embodied policies ready to collaborate with real humans?",
+    question: "Are current embodied policies ready to <em>collaborate with real humans</em>?",
     /* 12-01 (user): new wording (2nd pass: the why, benchmark not tasks evaluate, the paper's three failures); the three number tiles removed. */
     rows: [
       ["Motivation", "Existing benchmarks test robots alone or with scripted partners and ignore how long they take to think, so they <b>cannot show whether a robot really helps a person</b>."],
