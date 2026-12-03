@@ -1776,3 +1776,28 @@ main > section[id] { scroll-margin-top: 4rem; }
    on phones it wraps on its own. */
 @media (min-width: 769px) { .tldr-q { max-width: none; text-wrap: wrap; } }
 @media (max-width: 768px) { .tldr-br { display: none; } }
+/* 12-03 (user: "the right boxes should line up exactly with the text; no borders; one light panel of the same shape for
+   every right-hand visual"): the partner, modes and real-world visuals each sit in the same borderless panel (light
+   ground, same radius and inset). On two-column screens the panel takes exactly the height of the text beside it: the
+   visual is laid out inside it and does not add height of its own. */
+.cr-row.is-human .cr-media, .cr-row.is-modes .cr-media, .cr-row.is-real .cr-media {
+  --panel-pad: 1rem; position: relative; padding: var(--panel-pad); border-radius: var(--r-l);
+  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+}
+.cr-row.is-modes .md { padding: 0; border: 0; border-radius: 0; background: none; }
+@media (min-width: 761px) {
+  .cr-row.is-human, .cr-row.is-modes, .cr-row.is-real { align-items: stretch; }
+  .cr-row.is-human .cr-media > *, .cr-row.is-modes .cr-media > *, .cr-row.is-real .cr-media > * { position: absolute; inset: var(--panel-pad); }
+  /* partner: the clip on the left at full height, the four steps sharing the height on the right */
+  .cr-row.is-human .pt { grid-template-rows: minmax(0, 1fr); }
+  .cr-row.is-human .pt-fig { min-height: 0; }
+  .cr-row.is-human .pt-steps { grid-template-rows: repeat(4, minmax(0, 1fr)); min-height: 0; }
+  .cr-row.is-human .pt-step { padding: .25rem 0; align-content: center; overflow: hidden; }
+  .cr-row.is-human .pt-txt { min-height: 0; margin-top: .125rem; font-size: .875rem; line-height: 1.3; }
+  /* modes: the clock row and the two strips spread over the height */
+  .cr-row.is-modes .md { gap: .5rem; align-content: space-between; }
+  .cr-row.is-modes .md-strip + .md-strip { padding-top: .5rem; }
+  /* real world: the image pair takes what the task row leaves */
+  .cr-row.is-real .rr { display: flex; flex-direction: column; gap: .5rem; }
+  .cr-row.is-real .rr-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
+}

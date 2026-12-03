@@ -55,7 +55,7 @@ window.MODES = (() => {
     ? `<p class="md-note" data-comm="${c}" data-t="${S.notes[c][0]}" style="--x:${pc(S.notes[c][0], span)}">${S.notes[c][1]}</p>` : "").join("");
 
   const strip = (S, A) => `<section class="md-strip is-${S.id}" aria-label="${S.name}">
-      <header class="md-head"><b>${icon[S.id]}${S.name}</b><span>${S.note}</span><em>${S.rate}</em></header>
+      <header class="md-head"><b>${icon[S.id]}${S.name}</b><em>${S.rate}</em></header>
       <div class="md-lanes">
         <div class="md-lane is-robot"><span class="md-lab">${icon.robot}<span>${A.lanes.robot}</span></span><div class="md-track"><div class="md-fill">${robotLane(S, A.span, A.labels)}</div></div></div>
         <div class="md-lane is-human"><span class="md-lab">${icon.human}<span>${A.lanes.human}</span></span><div class="md-track">
@@ -64,7 +64,7 @@ window.MODES = (() => {
         </div></div>
         <div class="md-head-line" aria-hidden="true"></div>
       </div>
-      <div class="md-notes">${note(S, A.span)}</div>
+      ${"" /* 12-03 (user): no caption under each strip */}
     </section>`;
 
   const markup = (A) => `<div class="md" data-comm="on" style="--p:100%;--f:1">
@@ -73,13 +73,7 @@ window.MODES = (() => {
       <div class="seg is-sm md-comm" role="group" aria-label="${A.comm.label}"><span class="seg-label" aria-hidden="true">${A.comm.label}</span>${A.comm.options.map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
     </div>
     ${A.strips.map((S) => strip(S, A)).join("")}
-    <div class="md-out">
-      ${A.ignored ? `<div class="md-ign" data-comm="on">
-        <p>${A.ignored.title}</p>
-        ${A.ignored.rows.map(([name, text], i) => `${i ? '<span class="md-arrow" aria-hidden="true">→</span>' : ""}<div class="md-num${i ? " is-hi" : ""}"><b>${text}</b><span>${name}</span></div>`).join("")}
-      </div>` : ""}
-      <p class="md-silent" data-comm="off">${A.silent}</p>
-    </div>
+    ${"" /* 12-03 (user): nothing under the strips (the ignored-requests numbers and the comm.-off line are gone) */}
   </div>`;
 
   // One sweep of the playhead over the world time, a hold on the full picture, a short fade, then again from an empty

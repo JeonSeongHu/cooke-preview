@@ -24,7 +24,7 @@
         <div><b>${name}</b><span class="pt-who">${esc(A.who[who])}</span><p class="pt-txt"></p></div>
         <i class="pt-bar"></i>
       </li>`).join("")}</ol>
-      <div class="pt-foot"><span class="pt-count"></span><span class="pt-rule">${esc(A.rule)}</span></div>
+      ${"" /* 12-03 (user): no caption under the card (decision counter, blocking rule). */}
     </div>`,
     wire(el, A) {
       const steps = [...el.querySelectorAll(".pt-step")], say = el.querySelector(".pt-say"), count = el.querySelector(".pt-count");
@@ -41,7 +41,7 @@
         });
         say.textContent = step === 3 && S.say ? S.say : "";
         say.classList.toggle("is-on", false); // 12-01 (user): bubble off
-        count.textContent = `Decision ${scene + 1} of ${A.scenes.length}: ${S.ok ? "accepted" : "rejected"}`;
+        if (count) count.textContent = `Decision ${scene + 1} of ${A.scenes.length}: ${S.ok ? "accepted" : "rejected"}`;
       };
       const tick = () => { step += 1; if (step > 3) { step = 0; scene = (scene + 1) % A.scenes.length; } paint(); };
       paint();
