@@ -28,20 +28,18 @@ window.HAT = (() => {
   // 12-02 (user: "0% at the bottom of the hat, -150% at the very bottom"): the toque runs from 0% (its brim) to 100%
   // (its top), and the body below from 0% down to -150% (the bottom edge). 12-02 (user: "just continue it downwards"):
   // a score below -150% extends the axis under the illustration at the same scale, and the figure grows to fit it.
-  // 12-03 (user: "use the collaboration score; drop Human only"): the axis is the collaboration score on a log scale
-  // (the models score about 1 to 10, Human - Human 100): 100 at the top of the toque, 10 at its brim, 1 near the bottom
-  // edge; a score below 1 extends the axis downwards at the same length per decade.
+  // 12-03 (user: "the axis is not linear"): a linear axis for the models, from 0 near the bottom edge to a round
+  // maximum at the brim of the toque (5 when every model scores under about 4.5, else 10, 20 or 50), with evenly spaced
+  // ticks. Human - Human (100) lies far off that scale: it sits at the top of the toque, past a break in the axis.
+  const Y_BREAK = (Y_HH + Y_ZERO) / 2;
   const scaleFor = (items) => {
-    const dec = Y_BOT - Y_ZERO; // length of one decade below the brim
-    const y = (v) => {
-      const l = Math.log10(Math.max(v, 1e-3));
-      return l >= 1 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, l - 1) : Y_ZERO + dec * (1 - l);
-    };
-    const minP = Math.min(...items.map((m) => m.P).filter((v) => v > 0), 1);
-    const lo = Math.min(1, Math.pow(10, Math.floor(Math.log10(minP))));
+    const top = Math.max(0, ...items.map((m) => m.P || 0));
+    const max = [5, 10, 20, 50, 100].find((n) => n >= top * 1.1) || 100;
+    const step = { 5: 1, 10: 2, 20: 5, 50: 10, 100: 20 }[max];
+    const y = (v) => (v >= 100 ? Y_HH : Y_BOT - (Y_BOT - Y_ZERO) * Math.min(v, max) / max);
     const ticks = [];
-    for (let d = lo; d <= 100 + 1e-9; d *= 10) { ticks.push(d); if (d < 100) ticks.push(d * 3); }
-    return { ticks, y, lo };
+    for (let v = 0; v <= max + 1e-9; v += step) ticks.push(v);
+    return { ticks, y, lo: 0, max };
   };
 
   // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
@@ -144,10 +142,14 @@ window.HAT = (() => {
 
     // The axis with its ticks on the left, and the two human baselines across the figure.
     host.querySelector(".hat-axis").innerHTML = `
-      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${yLow.toFixed(1)}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${yLow.toFixed(1)}" y2="${(Y_BREAK + 9 / k).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${(Y_BREAK - 9 / k).toFixed(1)}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      ${[1, -1].map((s) => `<line x1="${(AXIS_X - 6 / k).toFixed(1)}" x2="${(AXIS_X + 6 / k).toFixed(1)}" y1="${(Y_BREAK + s * 6 / k + 3 / k).toFixed(1)}" y2="${(Y_BREAK + s * 6 / k - 3 / k).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>`).join("")}
+      <line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${Y_HH}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
+      <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(Y_HH + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">100</text>
       ${ticks.map((t) => `<line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
         <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(t) + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">${tickText(t)}</text>`).join("")}
-      <text class="hat-axisname" x="${AXIS_X}" y="${(Y_HH - 14 / k).toFixed(1)}" style="font-size:${(tfs * 1.15).toFixed(1)}px">Collaboration score</text>
+      <text class="hat-axisname" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(Y_HH - 18 / k).toFixed(1)}" style="font-size:${(tfs * .9).toFixed(1)}px">Collaboration score</text>
       ${[[100, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
         <text class="hat-base" x="${LINE_X1}" y="${(y(v) - 7 / k).toFixed(1)}" fill="${ORANGE_TEXT}" style="font-size:${fs.toFixed(1)}px">${name}</text>`).join("")}`;
 

@@ -656,3 +656,7 @@ body.lb-page .seg { border-radius: .625rem; }
    now that it shows less height (about 1010 px wide at desktop). */
 .hat-axisname { text-anchor: start !important; }
 .lb-board .lb-hatcard { max-width: 56rem; }
+/* 12-03 (user: "the axis title is too strong; make the figure bigger"): a small grey axis title, and a larger figure
+   (about 1150 px wide at desktop). */
+.hat-axisname { fill: var(--muted) !important; font-weight: 500 !important; }
+.lb-board .lb-hatcard { max-width: 64rem; }
