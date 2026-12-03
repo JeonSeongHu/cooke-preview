@@ -38,7 +38,7 @@ window.HAT = (() => {
   // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
   // illustration's bottom rows are stretched down (apron orange in the middle, shirt cream at the sides) under a light
   // paper grain, and the fade moves to the new bottom edge. The height animates with the badges (0.7 s).
-  const ART = "media/leaderboard_chef_v4.webp?v=20261202a", FADE = 72;
+  const ART = "media/leaderboard_chef_v5.webp?v=20261203a" /* 12-03 (user): the recoloured chef from cooke-leaderboard-update.zip; same size and toque position as v4 */, FADE = 72;
   const SEAM = 40, EXT_TOP = IH - SEAM; // past the picture's bottom edge the strip overlaps its last rows and fades in
   const scene = () => `
       <defs>

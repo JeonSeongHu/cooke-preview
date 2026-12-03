@@ -50,7 +50,7 @@ function environment(){
 }
 function signMap(word,front){
   return texture((ctx,w,h)=>{
-    const fg=front?'#fcf6f0':'#5b4031',bg=front?'#5b4031':'#f2d6ca';
+    const fg=front?'#fcf6f0':'#5b4031',bg=front?'#5b4031':'#ece3d6';
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.strokeStyle=fg;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.strokeRect(17,16,w-34,h-32);
     ctx.globalAlpha=1;ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.font='400 32px "Google Sans Flex", Arial, sans-serif';ctx.fillText(front?'Sorry, we’re':'Come in, we’re',w/2,69);
@@ -102,7 +102,7 @@ function headCorners(left,top,right,r,photo,scene){
   elevationShape(b,0,photo,scene);
 }
 function glowMap(){
-  return texture((g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(252,246,240,.98)');gr.addColorStop(.2,'rgba(243,226,219,.63)');gr.addColorStop(1,'rgba(242,214,202,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)},128,128);
+  return texture((g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(252,249,243,.98)');gr.addColorStop(.2,'rgba(242,234,223,.63)');gr.addColorStop(1,'rgba(238,228,214,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)},128,128);
 }
 // opts.span / opts.dpr: a fixed vertical span in photo pixels and pixel ratio (used once to render the loading still).
 export async function createEntrance(canvas, assets={},signal,opts={}){
@@ -122,7 +122,7 @@ export async function createEntrance(canvas, assets={},signal,opts={}){
   signal?.addEventListener('abort',release,{once:true});
   const loader=new T.TextureLoader();
   let exterior;
-  try{[exterior]=await Promise.all(['facade'].map(k=>loader.loadAsync(assets[k]||new URL(TILE+k+'.webp?v=20261203j',import.meta.url).href /* site: version so a changed facade is not served from cache */).then(m=>{if(disposed){m.dispose();throw new DOMException('Aborted','AbortError')}textures.add(m);return m})))}catch(e){release();throw e}
+  try{[exterior]=await Promise.all(['facade'].map(k=>loader.loadAsync(assets[k]||new URL(TILE+k+'.webp?v=20261203k',import.meta.url).href /* site: version so a changed facade is not served from cache */).then(m=>{if(disposed){m.dispose();throw new DOMException('Aborted','AbortError')}textures.add(m);return m})))}catch(e){release();throw e}
   for(const map of [exterior]){map.colorSpace=T.SRGBColorSpace;map.anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())}
   if(document.fonts){
     await Promise.allSettled([400,500].map(weight=>document.fonts.load(weight+' 32px "Google Sans Flex"')));
@@ -137,7 +137,9 @@ export async function createEntrance(canvas, assets={},signal,opts={}){
   rect(right,top,W,bottom,0,photo,scene);rect(0,bottom,W,floorLine,0,photo,scene);
   headCorners(left,top,right,radius,photo,scene);
   function floorDepth(y){return eye*(1-(floorLine-H/2)/(y-H/2))}
-  for(let y=floorLine;y<H;y+=12){const end=Math.min(y+12,H);photoQuad([[0,y,floorDepth(y)],[0,end,floorDepth(end)],[W,end,floorDepth(end)],[W,y,floorDepth(y)]],photo,scene)}
+  // Site (12-03, user: "the floor shimmers"): 2 px strips instead of 12 px; each strip's texture is mapped linearly, so
+  // narrower strips keep the paving from drifting inside a strip while the camera moves.
+  for(let y=floorLine;y<H;y+=2){const end=Math.min(y+2,H);photoQuad([[0,y,floorDepth(y)],[0,end,floorDepth(end)],[W,end,floorDepth(end)],[W,y,floorDepth(y)]],photo,scene)}
   // Mirrored edge strips keep wide monitors filled while preserving the center framing.
   const surround=basic(exterior);for(const side of [-1,1]){
     const edge=side<0?0:W,other=side<0?-W:W*2;
@@ -197,8 +199,10 @@ export async function createEntrance(canvas, assets={},signal,opts={}){
   const plate=new T.Group();plate.position.y=-66;swivel.add(plate);
   const edgeMat=surfaceColor(0x5b4031,.5,.3);shape(137,56.6,3.2,edgeMat,plate,0,0,0);
   for(const [idx,word] of ['CLOSED','OPEN'].entries()){const face=basic(signMap(word,idx===0),{side:T.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3});const mesh=new T.Mesh(new T.PlaneGeometry(136,56),face);mesh.position.z=idx?-2.3:2.3;mesh.rotation.y=idx?PI:0;plate.add(mesh)}
-  const bellAnchor=new T.Group();bellAnchor.position.set(112,H/2-top-14,-30);scene.add(bellAnchor);
-  rod(v(0,4,0),v(0,-6,0),1.4,brass,bellAnchor);
+  // Site (12-03, user: "the bell suddenly appears"): the bell hangs lower, on a rod from the head of the opening, so it is
+  // seen through the glass from the first frame instead of popping out from behind the door's rounded top.
+  const bellAnchor=new T.Group();bellAnchor.position.set(112,H/2-top-53,-30);scene.add(bellAnchor);
+  rod(v(0,53,0),v(0,-6,0),1.1,brass,bellAnchor);
   const profile=[[2,-5],[4,-7],[5,-11],[6,-16],[8,-18],[9,-19],[8,-20],[6,-19],[4,-15],[3,-10],[2,-8]].map(([x,y])=>new T.Vector2(x,y));
   bellAnchor.add(new T.Mesh(new T.LatheGeometry(profile,32),brass));
   const clapper=new T.Mesh(new T.SphereGeometry(2.6,12,8),brass);clapper.position.y=-20;bellAnchor.add(clapper);
