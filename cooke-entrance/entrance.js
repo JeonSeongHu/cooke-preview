@@ -12,7 +12,9 @@
   const root=document.documentElement;
   root.classList.remove('intro-pending');
   const host=demo?document.getElementById('kitchen-stage'):document.body;
-  if(!host||window.COOKE_INTRO_OFF||(!demo&&reduced.matches)){entering();entered();return}
+  // 12-03 (user): coming back from the leaderboard goes straight to the page, without the entrance film.
+  const fromLeaderboard=(()=>{try{const r=new URL(document.referrer);return r.origin===location.origin&&/leaderboard(\.html)?$/.test(r.pathname)}catch{return false}})();
+  if(!host||window.COOKE_INTRO_OFF||(!demo&&(reduced.matches||fromLeaderboard))){entering();entered();return}
   const initial=host.querySelector('.ck-initial');
   const research=demo?host.querySelector('.ck-research'):null;
   const overlay=document.createElement('section');

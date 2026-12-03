@@ -181,6 +181,13 @@ export async function createEntrance(canvas, assets={},signal){
     const cz=mix(eye-approach*275,finalZ,walk);
     camera.position.set(mix(aim*22,anchorX,walk)+pan*13,mix(aim*9,anchorY,walk)+pointer.y*7*sway,cz);
     camera.lookAt(mix(aim*7,anchorX,walk)+pan*2,mix(aim*3,anchorY,walk),-1150);
+    // 12-03 (user: "shake a little, as if walking in"): footsteps at about two a second of real time (the film runs at
+    // 2.5x), a vertical bob per step and a side sway and roll per stride, scaled by the camera's forward speed.
+    const zAt=t=>mix(eye-smooth(.15,5.1,t)*275,finalZ,smooth(4.65,9.5,t));
+    const gait=clamp(Math.abs(zAt(time-.05)-zAt(time+.05))*10/420);
+    const steps=time*.8;
+    camera.position.y+=gait*5.5*Math.sin(2*PI*steps);camera.position.x+=gait*3.5*Math.sin(PI*steps);
+    camera.rotateZ(gait*.009*Math.sin(PI*steps+.6));
     camera.updateMatrixWorld();renderer.render(scene,camera);
   }
   return {render,dispose:release};
