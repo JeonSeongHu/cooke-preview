@@ -1116,6 +1116,6 @@ window.CONTENT = {
       { label: "Video", href: null },
     ],
     citation: "BibTeX will be available after review.",
-    footer: "Authors withheld during anonymous review.",
+    footer: "", // 12-03 (user): no "Authors withheld during anonymous review." line in the footers
   },
 };

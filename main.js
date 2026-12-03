@@ -483,7 +483,7 @@
       : `<div class="rs-link"><b>${l.label}</b><span>${C.resources.pending}</span></div>`).join("")}</div>
     <p class="citation">${C.resources.citation}</p>
   </div>
-  <footer class="foot"><div class="wrap foot-in">${wordmark()}<p>${C.resources.footer}</p></div></footer>
+  <footer class="foot"><div class="wrap foot-in">${wordmark()}${C.resources.footer ? `<p>${C.resources.footer}</p>` : ""}</div></footer>
   </section>`;
 
   // 01 Benchmark: one row per contribution (text beside one still visual, sides alternating), then Table 1 folded.

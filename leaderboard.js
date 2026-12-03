@@ -92,7 +92,7 @@
         </article>`).join("")}
       </div></section>
     </main>
-    <footer class="lb-foot"><div class="lb-wrap">${wordmark()}<p>${C.resources.footer}</p></div></footer>`;
+    <footer class="lb-foot"><div class="lb-wrap">${wordmark()}${C.resources.footer ? `<p>${C.resources.footer}</p>` : ""}</div></footer>`;
 
   /* ---------- Table ---------- */
   let track = "all";
