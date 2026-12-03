@@ -171,7 +171,7 @@
   const drawHat = () => {
     if (!window.HAT) return;
     const items = D.models.filter((m) => (track === "all" || m.track === track) && !m.pending && m.modes[mode]?.all && !zeroC(m))
-      .map((m) => ({ id: m.id, name: m.name, type: m.type, track: m.track, marks: MARKS[m.id] || ["policy"], S: m.modes[mode].all[IDX.S] }));
+      .map((m) => ({ id: m.id, name: m.name, type: m.type, track: m.track, marks: MARKS[m.id] || ["policy"], S: m.modes[mode].all[IDX.S], P: R.valueOfCell(m.modes[mode].all, "P") }));
     HAT.draw($("#lb-hat"), items, { label: L.hat.alt });
   };
   // 12-02 (user, after RoboDojo): a click on a model (a table row or a badge on the chef) opens its episodes.

@@ -21,18 +21,27 @@ window.HAT = (() => {
   const BROWN = "#4f3127", ORANGE = "#f2a33a", ORANGE_TEXT = "#b0650a";
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (v) => `${(v * 100).toFixed(1).replace("-", "−")}%`;
-  const tickText = (v) => `${Math.round(v * 100)}%`.replace("-", "−");
+  const tickText = (v) => (v >= 1 ? String(Math.round(v)) : String(+v.toPrecision(1)));
+  const fmtP = (v) => (v == null ? "–" : v < 100 ? v.toFixed(2) : v.toFixed(0));
   const short = (name) => name;
 
   // 12-02 (user: "0% at the bottom of the hat, -150% at the very bottom"): the toque runs from 0% (its brim) to 100%
   // (its top), and the body below from 0% down to -150% (the bottom edge). 12-02 (user: "just continue it downwards"):
   // a score below -150% extends the axis under the illustration at the same scale, and the figure grows to fit it.
+  // 12-03 (user: "use the collaboration score; drop Human only"): the axis is the collaboration score on a log scale
+  // (the models score about 1 to 10, Human - Human 100): 100 at the top of the toque, 10 at its brim, 1 near the bottom
+  // edge; a score below 1 extends the axis downwards at the same length per decade.
   const scaleFor = (items) => {
-    const y = (v) => (v >= 0 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, v) : Y_ZERO + (Y_BOT - Y_ZERO) * (-v / 1.5));
-    const lo = Math.min(-1.5, Math.floor(Math.min(...items.map((m) => m.S), 0) / 0.5) * 0.5);
+    const dec = Y_BOT - Y_ZERO; // length of one decade below the brim
+    const y = (v) => {
+      const l = Math.log10(Math.max(v, 1e-3));
+      return l >= 1 ? Y_ZERO - (Y_ZERO - Y_HH) * Math.min(1, l - 1) : Y_ZERO + dec * (1 - l);
+    };
+    const minP = Math.min(...items.map((m) => m.P).filter((v) => v > 0), 1);
+    const lo = Math.min(1, Math.pow(10, Math.floor(Math.log10(minP))));
     const ticks = [];
-    for (let t = lo; t <= 0.0001; t += 0.5) ticks.push(Math.round(t * 10) / 10);
-    return { ticks: [...ticks, 0.5, 1], y, lo };
+    for (let d = lo; d <= 100 + 1e-9; d *= 10) { ticks.push(d); if (d < 100) ticks.push(d * 3); }
+    return { ticks, y, lo };
   };
 
   // 12-02 (user: "extend the bottom with an orange-like noise pattern"): when the axis runs below the illustration, the
@@ -138,8 +147,8 @@ window.HAT = (() => {
       <line x1="${AXIS_X}" x2="${AXIS_X}" y1="${yLow.toFixed(1)}" y2="${Y_HH}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
       ${ticks.map((t) => `<line x1="${(AXIS_X - 7 / k).toFixed(1)}" x2="${AXIS_X}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${BROWN}" stroke-opacity=".55" stroke-width="${sw.toFixed(2)}"/>
         <text class="hat-tick" x="${(AXIS_X - 11 / k).toFixed(1)}" y="${(y(t) + tfs * 0.36).toFixed(1)}" style="font-size:${tfs.toFixed(1)}px">${tickText(t)}</text>`).join("")}
-      <text class="hat-axisname" x="${AXIS_X}" y="${(Y_HH - 14 / k).toFixed(1)}" style="font-size:${(tfs * 1.15).toFixed(1)}px">S</text>
-      ${[[0, "Human only"], [1, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
+      <text class="hat-axisname" x="${AXIS_X}" y="${(Y_HH - 14 / k).toFixed(1)}" style="font-size:${(tfs * 1.15).toFixed(1)}px">Collaboration score</text>
+      ${[[100, "Human - Human"]].map(([v, name]) => `<line x1="${AXIS_X}" x2="${LINE_X1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${ORANGE}" stroke-width="${(2 / k).toFixed(2)}" stroke-dasharray="${(6 / k).toFixed(1)} ${(5 / k).toFixed(1)}"/>
         <text class="hat-base" x="${LINE_X1}" y="${(y(v) - 7 / k).toFixed(1)}" fill="${ORANGE_TEXT}" style="font-size:${fs.toFixed(1)}px">${name}</text>`).join("")}`;
 
     // Models: a little mouse seen from above, its belly holding the logo, at its S; its name and score appear on hover
@@ -155,8 +164,8 @@ window.HAT = (() => {
       return W / 2 - SPREAD + (2 * SPREAD) * (i + 0.5 + jitter(m.id, 13) * 0.25) / n;
     };
     const done = [];
-    const placed = [...items].sort((a, b) => b.S - a.S).map((m) => {
-      const cy = y(m.S);
+    const placed = [...items].sort((a, b) => b.P - a.P).map((m) => {
+      const cy = y(m.P);
       let cx = items.length > 1 ? slotX(m) : W / 2;
       const out = Math.sign(cx - W / 2) || 1;
       for (let i = 0; i < 24 && done.some((o) => Math.abs(o.cx - cx) < stepX && Math.abs(o.cy - cy) < 4.7 * r); i += 1) {
@@ -183,14 +192,14 @@ window.HAT = (() => {
       const [main, partner] = m.marks || ["policy"];
       const logo = (name, cx, cy, s) => `<image href="media/leaderboard-marks/${name}.svg" x="${(cx - s / 2).toFixed(1)}" y="${(cy - s / 2).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}"/>`;
       const pr = r * 0.46, pc = r * 0.68;
-      const tw = (m.name.length + pct(m.S).length + 1) * fs * 0.56 + 14 / k;
-      const label = `${m.name}, S ${pct(m.S)}: watch its episodes`;
-      const inner = `<title>${rank + 1}. ${esc(m.name)}: S = ${pct(m.S)}</title>
+      const tw = (m.name.length + fmtP(m.P).length + 1) * fs * 0.56 + 14 / k;
+      const label = `${m.name}, collaboration score ${fmtP(m.P)}: watch its episodes`;
+      const inner = `<title>${rank + 1}. ${esc(m.name)}: collaboration score ${fmtP(m.P)}</title>
         ${mouse(r, facing(m))}
         ${partner ? logo(main, -r * 0.12, -r * 0.12, r * 1.15) : logo(main, 0, 0, r * 1.3)}
         ${partner ? `<circle cx="${pc.toFixed(1)}" cy="${pc.toFixed(1)}" r="${pr.toFixed(1)}" fill="#fff" stroke="${M_FUR_D}" stroke-width="${(1.4 / k).toFixed(1)}"/>${logo(partner, pc, pc, pr * 1.3)}` : ""}
         <g class="hat-tip"><rect x="${(-tw / 2).toFixed(1)}" y="${(-r * 2.55 - gap - fs * 1.6).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs * 1.6).toFixed(1)}" rx="${(4 / k).toFixed(1)}" fill="#fff" stroke="${BROWN}" stroke-opacity=".16" stroke-width="${(1 / k).toFixed(1)}"/>
-          <text class="hat-name" x="0" y="${(-r * 2.55 - gap - fs * 0.45).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(m.name)} <tspan class="hat-score">${pct(m.S)}</tspan></text></g>`;
+          <text class="hat-name" x="0" y="${(-r * 2.55 - gap - fs * 0.45).toFixed(1)}" style="font-size:${fs.toFixed(1)}px">${esc(m.name)} <tspan class="hat-score">${fmtP(m.P)}</tspan></text></g>`;
       const at = `translate(${m.cx.toFixed(1)}px, ${m.cy.toFixed(1)}px)`;
       if (!el) {
         el = document.createElementNS("http://www.w3.org/2000/svg", "g");
